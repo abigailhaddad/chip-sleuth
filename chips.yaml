@@ -3,6 +3,7 @@
 # alternate: names said to stand for another NVIDIA chip. "means" is what a published source claims, not something this project has shown.
 #   Source for every one: Promontory Labs, "Some weird things about chips: part 1", 2026-12-09, https://promontorylabs.com/blog/chips-1/
 #   (crossposted to LessWrong 2026-12-10 as "Are Alibaba's B300s in China?").
+# look: true puts every find with the name under "worth a look" in the daily email. Unexplained names always go there.
 # unexplained: names seen where a GPU name belongs, meaning unknown. Watched, never counted as Blackwell.
 # real: NVIDIA's own names for the chips that matter here.
 
@@ -24,12 +25,14 @@ alternate:
   M403: {means: H200, note: Added 2026-12-18.}
   B30Z: {means: B300}
   B20Z: {means: B200, note: Sometimes reported as B300 / SM103 (sglang issue 49295).}
-
-unexplained:
   CF-NG-BZZ2-O:
+    means: B200
+    look: true
     note: >-
       8 GPUs, compute capability 10.0, NV18 (sglang issue 26289, edited out 2026-12-14, issue later deleted; Wayback 20261212023007).
-      Same form as CF-NG-GBZZ3-O-L. Promontory Labs says it is a B200.
+      Same form as CF-NG-GBZZ3-O-L.
+
+unexplained:
   L20N:
     note: Alibaba PolarDB AIDB API capacity unit 'one L20N card' (aliyun-openapi-meta, 2026-10-16 on).
 

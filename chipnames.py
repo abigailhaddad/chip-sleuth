@@ -11,6 +11,7 @@ _LIST = yaml.safe_load((Path(__file__).resolve().parent / "chips.yaml").read_tex
 MAPPING = {name: d["means"] for name, d in _LIST["alternate"].items()}
 UNEXPLAINED = {name: d["note"] for name, d in _LIST["unexplained"].items()}
 REAL = _LIST["real"]
+LOOK = {*UNEXPLAINED, *(name for name, d in _LIST["alternate"].items() if d.get("look"))}  # always worth a look in the daily email
 
 ALIASES = list(MAPPING)                  # the alternate names
 WATCH = ALIASES + list(UNEXPLAINED)      # everything monitors and searches look for
