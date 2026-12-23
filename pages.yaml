@@ -1,0 +1,7 @@
+# Public pages pages.py reads once a day. It reports lines naming a GPU model that were added or taken out. Only pages whose robots.txt allows it.
+- {id: aliyun-pai-dlc-prices, name: Alibaba Cloud PAI training prices (Chinese), url: https://help.aliyun.com/zh/pai/product-overview/billing-of-dlc}
+- {id: aliyun-ecs-gpu, name: Alibaba Cloud GPU servers (Chinese), url: https://help.aliyun.com/zh/ecs/user-guide/gpu-accelerated-compute-optimized-and-vgpu-accelerated-instance-families-1}
+- {id: alibabacloud-ecs-gpu, name: Alibaba Cloud GPU servers (international), url: https://www.alibabacloud.com/help/en/ecs/user-guide/gpu-accelerated-compute-optimized-and-vgpu-accelerated-instance-families-1}
+- {id: tencent-gpu, name: Tencent Cloud GPU servers (Chinese), url: https://cloud.tencent.com/document/product/560/19700}
+- {id: volcengine-gpu, name: ByteDance Volcengine GPU servers (Chinese), url: https://www.volcengine.com/docs/6419/68289}
+- {id: autodl-gpu, name: AutoDL GPU guide (Chinese), url: https://www.autodl.com/docs/gpu/}

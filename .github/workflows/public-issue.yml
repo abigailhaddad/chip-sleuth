@@ -1,0 +1,31 @@
+name: public-issue
+
+# Monday night, after that day's daily and post-watch runs: the public Chip watch issue for the week before, if public_rule.py found anything.
+# It goes to subscribers only if the repository variable PUBLIC_SEND is "true". Otherwise it is a Buttondown draft plus one test copy to PREVIEW_TO.
+on:
+  schedule:
+    - cron: "23 23 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-issue
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pyyaml "git+https://github.com/abigailhaddad/topic-mail@afd5ffc1268f0646b2521dcafe2fdf4045a1b34c"
+      - run: python3 test_public_rule.py && python3 test_public_issue.py
+      - name: Make the issue
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          PREVIEW_TO: ${{ secrets.PREVIEW_TO }}
+          MODE: ${{ vars.PUBLIC_SEND == 'true' && '--send' || '--draft' }}
+        run: python3 public_issue.py "$MODE"

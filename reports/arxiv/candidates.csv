@@ -1,0 +1,61 @@
+id,date,terms,title
+2612.18884,2026-12-18,B30Z,The QUBRICS Collection of the most luminous quasars at 2.5<z < 5
+2612.29342,2026-12-17,B20Z,SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation
+2612.26017,2026-12-16,L20X,Evidence-Driven Discovery Loops for AI-Train-AI: From Trials to Better Decisions
+2612.24030,2026-12-15,L20Z,HAVE: A Hierarchical and Fine-Grained Evaluation Framework for Text-to-Audio-Visual Generation
+2612.20948,2026-12-13,L20X,$R^2$-WAM: Functional Reuse and Refinement of Historical Adaptations for WAMs
+2612.15222,2026-12-09,L20Y,When a Teacher Contradicts Its Own Rules: Rule-Constrained On-Policy Distillation
+2612.06192,2026-12-03,L20X,"Fast Training, Faster Inference: Mask-Driven Multi-Token Prediction for Speech LLMs"
+2612.05871,2026-12-03,L20X,GenesisPi: Bidirectional Attention and Multi-Teacher Distillation for Embodied Spatial Reasoning
+2612.02359,2026-12-01,L20X,Ocula: Active Sparse Perception Makes Better Visual Encoders
+2611.40797,2026-11-30,L20Y,Exceeding Structural Pruning for Diffusion Transformers without Training
+2611.38824,2026-11-28,L20Z,InterMo: Streaming Interactive Co-Speech Motion Generation via Speech-Motion Interleaving
+2611.37142,2026-11-27,L20X,Towards One-Loop Inference for Looped Language Models
+2611.37846,2026-11-27,L20X,Intrinsic Layers: Unifying Amodal Layering and Intrinsic Decomposition for Object Editing and Cross-Scene Reinsertion
+2611.35833,2026-11-26,L20Y,StreamWeave: Curating Multi-Timescale Visual Evidence for Streaming Video Understanding
+2611.30542,2026-11-23,L20A,GC-MoE K3: Scheduling the Full MoE Sublayer for the Kimi K3 Family
+2503.00165,2026-11-16,L20A,Leveraging sequence purification for accurate prediction of multiple conformational states with AlphaFold2
+2611.11200,2026-11-08,L20X,Source-Anchored Visual Autoregression for Extreme Image Compression
+2611.02791,2026-11-02,L20Z,"PGuard: A Native, Streaming, and Plug-in Guardrail for Multimodal Large Language Models"
+2611.00782,2026-10-31,H20D,"One Offset, Two Directions: Baseline Adjustment via Subgroup Offsets"
+2610.40453,2026-10-29,L20X,PhysInsert: Physically Plausible Object Insertion with Geometric Priors and Bidirectional Object-Scene Interactions
+2610.36801,2026-10-27,L20X,API-TAIL: Detecting Model Substitution in LLM APIs through Temperature-Aligned Likelihood Tails
+2610.37146,2026-10-27,L20X,Variational Optimal Control for Diffusion Guidance
+2610.34251,2026-10-25,L20X,Variational Cognitive Memory Abstraction for Long-Horizon Vision-Language-Action Models
+2610.31713,2026-10-22,L20Z,"Omni-UBench: Benchmarking Omni-Modal LLM-based Guardrails Across Safety, Utility, and Reliability"
+2610.22276,2026-10-15,L20D,MJev-Spatial: System One Spatial Intelligence via Native Attention Matching
+2610.20665,2026-10-14,L20Y,The World Won't Wait: Evaluating and Teaching Agents Under a Live Clock
+2610.16735,2026-10-12,L20X,VAttnPO: Visual Attention-Guided Policy Optimization
+2610.15407,2026-10-11,L20Y,State Representation Shapes Long-Horizon Agent Learning and Transfer: An Empirical Study
+2610.15366,2026-10-11,L20Z,Compositional Performance Modeling of LLM Inference Clusters with Hierarchical KV Caching
+2610.14746,2026-10-10,H20Z,BridgeWAM: Bridging Video and Action Experts via Latent Bridge Queries
+2610.08327,2026-10-06,L20X,MedZERO: Self-Evolving Agents for Open-Ended Medical Reasoning Through Controlled Knowledge Accumulation
+2610.05010,2026-10-04,L20Z,PortraitAes: Intent-Conditioned Structured Portrait Aesthetic Assessment
+2610.03374,2026-10-02,H20Z,EVEWorld: Physical Evolution Supervision for Embodied World Models
+2610.02368,2026-10-01,B20Z,Rethinking World-Action Model for Compositional and In-Context Robotic Manipulation
+2601.12066,2026-09-29,L20X,Learning Stochastic Bridges for Video Object Removal via Video-to-Video Translation
+2605.26444,2026-09-29,H20Z,NanoSpec: Accelerating Speculative Decoding using Minimalist In-Context Vocabularies
+2609.32470,2026-09-26,B20Z,On the Pitfalls of Verbalized Confidence Priors for Calibrating Large Reasoning Models
+2609.26028,2026-09-22,L20Y,REVE: Efficient Hallucination Correction for Large Audio-Language Models via Reused Encoder States
+2609.24337,2026-09-21,L20X,LiAuto-MindViT: A Hybrid Vision Backbone with Adaptive Bidirectional Mamba
+2606.16808,2026-09-05,L20X,Adaptive and Explicit $$\texttt {<safe>}$$: Triggering Latent Safety Awareness in Large Reasoning Models
+2608.11693,2026-08-12,L20Y,Spec Sheets Are Not Kernels: An ISA- and Source-Level Audit of INT8 Availability on NVIDIA Blackwell Ultra
+2608.09819,2026-08-10,L20D,Macaron-V1: Towards Open Continual Learning with Self-Improvement and Mixture-of-LoRA
+2608.07014,2026-08-07,L20X,"Stable Curves, Unstable Items: Item-Level Scaling Heterogeneity in Video LLMs"
+2508.12393,2026-08-04,L20Z,MedKGent: a large language model agent framework for constructing temporally evolving medical knowledge graph
+2608.01348,2026-08-02,L20X,Prompt-Driven Simulation with Feature Perturbation for Cross-Domain Few-Shot Object Detection
+2607.27081,2026-07-29,H20D,On-Policy Distillation for LLM Safety: A Routing Approach to Template-Robust Realignment
+2605.22446,2026-05-21,H20D,Pre-VLA: Preemptive Runtime Verification for Reliable Vision-Language-Action and World-Model Rollouts
+2605.08888,2026-05-09,L20Z,DocScope: Benchmarking Verifiable Reasoning for Trustworthy Long-Document Understanding
+2605.06402,2026-05-07,L20A,SparseForge: Efficient Semi-Structured LLM Sparsification via Annealing of Hessian-Guided Soft-Mask
+2604.23763,2026-04-26,L20Y,Edit Where You Mean: Region-Aware Adapter Injection for Mask-Free Local Image Editing
+2604.05854,2026-04-07,L20X,Deep Researcher Agent: An Autonomous Framework for 24/7 Deep Learning Experimentation with Zero-Cost Monitoring
+2603.12772,2026-03-13,H20Z,PVI: Plug-in Visual Injection for Vision-Language-Action Models
+2601.19918,2026-01-07,L20X,Lowest Span Confidence: Zero-Shot Hallucination Detection from a Single LLM Response
+2609.11752,2026-01-01,L20Y,SIRF: A Spec-Internalized Risk Foundation Model for Industrial Content Risk Control
+2506.07136,2025-06-08,L20X,MotionStrata: Hierarchical Motion Latents for Compact Video Autoencoding
+2503.15222,2025-06-07,M403,"Model Hubs and Beyond: Analyzing Model Popularity, Performance, and Documentation"
+2503.22480,2025-03-28,L20Z,Probabilistic Uncertain Reward Model
+2502.14837,2025-01-01,L20Y,Towards Economical Inference: Enabling DeepSeek’s Multi-Head Latent Attention in Any Transformer-based LLMs
+2505.19100,2025-01-01,L20Z,ASPO: Adaptive Sentence-Level Preference Optimization for Fine-Grained Multimodal Reasoning
+2512.06769,2025-01-01,L20Z,Stitch and Tell: A Structured Data Augmentation Method for Spatial Understanding

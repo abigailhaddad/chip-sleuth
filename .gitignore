@@ -1,0 +1,8 @@
+data/
+__pycache__/
+.env
+reports/post_watch/shots/**/*.png
+reports/post_watch/shots/**/*.json
+reports/post_watch/shots/**/*.jsonl
+reports/post_watch/last-email.md
+.DS_Store

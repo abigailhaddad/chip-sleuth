@@ -1,0 +1,46 @@
+name: post-watch
+
+# The first run of each UTC day does the check and makes the email (a Buttondown draft plus one test copy to PREVIEW_TO); the later ones only finish Wayback Machine copies.
+on:
+  schedule:
+    - cron: "41 11,17,23 * * *"
+  workflow_dispatch:
+    inputs:
+      replay:
+        description: "Test, marked [Test] and saving no state: add this known change (owner/repo@sha)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: post-watch
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -q poppler-utils && pip install -q playwright pillow "git+https://github.com/abigailhaddad/topic-mail@afd5ffc1268f0646b2521dcafe2fdf4045a1b34c"
+      - name: Check
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          PREVIEW_TO: ${{ secrets.PREVIEW_TO }}
+          REPLAY: ${{ inputs.replay }}
+        run: |
+          if [ -n "$REPLAY" ]; then python3 post_watch.py --force --no-send --replay "$REPLAY"; else python3 post_watch.py; fi
+      - name: Save state and screenshots
+        env:
+          REPLAY: ${{ inputs.replay }}
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          if [ -n "$REPLAY" ]; then git add reports/post_watch/shots; else git add reports/post_watch reports/pages entity_list.yaml; fi
+          git diff --cached --quiet && exit 0
+          git commit -qm "Post watch state" && git stash -q -u || true
+          for n in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 10; done
+          exit 1

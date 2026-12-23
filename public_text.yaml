@@ -1,0 +1,39 @@
+# Every word a subscriber reads in the public Chip watch issue. public_issue.py fills the {placeholders} and types no text of its own.
+subject: "Chip watch: week of {week}"
+lead: >-
+  These edits to public GitHub posts and files took out the name of an NVIDIA chip, or replaced an alternate name with the chip
+  it is said to stand for, and kept the rest of the sentence.
+lead_history: In some posts, old versions were also deleted from the edit history.
+alternate: >-
+  Some posts call NVIDIA chips by alternate names. This week: {names}. What each name is said to stand for comes from
+  [Promontory Labs](https://promontorylabs.com/blog/chips-1/).
+pair: "{name} for the {chip}"
+unknown: "{name}, meaning unknown"
+heading:
+  burst: Accounts that edited many posts
+  swapped: Alternate name replaced by the chip name
+  removed: Chip name taken out
+  history: Old versions deleted from the edit history
+  files: Chip name taken out of files
+burst: "**{day}, {start} to {end} UTC: {n} posts in {repos}, by one account.** {what}"
+burst_shown: "{shown} of the {n} posts:"
+item: "**{link}**, {day}. {what}"
+did:
+  removed: "Taken out: {names}."
+  swapped: "Replaced: {pairs}."
+  deleted: "Sentence deleted: {names}."
+  history: "No longer named: {names}."
+swap: "{name} with {chip}"
+before: Before
+after: After
+sentence_deleted: (sentence deleted)
+history_one: "1 of the post's {versions} versions was deleted from its edit history. A version from {shown}, still in the history, says:"
+history_many: "{deleted} of the post's {versions} versions were deleted from its edit history. A version from {shown}, still in the history, says:"
+offline: The post has since been deleted.
+commit: "commit {sha}"
+lines_shown: "{shown} of {n} changed lines shown."
+dropped_one: "The same commit deleted 1 file that contained {names}."
+dropped_many: "The same commit deleted {n} files that contained {names}."
+footer: >-
+  Computer code finds these by comparing the text before and after each edit, in {repos} GitHub repositories. An edit does not say why it was made.
+  Edits that also reworded the sentence are not listed. Times are UTC.

@@ -1,0 +1,14 @@
+MARD1NO/gc-moe
+PACTHEMAN123/Tiny-DSV41
+PFCCLab/cudnn-frontend
+PFCCLab/flash-linear-attention
+alibaba/atrex-bench
+alibaba/atrex-kernel-agent
+alibaba/gc-moe
+alibaba/rtp-llm
+bcacdwk/KernelSchema
+guoyuqi020/atrex-bench-upstream
+guoyuqi020/atrex-kernel-agent-evolver
+guoyuqi020/atrex-kernel-agent-runtime
+umiswing/test_flashmask
+wuli-art/MiniMax-H3-Turbo-ComfyUI

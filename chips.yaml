@@ -1,0 +1,36 @@
+# The one list of GPU names. chipnames.py reads this file, and every search, monitor and scan uses it. Add a name here and all of them pick it up.
+#
+# alternate: names said to stand for another NVIDIA chip. "means" is what a published source claims, not something this project has shown.
+#   Source for every one: Promontory Labs, "Some weird things about chips: part 1", 2026-12-09, https://promontorylabs.com/blog/chips-1/
+#   (crossposted to LessWrong 2026-12-10 as "Are Alibaba's B300s in China?").
+# unexplained: names seen where a GPU name belongs, meaning unknown. Watched, never counted as Blackwell.
+# real: NVIDIA's own names for the chips that matter here.
+
+alternate:
+  L20A:
+    means: GB200
+    note: >-
+      Caution: NVIDIA's DCGM has listed an 'L20A' (ordinary L20 variant) since 2024-01, and a Tencent Taiji-platform pool reports L20A with sm_100,
+      148 SMs and 178.4 GB, which is B200-class (liuhanzuo/Mixture-of-Memory@6c09dff, status/GPU_STATUS.md, 2026-08).
+  L20B: {means: GB300}
+  L20C: {means: B200}
+  L20D: {means: B300}
+  L20X: {means: H200, note: Alibaba Cloud uses L20X in its own public documentation.}
+  L20Y: {means: H800}
+  L20Z: {means: H100}
+  H20D: {means: H200}
+  H20Z: {means: H200}
+  H20G: {means: B300, note: "Added 2026-12-18 (cudnn-frontend PR 3624: 'driver-reported NVIDIA H20G, CC 10.3')."}
+  M403: {means: H200, note: Added 2026-12-18.}
+  B30Z: {means: B300}
+  B20Z: {means: B200, note: Sometimes reported as B300 / SM103 (sglang issue 49295).}
+
+unexplained:
+  CF-NG-BZZ2-O:
+    note: >-
+      8 GPUs, compute capability 10.0, NV18 (sglang issue 26289, edited out 2026-12-14, issue later deleted; Wayback 20261212023007).
+      Same form as CF-NG-GBZZ3-O-L. Promontory Labs says it is a B200.
+  L20N:
+    note: Alibaba PolarDB AIDB API capacity unit 'one L20N card' (aliyun-openapi-meta, 2026-10-16 on).
+
+real: [GB200, GB300, B200, B300]
