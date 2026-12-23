@@ -56,10 +56,19 @@ tests["two accounts are added up, swaps are not"] = "12 posts" in subject and "t
 tests["a cut list says so"] = "5 of 6 posts shown." in body([post(n, f"p{n}", B, A) for n in range(1, 7)])[1]
 import post_ideas
 from PIL import Image, ImageDraw
-evidence_account, post_ideas.evidence.account = post_ideas.evidence.account, lambda who: f"Account {who}"
+post_ideas.profile = lambda who: (who == "a", f"about {who}")
 body(two)
 got = list(post_ideas.ideas(*WEEK, pi.gather(*WEEK)[0], []))
 tests["post ideas lead with the burst"] = got[0][0] == "Two accounts took chip names out of 12 posts in 14 minutes" and len(got[0][3]) == 2
+tests["affiliations count only the accounts that list one"] = "1 of the 3 accounts" in list(post_ideas.affiliations(pi.gather(*WEEK)[0]))[0][1][0]
+odd = [post(1, "a", "GPU: 8 x B30Z/B300-class with driver 580.", "GPU: 8 x NVIDIA GPU/NVIDIA GPU with driver 580."), post(2, "a", B + "\nBlackwell only.", A + "\nBlackwell only."),
+       post(3, "a", B + "\nBlackwell too.", A + "\nBlackwell too."), post(4, "a", B + "\nOn SM103.", A + "\nOn SM103.")]
+public_preview.load = lambda: odd
+pi.body_now = lambda url: (next(r["after"] for r in odd if r["url"] == url), None)
+got = list(post_ideas.oddities(pi.gather(*WEEK)[0]))
+tests["leftovers are found"] = len(got) == 2 and "NVIDIA GPU/NVIDIA GPU" in got[0][0] and "Blackwell" in got[1][0] and "2 posts" in got[1][1][0]
+pi.body_now = lambda url: ("Rewritten since.", None)
+tests["leftovers fixed since are not reported"] = list(post_ideas.oddities(pi.gather(*WEEK)[0])) == []
 im = Image.new("RGB", (600, 3000), "white"); d = ImageDraw.Draw(im); d.rectangle((0, 0, 600, 100), "#eeeeee"); d.rectangle((50, 2000, 300, 2030), outline="#dd0000", width=4)
 small = post_ideas.around_box(im)
 tests["tall screenshot is cropped around the box"] = small.height < 1400 and any(small.getpixel((100, y))[1] < 50 for y in range(small.height)) and small.getpixel((5, 5)) == (238, 238, 238)

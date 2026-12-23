@@ -1,7 +1,10 @@
 """The last part of the owner's copy of the Chip watch issue: findings that could be a post, each with its sources and screenshots.
 Subscribers never get it. Screenshots go to reports/issues/WEEK/, taken logged out; a picture that is already there is kept."""
+import collections
+import concurrent.futures as cf
 import csv
 import datetime as dt
+import difflib
 import json
 import re
 import subprocess
@@ -83,6 +86,91 @@ def records(path=evidence.HERE / "reports/timeline/names.csv"):
     return sorted(out, key=lambda r: -r[2])
 
 
+REPEAT = re.compile(r"((?:NVIDIA )?GPU) ?/ ?\1\b|\bGPU \((?:NVIDIA )?GPU\b[^)\n]{0,30}\)")
+LEFT = re.compile(r"\bBlackwell\b|\bSM_?103\b", re.I)
+
+
+def profile(login, seen={}):
+    """(has an affiliation, one line) from the account's public GitHub profile. The person's own name and email are left out."""
+    if login not in seen:
+        import public_issue as pi
+        t = pi.T["mine"]
+        u, _, err = evidence.gh(f"users/{login}")
+        orgs, _, err2 = evidence.gh(f"users/{login}/orgs")
+        if err or err2:
+            return False, t["not_checked"].format(what=login, error=err or err2)
+        bio = " ".join(re.sub(r"\S+@\S+\.\S+", "", u.get("bio") or "").split())
+        parts = [u.get("company"), u.get("location") if u.get("location") != u.get("company") else None, t["says"].format(bio=bio) if bio else None,
+                 t["org"].format(orgs=", ".join(o["login"] for o in orgs)) if orgs else None]
+        told = bool(u.get("company") or orgs or re.search(r"\b(?:student|intern|university|phd|engineer at)\b|@ ?\w", bio, re.I))
+        seen[login] = told, "; ".join(filter(None, parts)) if any(parts) else t["no_affiliation"]
+    return seen[login]
+
+
+def around(text, m, width=40):
+    lo, hi = max(0, m.start() - width), min(len(text), m.end() + width)
+    cut = text[lo:hi]
+    cut = re.sub(r"^\S*\s", "", cut) if lo else cut
+    return " ".join((re.sub(r"\s\S*$", "", cut) if hi < len(text) else cut).split())
+
+
+def oddities(posts):
+    """What the edits left behind, read from each post as it is now: a name replaced twice in a row, or a chip name gone while the chip's design is still named."""
+    import public_issue as pi
+    import public_preview as found
+    t = pi.T["mine"]
+    some = [p for p in posts if pi.group(p) == "removed"]
+    want = {p["url"] for p in some}
+    old = {}
+    for r in found.load():
+        if r["url"] in want:
+            old.setdefault((r["url"], r["edited"]), []).append(r["before"] or "")
+    with cf.ThreadPoolExecutor(6) as pool:
+        now = dict(zip([p["url"] for p in some], pool.map(lambda p: pi.body_now(p["url"])[0], some)))
+    clean = lambda x, p: found.redact(x, (p["who"], p["author"]))
+    repeat, left = [], []
+    for p in some:
+        text, before = now[p["url"]], "\n".join(old.get((p["url"], p["when"]), []))
+        if (m := REPEAT.search(text)) and not REPEAT.search(before):
+            line = next(l for l in text.splitlines() if REPEAT.search(l))
+            was = difflib.get_close_matches(line, before.splitlines(), 1, 0.5)
+            if was:
+                repeat.append((len(line), p, line, was[0]))
+        if set(p["names"]) & set(chipnames.BLACKWELL) and (m := LEFT.search(text)):
+            left.append((p, m[0], around(text, m)))
+    if repeat:
+        _, p, line, was = min(repeat, key=lambda r: (r[0], r[1]["url"]))
+        accounts = len({r[1]["who"] for r in repeat})
+        yield (t["repeat"].format(example=clean(line.strip()[:120], p)), [t["repeat_fact"].format(n=pi.some_of("count_posts", len(repeat)), accounts=pi.some_of("count_accounts", accounts), before=clean(was.strip()[:120], p))],
+               [(pi.short(r[1]["url"]), r[1]["url"]) for r in sorted(repeat, key=lambda r: r[0])[:4]], [("repeat", dialog(p), pi.short(p["url"]), p["url"])])
+    if left:
+        word = collections.Counter(w for _, w, _ in left).most_common(1)[0][0]
+        left = [x for x in left if x[1] == word]  # the count is for the word in the title
+        p, word, example = left[0]
+        yield (t["left"].format(word=word), [t["left_fact"].format(n=pi.some_of("count_posts", len(left)), example=clean(example, p))],
+               [(pi.short(q["url"]), q["url"]) for q, _, _ in left[:4]], [("left", boxed(p["url"], [word]), pi.short(p["url"]), p["url"])])
+
+
+def commit_facts(c):
+    import public_issue as pi
+    d, _, err = evidence.gh(f"repos/{c['repo']}/commits/{c['sha']}")
+    if err:
+        return []
+    text = re.sub(r"\n(?:co-authored-by|signed-off-by):.*", "", d["commit"]["message"], flags=re.I)
+    who = (d.get("author") or {}).get("login")
+    return [pi.T["mine"]["message"].format(message=" ".join(text.split())[:300])] + ([f"{who}: {profile(who)[1]}"] if who else [])
+
+
+def affiliations(posts):
+    import public_issue as pi
+    t = pi.T["mine"]
+    n = collections.Counter(p["who"] for p in posts)
+    known = [(w, k, profile(w)[1]) for w, k in n.most_common() if profile(w)[0]]
+    if known:
+        yield (t["who"], [t["who_fact"].format(n=len(known), of=len(n)), *(t["did"].format(account=w, n=pi.some_of("count_posts", k), affiliation=a) for w, k, a in known)],
+               [(w, f"https://github.com/{w}") for w, _, _ in known], [])
+
+
 def ideas(lo, hi, posts, files):
     """[(title, [fact lines], [(link text, url)], [(picture name, take, caption, url)])]"""
     import public_issue as pi
@@ -91,7 +179,7 @@ def ideas(lo, hi, posts, files):
         every = [p for b in big for p in b]
         title = t["burst"]["one" if len(big) == 1 else "many"].format(who=pi.number(len(big)).capitalize(), n=len(every), time=pi.lasted(every))
         shown = [pi.example(b) for b in big[:3]]
-        yield (title, [evidence.account(b[0]["who"]) + ". " + t["burst_one"].format(n=len(b), time=pi.lasted(b)) for b in big],
+        yield (title, [t["did"].format(account=b[0]["who"], n=t["burst_one"].format(n=len(b), time=pi.lasted(b)), affiliation=profile(b[0]["who"])[1]) for b in big],
                [(pi.short(p["url"]), p["url"]) for p in shown], [(f"burst-{i + 1}", dialog(p), pi.short(p["url"]), p["url"]) for i, p in enumerate(shown)])
     own = {}
     for p in posts:
@@ -101,17 +189,17 @@ def ideas(lo, hi, posts, files):
         pairs = pi.listed({pi.T["swap"].format(name=n, chip=chipnames.MAPPING[n]) for p in some for n in p["match"]["name"]}) if kind == "swapped" else ""
         p = pi.example(some)
         yield (t["nvidia_" + kind].format(repo=repo, pairs=pairs, names=pi.listed({n for x in some for n in x["names"]}), n=pi.some_of("count_posts", len(some))),
-               [evidence.account(w) for w in sorted({x["who"] for x in some})[:3]], [(pi.short(x["url"]), x["url"]) for x in some[:5]],
+               [f"{w}: {profile(w)[1]}" for w in sorted({x["who"] for x in some})[:3]], [(pi.short(x["url"]), x["url"]) for x in some[:5]],
                [(f"nvidia-{repo}-{kind}", dialog(p), pi.short(p["url"]), p["url"])])
     for c in files:
         url = f"https://github.com/{c['repo']}/commit/{c['sha']}"
         names = pi.listed({n for x in c["matches"] + c["dropped"] for n in x["name"]})
-        yield (t["files"].format(names=names, repo=c["repo"]), [t["files_fact"].format(lines=len(c["matches"]), dropped=len(c["dropped"]))], [(c["sha"][:8], url)],
+        yield (t["files"].format(names=names, repo=c["repo"]), [t["files_fact"].format(lines=len(c["matches"]), dropped=len(c["dropped"])), *commit_facts(c)], [(c["sha"][:8], url)],
                [(f"commit-{c['sha'][:8]}", boxed(url, [(c["matches"] or c["dropped"])[0]["name"][0]]), c["sha"][:8], url)])
     for p in posts:
         if pi.group(p) == "history":
             m = p["match"]
-            yield (t["history"].format(account=p["who"], deleted=m["deleted"], versions=m["versions"], names=pi.listed(p["names"])), [evidence.account(p["who"])], [(pi.short(p["url"]), p["url"])], [])
+            yield (t["history"].format(account=p["who"], deleted=m["deleted"], versions=m["versions"], names=pi.listed(p["names"])), [f"{p['who']}: {profile(p['who'])[1]}"], [(pi.short(p["url"]), p["url"])], [])
 
 
 def govinfo(r):
@@ -141,7 +229,7 @@ def section(lo, hi, posts, files):
     import public_issue as pi
     t, notes, folder = pi.T["mine"], [], pi.PAGES / str(lo)
     out = ["---", f"## {t['heading']}", t["note"]]
-    found = [*ideas(lo, hi, posts, files), *official(lo, notes)]
+    found = [*oddities(posts), *ideas(lo, hi, posts, files), *affiliations(posts), *official(lo, notes)]
     for title, facts, links, shots in found:
         lines = [evidence.md(" ".join(f.split())) for f in facts if f]
         bits = [pi.anchor(u, x) for x, u in links]

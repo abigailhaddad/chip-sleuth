@@ -33,6 +33,7 @@ heading:
   history: Edit history deleted
   files: Names taken out of files
 count_posts: {one: 1 post, many: "{n} posts"}
+count_accounts: {one: 1 account, many: "{n} accounts"}
 count_files: {one: 1 commit, many: "{n} commits"}
 means: "Alternate names: {names}."
 pair: "{name} is said to be the {chip}"
@@ -75,16 +76,27 @@ mine:
   note: Found by code, so open the links before posting. Screenshots show account names.
   none: Nothing stood out this week.
   burst: {one: "One account took chip names out of {n} posts in {time}", many: "{who} accounts took chip names out of {n} posts in {time}"}
-  burst_one: "{n} posts in {time}."
+  burst_one: "{n} posts in {time}"
   nvidia_swapped: "In NVIDIA's own {repo} repository, someone replaced {pairs}, in {n}"
   nvidia_removed: "In NVIDIA's own {repo} repository, {names} came out of {n}"
   files: "A commit took {names} out of files in {repo}"
   files_fact: "{lines} changed lines; {dropped} deleted files that contained a chip name."
-  history: "{account} deleted {deleted} of {versions} old versions of a post that used to name the {names}"
+  history: "Someone deleted {deleted} of {versions} old versions of a post that used to name the {names}"
   rule: "Commerce rule: {title}"
   rule_fact: "Published {published}, effective {effective}."
   doj: "Justice Department: {title}"
   doj_fact: "Released {day}."
+  who: What the accounts say about themselves
+  who_fact: "{n} of the {of} accounts in this issue list a school, employer or GitHub organization. This is what their public profiles say; nobody has checked it."
+  org: "GitHub organization: {orgs}"
+  says: "bio: “{bio}”"
+  no_affiliation: no affiliation listed
+  did: "{account}: {n}, {affiliation}"
+  repeat: "The replacement left nonsense behind: “{example}”"
+  repeat_fact: "{n} from {accounts} now say something like this. It used to say “{before}”."
+  left: "The chip name is gone, but the post still says “{word}”"
+  left_fact: "Still there in {n} when this was made. Example: “{example}”"
+  message: "The commit message says: “{message}”"
   record: "Use of {names} is at a monthly high"
   record_fact: "{name}: {n} GitHub posts opened in {month} so far. Highest earlier month: {before}, with {m}."
   chart: chart of every name
