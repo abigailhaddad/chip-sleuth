@@ -212,8 +212,13 @@ def files(state, gaps):
                 f = commit_finding(repo, c, diff, gone)
                 if matches:  # shown crossed out instead
                     f["quotes"] = f["quotes"][1:]
-                yield f | {"changes": matches[:3], "routine": not matches}
+                yield f | {"changes": matches[:3], "routine": not matches and not unexplained(gone)}
         heads[repo] = new[0]["sha"]
+
+
+def unexplained(names):
+    """A name nobody has explained is always worth a look."""
+    return bool(set(names) & set(chipnames.UNEXPLAINED))
 
 
 def keep_added(repo, c, diff):
@@ -230,7 +235,7 @@ def keep_added(repo, c, diff):
             out.parent.mkdir(exist_ok=True)
             out.write_text(text[:1_000_000])
         ADDED.append({"title": f"{repo}: {path} now names {', '.join(names)}", "url": c["html_url"],
-                      "routine": True, "facts": [f"{c['commit']['committer']['date'][:16].replace('T', ' ')} UTC, {c['commit']['message'].splitlines()[0][:140]}"] + ([] if text else ["The file could not be copied"]),
+                      "routine": not unexplained(names), "facts": [f"{c['commit']['committer']['date'][:16].replace('T', ' ')} UTC, {c['commit']['message'].splitlines()[0][:140]}"] + ([] if text else ["The file could not be copied"]),
                       "quotes": [("Lines added", "\n".join(l.strip()[:300] for l in plus if COVER.search(l.replace("_", " ")))[:1200])],
                       "save": [(f"https://raw.githubusercontent.com/{repo}/{c['sha']}/{urllib.parse.quote(path)}", names)]})
 
@@ -420,7 +425,7 @@ def single_edits(state, gaps):
                 cut = [l for e in es for l in difflib.unified_diff((e["before"] or "").splitlines(), (e["after"] or "").splitlines(), lineterm="", n=0)
                        if l[:1] == "-" and l[:3] != "---" and COVER.search(l)]
                 yield {"title": f"{who} took {', '.join(sorted(gone))} out of {public_issue.short(url)}", "url": url, "save": [url],
-                       "changes": changes[:3], "routine": not changes and not any(e.get("history") for e in es),
+                       "changes": changes[:3], "routine": not changes and not any(e.get("history") for e in es) and not unexplained(gone),
                        "facts": [f"Edited {es[0]['edited'][:16].replace('T', ' ')} UTC",
                                  evidence.account(who)] + [f"{e['history']['deleted']} of {e['history']['versions']} versions were deleted from the edit history by {who}, last at {e['edited'][:16].replace('T', ' ')} UTC"
                                                            for e in es if e.get("history")],

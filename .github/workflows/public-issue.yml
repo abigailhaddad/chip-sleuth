@@ -7,6 +7,13 @@ on:
   schedule:
     - cron: "23 23 * * 1"
   workflow_dispatch:
+    inputs:
+      week:
+        description: "Practice run, marked [Test], to PREVIEW_TO only: the Monday the week starts on (YYYY-MM-DD)"
+        default: ""
+      to:
+        description: "Practice run: last day, if the week is not over"
+        default: ""
 
 permissions:
   contents: write
@@ -29,4 +36,7 @@ jobs:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
           PREVIEW_TO: ${{ secrets.PREVIEW_TO }}
           MODE: ${{ vars.PUBLIC_SEND == 'true' && '--send' || '--draft' }}
-        run: python3 public_issue.py "$MODE"
+          WEEK: ${{ inputs.week }}
+          TO: ${{ inputs.to }}
+        run: |
+          if [ -n "$WEEK" ]; then python3 public_issue.py --test --week "$WEEK" ${TO:+--to "$TO"}; else python3 public_issue.py "$MODE"; fi
