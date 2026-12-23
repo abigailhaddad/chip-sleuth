@@ -37,7 +37,7 @@ subject, text, _ = body([post(1, "secretname", B, A + " Thanks @secretname")])
 shown = html.unescape(re.sub(r"<[^>]+>", "", text))
 tests["subject"] = subject == "Chip watch: a chip name taken out of a post"
 tests["account name only in links"] = "secretname" not in shown
-tests["name and change shown"] = "B30Z is said to be the B300" in shown and "8x <del>B30Z</del> <strong>GPU</strong> with driver 580" in text
+tests["name and change shown"] = "B30Z is an alternate name said to mean the B300" in shown and "B300 is an NVIDIA AI chip from its Blackwell generation" in shown and "“B30Z” became “GPU”" in shown and "8x <del>B30Z</del> <strong>GPU</strong> with driver 580" in text
 tests["nothing found, no issue"] = body([])[0] is None
 tests["name put back, left out"] = body([post(1, "a", B, A)], lambda u: (B, None))[0] is None
 tests["deleted post says so"] = pi.T["offline"] in body([post(1, "a", B, A)], lambda u: ("", "404"))[1]
@@ -65,7 +65,7 @@ odd = [post(1, "a", "GPU: 8 x B30Z/B300-class with driver 580.", "GPU: 8 x NVIDI
        post(3, "a", B + "\nBlackwell too.", A + "\nBlackwell too."), post(4, "a", B + "\nOn SM103.", A + "\nOn SM103.")]
 public_preview.load = lambda: odd
 pi.body_now = lambda url: (next(r["after"] for r in odd if r["url"] == url), None)
-got = list(post_ideas.oddities(pi.gather(*WEEK)[0]))
+got = [x for _, x in post_ideas.odd_finds(pi.gather(*WEEK)[0], [])]
 tests["leftovers are found"] = len(got) == 2 and "NVIDIA GPU/NVIDIA GPU" in got[0][0] and "Blackwell" in got[1][0] and "2 posts" in got[1][1][0]
 pi.body_now = lambda url: ("Rewritten since.", None)
 tests["leftovers fixed since are not reported"] = list(post_ideas.oddities(pi.gather(*WEEK)[0])) == []
@@ -73,6 +73,17 @@ im = Image.new("RGB", (600, 3000), "white"); d = ImageDraw.Draw(im); d.rectangle
 small = post_ideas.around_box(im)
 tests["tall screenshot is cropped around the box"] = small.height < 1400 and any(small.getpixel((100, y))[1] < 50 for y in range(small.height)) and small.getpixel((5, 5)) == (238, 238, 238)
 tests["the page counts read naturally"] = "\n1 post. Text" in (body([post(1, "a", B, A)]) and pi.full_list(*WEEK, *pi.gather(*WEEK)[:3]))
+tests["Eastern time"] = pi.eastern([{"when": "2026-12-17T04:01:00Z"}, {"when": "2026-12-17T04:16:00Z"}]) == "11:01 pm to 11:16 pm on December 16, Eastern time"
+tests["no odd find, no odd section"] = "Odd find" not in body([post(1, "a", B, A)])[1] and post_ideas.odd_one("x", []) is None
+real_gh, commit = post_ideas.evidence.gh, [{"repo": "NVIDIA/x", "sha": "1", "matches": [], "dropped": []}]
+own = {"name": "hello-world", "fork": False, "size": 0, "created_at": "2017-01-01", "description": "My first"}
+def fake(repos):
+    post_ideas.evidence.gh = lambda path: (repos if "/repos?" in path else {"author": {"login": "z"}, "commit": {"message": "m"}}, None, None)
+    return list(post_ideas.bare_accounts(commit))
+got = fake([own, {**own, "name": "x", "fork": True}])
+tests["an account with only a hello-world is an odd find"] = len(got) == 1 and "hello-world, it's from 2017, and it's empty. Its description: “My first”." in got[0][0]["public"][0]
+tests["an account with real projects is not"] = fake([own, {**own, "name": "engine", "size": 900}]) == [] and fake([{**own, "size": 900}]) == []
+post_ideas.evidence.gh = real_gh
 real = [post(n, "a", B.replace("B30Z", "B300"), A) for n in range(1, 8)]
 tests["real names: a burst counts, one does not"] = body(real)[0] is not None and body(real[:1])[0] is None
 

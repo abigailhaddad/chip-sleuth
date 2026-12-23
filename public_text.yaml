@@ -13,8 +13,8 @@ minutes: "{n} minutes"
 one_day: one day
 other: "other "
 lead_burst:
-  one: "On {day}, {who} account took NVIDIA chip names out of {posts} GitHub posts between {start} and {end} UTC."
-  many: "On {day}, {who} accounts took NVIDIA chip names out of {posts} GitHub posts between {start} and {end} UTC."
+  one: "On {day}, {who} account took NVIDIA chip names out of {posts} GitHub posts between {start} and {end} UTC ({eastern})."
+  many: "On {day}, {who} accounts took NVIDIA chip names out of {posts} GitHub posts between {start} and {end} UTC ({eastern})."
 lead_files:
   one: "On {day}, a commit took {names} out of files in {repos}."
   many: "{n} commits took NVIDIA chip names out of files in {repos}."
@@ -35,16 +35,70 @@ heading:
 count_posts: {one: 1 post, many: "{n} posts"}
 count_accounts: {one: 1 account, many: "{n} accounts"}
 count_files: {one: 1 commit, many: "{n} commits"}
-means: "Alternate names: {names}."
-pair: "{name} is said to be the {chip}"
-unknown: "{name}, meaning unknown"
+eastern: "{start} to {end} on {day}, Eastern time"
+generation:
+  one: "{chips} is an NVIDIA AI chip from its {generation} generation"
+  many: "{chips} are NVIDIA AI chips from its {generation} generation"
+pair:
+  one: "{names} is an alternate name said to mean the {chip}"
+  many: "{names} are alternate names said to mean the {chip}"
+unknown: "{name} is a name whose meaning is unknown"
+project: "{project} is {about}"
+projects:  # plain words for the GitHub projects, from their own descriptions; one left out here is simply not explained
+  sglang: open-source software for running AI models
+  vllm: open-source software for running AI models
+  TensorRT-LLM: NVIDIA's software for running AI models
+  flashinfer: open-source code that speeds up running AI models
+  tilelang: a programming language for GPU code
+  verl: open-source software for training AI models
+  slime: open-source software for training AI models
+  DeepGEMM: DeepSeek's code for fast math on GPUs
+  DeepEP: DeepSeek's software for moving data between GPUs
+  cuLA: inclusionAI's GPU code for AI models
+  AReaL: open-source software for training AI agents
+  FlashKDA: Moonshot AI's GPU code for its Kimi models
+  FlashQLA: the Qwen team's GPU code for AI models
+  Mooncake: the system that runs Moonshot AI's Kimi models
+  ktransformers: open-source software for running AI models on mixed hardware
+  Paddle: PaddlePaddle's toolkit for building AI models
+  FastDeploy: PaddlePaddle's software for running AI models
+  VeOmni: ByteDance's software for training AI models
+  hpc-ops: Tencent's GPU code for running AI models
+  cudnn-frontend: NVIDIA's code library for AI models on its GPUs
+  nccl: NVIDIA's software for moving data between GPUs
+  FlashTopK: Tencent's GPU code for AI models
+  agenticrl-bench: a set of tests for AI agents
+changed_to: "“{old}” became “{new}”"
+changed_out: "“{old}” was taken out"
+changed_in: "“{new}” was put in"
+odd:
+  heading: Odd find of the week
+  repeat: "A line that said “{before}” now says “{after}”. {n} now {have} something like it."
+  have: {one: has, many: have}
+  left: "{n} lost the chip name but still {say} “{word}”."
+  say: {one: says, many: say}
+  hello: "The account behind the {repo} commit has one public repository that isn't a copy of another project. It's called {name}, it's from {year}, and it's {size}."
+  hello_described: " Its description: “{about}”."
+  empty: empty
+  tiny: nearly empty
+  link: See it
+  alt_edit: "Screenshot of GitHub's edit history for {what}, with the removed words crossed out in red and the new words in green."
+  alt_left: "Screenshot of {what}, with a red box around the word {word}."
+  alt_hello: "Screenshot of the account's list of repositories, with a red box around {name}."
+trend:
+  heading: "Where {name} is turning up"
+  text: "{name}, said to mean the {chip}, was named in {n} GitHub posts opened in {month}, against {m} in {before}."
+  so_far: "{month} is at {n} so far."
+  title: "GitHub posts naming {name}, by month opened"
+  partial: so far
+  alt: "Bar chart of GitHub posts naming {name} by month: {values}."
+tips: Seen a chip name that isn't explained here? Reply to this email.
 burst: "{n} posts in {repos}, one account, {time}, {day}"
-example: "Example from {link}"
+example: "{changes}. Example from {link}"
 posts_shown: "{shown} of {n} posts shown."
 table: [Project, Posts, Was, Now]
 history_short: "{deleted} of the post's {versions} saved versions deleted. The post no longer names the {names}."
 see_all: See every edit, before and after
-key: "<del>Crossed out</del> words were taken out. **Bold** words were put in."
 source: "What each alternate name is said to stand for comes from [Promontory Labs](https://promontorylabs.com/blog/chips-1/)."
 footer: >-
   Covers {repos} GitHub repositories. An edit does not say why it was made.
@@ -96,6 +150,7 @@ mine:
   repeat_fact: "{n} from {accounts} now say something like this. It used to say “{before}”."
   left: "The chip name is gone, but the post still says “{word}”"
   left_fact: "Still there in {n} when this was made. Example: “{example}”"
+  hello: "The account behind the commit has one public repository of its own, and it is {name}"
   message: "The commit message says: “{message}”"
   record: "Use of {names} is at a monthly high"
   record_fact: "{name}: {n} GitHub posts opened in {month} so far. Highest earlier month: {before}, with {m}."

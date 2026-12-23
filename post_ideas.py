@@ -20,7 +20,7 @@ import evidence
 RECORD = 10  # a monthly high needs at least this many posts
 
 
-def around_box(im, above=260, below=900):
+def around_box(im, above=260, below=560):
     """The banner plus the part around the first red box, for pictures too tall to post."""
     if im.height <= 1500:
         return im
@@ -38,6 +38,29 @@ def around_box(im, above=260, below=900):
     out.paste(small.crop((0, 0, W, banner)), (0, 0))
     out.paste(small.crop((0, lo, W, hi)), (0, banner))
     return out
+
+
+def close_up(take):
+    """The same picture cut to the area right of and around the red box, so it can be read in an email."""
+    def closer(tmp):
+        from PIL import Image
+        png = take(tmp)
+        if not png:
+            return None
+        im = Image.open(png).convert("RGB")
+        px = im.load()
+        banner = next((y for y in range(im.height) if sum(abs(a - b) for a, b in zip(px[im.width - 5, y], px[im.width - 5, 2])) > 12), 0)
+        red = [(x, y) for y in range(banner, im.height, 2) for x in range(0, im.width, 2) if px[x, y][0] > 190 and px[x, y][1] < 50 and px[x, y][2] < 50]
+        if not red:
+            return png
+        left, top = max(0, min(x for x, _ in red) - 60), max(banner, min(y for _, y in red) - 60)
+        w, h = min(1300, im.width - left), min(320, im.height - top)
+        out = Image.new("RGB", (w, banner + h), "white")
+        out.paste(im.crop((0, 0, w, banner)), (0, 0))
+        out.paste(im.crop((left, top, left + w, top + h)), (0, banner))
+        out.save(tmp / "close.png")
+        return tmp / "close.png"
+    return closer
 
 
 def picture(folder, name, take):
@@ -118,7 +141,7 @@ def oddities(posts):
     """What the edits left behind, read from each post as it is now: a name replaced twice in a row, or a chip name gone while the chip's design is still named."""
     import public_issue as pi
     import public_preview as found
-    t = pi.T["mine"]
+    t, o = pi.T["mine"], pi.T["odd"]
     some = [p for p in posts if pi.group(p) == "removed"]
     want = {p["url"] for p in some}
     old = {}
@@ -141,14 +164,91 @@ def oddities(posts):
     if repeat:
         _, p, line, was = min(repeat, key=lambda r: (r[0], r[1]["url"]))
         accounts = len({r[1]["who"] for r in repeat})
-        yield (t["repeat"].format(example=clean(line.strip()[:120], p)), [t["repeat_fact"].format(n=pi.some_of("count_posts", len(repeat)), accounts=pi.some_of("count_accounts", accounts), before=clean(was.strip()[:120], p))],
+        yield {"public": (o["repeat"].format(before=clean(was.strip()[:120], p), after=clean(line.strip()[:120], p), n=pi.some_of("count_posts", len(repeat)), have=o["have"]["one" if len(repeat) == 1 else "many"]),
+                          o["alt_edit"].format(what=pi.short(p["url"])))}, (t["repeat"].format(example=clean(line.strip()[:120], p)), [t["repeat_fact"].format(n=pi.some_of("count_posts", len(repeat)), accounts=pi.some_of("count_accounts", accounts), before=clean(was.strip()[:120], p))],
                [(pi.short(r[1]["url"]), r[1]["url"]) for r in sorted(repeat, key=lambda r: r[0])[:4]], [("repeat", dialog(p), pi.short(p["url"]), p["url"])])
     if left:
         word = collections.Counter(w for _, w, _ in left).most_common(1)[0][0]
         left = [x for x in left if x[1] == word]  # the count is for the word in the title
         p, word, example = left[0]
-        yield (t["left"].format(word=word), [t["left_fact"].format(n=pi.some_of("count_posts", len(left)), example=clean(example, p))],
+        yield {"public": (o["left"].format(n=pi.some_of("count_posts", len(left)), say=o["say"]["one" if len(left) == 1 else "many"], word=word), o["alt_left"].format(what=pi.short(p["url"]), word=word))}, (t["left"].format(word=word), [t["left_fact"].format(n=pi.some_of("count_posts", len(left)), example=clean(example, p))],
                [(pi.short(q["url"]), q["url"]) for q, _, _ in left[:4]], [("left", boxed(p["url"], [word]), pi.short(p["url"]), p["url"])])
+
+
+def bare_accounts(files):
+    """Accounts behind a commit whose only public repository of their own is a hello-world or the like."""
+    import public_issue as pi
+    t, o = pi.T["mine"], pi.T["odd"]
+    for c in files:
+        d, _, err = evidence.gh(f"repos/{c['repo']}/commits/{c['sha']}")
+        who = None if err else (d.get("author") or {}).get("login")
+        repos, more, err = evidence.gh(f"users/{who}/repos?per_page=100") if who else ([], None, "no account")
+        own = [r for r in repos or [] if not r["fork"]]
+        if err or more or len(own) != 1 or not re.fullmatch(r"(?i)(my-?)?(hello-?_?world|first-?repo(sitory)?|test|demo)", own[0]["name"]) or own[0]["size"] > 20:
+            continue
+        r, url = own[0], f"https://github.com/{who}?tab=repositories"
+        text = o["hello"].format(repo=c["repo"].split("/")[1], name=r["name"], year=r["created_at"][:4], size=o["tiny" if r["size"] else "empty"])
+        text += o["hello_described"].format(about=r["description"]) if r["description"] else ""
+        yield {"public": (text, o["alt_hello"].format(name=r["name"]))}, (t["hello"].format(name=r["name"]), [text, f"{who}: {profile(who)[1]}"], [(who, url)], [("hello", close_up(boxed(url, [r["name"]])), who, url)])
+
+
+def odd_finds(posts, files):
+    """[(what subscribers read, the owner's version)], oddest first. Empty in a week with nothing odd."""
+    found = [*oddities(posts), *bare_accounts(files)]
+    order = {"repeat": 0, "hello": 1, "left": 2}
+    return sorted(found, key=lambda f: order[f[1][3][0][0]])
+
+
+def odd_one(lo, odd):
+    """The one for subscribers, with its picture. None if there is none, or no picture could be taken."""
+    import public_issue as pi
+    for public, (_, _, links, shots) in odd:
+        name, take, _, url = shots[0]
+        if path := picture(pi.PAGES / str(lo), name, take):
+            text, shows = public["public"]
+            return pi.T["odd"]["heading"], evidence.md(text), pi.anchor(url, pi.T["odd"]["link"]) + ".", path, shows
+    return None
+
+
+def trend(lo, posts, files, path=evidence.HERE / "reports/timeline/names.csv"):
+    """A year of monthly counts for the most used alternate name in this issue, if one is used enough to chart."""
+    import public_issue as pi
+    import timeline
+    t = pi.T["trend"]
+    seen = {n for p in posts for n in p["names"]} | {n for c in files for x in c["matches"] + c["dropped"] for n in x["name"]}
+    by = {}
+    for r in csv.DictReader(open(path)):
+        if r["name"] in seen & set(chipnames.MAPPING):
+            by.setdefault(r["name"], {})[r["month"]] = int(r["posts"])
+    if not by:
+        return None
+    name = max(by, key=lambda n: sum(c for _, c in sorted(by[n].items())[-12:]))
+    rows = sorted(by[name].items())[-12:]
+    whole = [r for r in rows if r[0] < f"{dt.date.today():%Y-%m}"]
+    if len(whole) < 7 or whole[-1][1] < RECORD:
+        return None
+    month = lambda m, f="%B %Y": dt.date.fromisoformat(m + "-01").strftime(f)
+    text = t["text"].format(name=name, chip=chipnames.MAPPING[name], n=whole[-1][1], month=month(whole[-1][0]), m=whole[-6][1], before=month(whole[-6][0]))
+    partial = len(rows) > len(whole)
+    if partial:
+        text += " " + t["so_far"].format(month=month(rows[-1][0], "%B"), n=rows[-1][1])
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(6, 3.2), facecolor=timeline.SURFACE)
+    bars = ax.bar(range(len(rows)), [n for _, n in rows], color=timeline.BLUE, width=0.7)
+    if partial:
+        bars[-1].set_alpha(0.45)
+    timeline.axes(ax, t["title"].format(name=name))
+    ax.set_xticks(range(len(rows)), [month(m, "%b") + (f"\n{m[:4]}" if i == 0 or m.endswith("-01") else "") + (f"\n{t['partial']}" if partial and i == len(rows) - 1 else "") for i, (m, _) in enumerate(rows)])
+    for i in {rows.index(whole[-6]), len(whole) - 1, len(rows) - 1}:
+        ax.annotate(f"{rows[i][1]:,}", (i, rows[i][1]), xytext=(0, 3), textcoords="offset points", ha="center", color=timeline.INK, fontsize=9)
+    fig.tight_layout()
+    out = pi.PAGES / str(lo) / "trend.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out, dpi=200, facecolor=timeline.SURFACE, metadata={"Software": None})
+    plt.close(fig)
+    return t["heading"].format(name=name), text, None, out, t["alt"].format(name=name, values=", ".join(f"{month(m)} {n}" for m, n in rows))
 
 
 def commit_facts(c):
@@ -225,11 +325,11 @@ def official(lo, notes):
         notes.append(t["not_checked"].format(what="Commerce and Justice Department records", error=type(err).__name__))
 
 
-def section(lo, hi, posts, files):
+def section(lo, hi, posts, files, odd):
     import public_issue as pi
     t, notes, folder = pi.T["mine"], [], pi.PAGES / str(lo)
     out = ["---", f"## {t['heading']}", t["note"]]
-    found = [*oddities(posts), *ideas(lo, hi, posts, files), *affiliations(posts), *official(lo, notes)]
+    found = [*(mine for _, mine in odd), *ideas(lo, hi, posts, files), *affiliations(posts), *official(lo, notes)]
     for title, facts, links, shots in found:
         lines = [evidence.md(" ".join(f.split())) for f in facts if f]
         bits = [pi.anchor(u, x) for x, u in links]

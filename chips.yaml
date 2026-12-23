@@ -37,3 +37,8 @@ unexplained:
     note: Alibaba PolarDB AIDB API capacity unit 'one L20N card' (aliyun-openapi-meta, 2026-10-16 on).
 
 real: [GB200, GB300, B200, B300]
+
+# NVIDIA's name for each chip's design, newest first; used to explain the names to readers
+generations:
+  Blackwell: [B200, B300, GB200, GB300]
+  Hopper: [H100, H200, H800]

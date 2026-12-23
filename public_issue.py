@@ -26,6 +26,7 @@ import sys
 from pathlib import Path
 
 import yaml
+from zoneinfo import ZoneInfo
 
 import chipnames
 import evidence
@@ -37,6 +38,7 @@ from common import WATCH_DIR, gh
 ROOT = Path(__file__).resolve().parent
 T = yaml.safe_load((ROOT / "public_text.yaml").read_text())
 PAGES = ROOT / "reports/issues"
+RAW = "https://raw.githubusercontent.com/abigailhaddad/chip-sleuth/main/"  # pictures in the email
 SHOWN, LINES = 3, 5  # lines from one commit, and posts listed one by one under a heading; the full list is a page in PAGES
 CLOUD_ONLY = ["reports/removals/*.jsonl.gz"]
 
@@ -124,33 +126,56 @@ def one(p, offline):
     return out + ([T["offline"]] if p["url"] in offline else [])
 
 
-def struck(m, logins=()):
-    """The sentence on one line: words taken out are crossed out, words put in are bold, long unchanged stretches are shortened."""
-    names = m["name"]
-    old = found.redact(found.cut(m["before"], names), logins)
+def steps(m, logins=()):
+    """[[same?, old text, new text]] for the sentence, word by word."""
+    old = found.redact(found.cut(m["before"], m["name"]), logins)
     if not m["after"]:
-        return f"<del>{evidence.md(old)}</del> {T['sentence_deleted']}"
-    after = m["after"] if len(m["after"]) < 320 and not old.startswith("...") else found.after_cut(m["before"], m["after"], names)
+        return [[False, old, ""]]
+    after = m["after"] if len(m["after"]) < 320 and not old.startswith("...") else found.after_cut(m["before"], m["after"], m["name"])
     a, b = (re.findall(r"\s+|[\w.]*\w|[^\w\s]", t) for t in (old, found.redact(after, logins)))
-    steps = []  # [same?, old text, new text]
+    out = []
     for tag, i, j, k, n in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
         x, y, same = "".join(a[i:j]), "".join(b[k:n]), tag == "equal"
-        if steps and not steps[-1][0] and (not same or not re.search(r"\w", x) and j < len(a) and n < len(b)):
-            steps[-1][1] += x  # punctuation between two changes belongs to the change
-            steps[-1][2] += y
+        if out and not out[-1][0] and (not same or not re.search(r"\w", x) and j < len(a) and n < len(b)):
+            out[-1][1] += x  # punctuation between two changes belongs to the change
+            out[-1][2] += y
         else:
-            steps.append([same, x, y])
-    out = []
-    for i, (same, x, y) in enumerate(steps):
+            out.append([same, x, y])
+    return out
+
+
+def struck(m, logins=()):
+    """The sentence on one line: words taken out are crossed out, words put in are bold, long unchanged stretches are shortened."""
+    all_, out = steps(m, logins), []
+    for i, (same, x, y) in enumerate(all_):
         if same:
-            head, tail = ("" if i == 0 else x[:45]), ("" if i == len(steps) - 1 else x[-45:])
+            head, tail = ("" if i == 0 else x[:45]), ("" if i == len(all_) - 1 else x[-45:])
             if len(x) > len(head) + len(tail) + 15:
                 x = re.sub(r"\s*\S*$", "", head) + ("… " if i == 0 else " … " if tail else "…") + re.sub(r"^\S*\s+", "", tail)
             out.append(evidence.md(x))
             continue
         lead, end = x[:len(x) - len(x.lstrip())] or y[:len(y) - len(y.lstrip())], x[len(x.rstrip()):] or y[len(y.rstrip()):]
         out.append(lead + " ".join(filter(None, [x.strip() and f"<del>{evidence.md(x.strip())}</del>", y.strip() and f"<strong>{evidence.md(y.strip())}</strong>"])) + end)
-    return " ".join("".join(out).split())
+    return " ".join("".join(out).split()) + ("" if m["after"] else " " + T["sentence_deleted"])
+
+
+def in_words(m, logins=()):
+    """The same changes as a sentence, because many screen readers do not announce crossed-out text."""
+    if not m["after"]:
+        return T["sentence_deleted"].strip("()").capitalize()
+    said = []
+    for same, x, y in steps(m, logins):
+        x, y = x.strip().strip(","), y.strip().strip(",")
+        if not same and (x or y):
+            said.append(evidence.md(T["changed_to" if x and y else "changed_out" if x else "changed_in"].format(old=x, new=y)))
+    return "; ".join(dict.fromkeys(said))
+
+
+def eastern(posts):
+    """'11:01 pm to 11:16 pm on December 16, Eastern time'"""
+    at = [dt.datetime.fromisoformat(p["when"].replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York")) for p in (posts[0], posts[-1])]
+    clock = lambda t: f"{t:%I:%M} ".lstrip("0") + ("am" if t.hour < 12 else "pm")
+    return T["eastern"].format(start=clock(at[0]), end=clock(at[1]), day=day_name(at[0].date()))
 
 
 def minutes(posts):
@@ -199,7 +224,7 @@ def example(posts):
 
 
 def table(rows):
-    cell = lambda t, x: f'<{t} style="text-align:left;padding:4px 14px 4px 0;border-bottom:1px solid #ddd">{x}</{t}>'
+    cell = lambda t, x: f'<{t}{" scope=col" if t == "th" else ""} style="vertical-align:top;text-align:left;padding:4px 14px 4px 0;border-bottom:1px solid #ddd">{x}</{t}>'
     return "<table>" + "".join("<tr>" + "".join(cell("td" if i else "th", x) for x in r) + "</tr>" for i, r in enumerate([T["table"], *rows])) + "</table>"
 
 
@@ -221,8 +246,18 @@ def dropped(c):
     return [T["dropped_one" if k == 1 else "dropped_many"].format(n=k, names=listed({n for d in c["dropped"] for n in d["name"]}, " or "))] if k else []
 
 
-def meanings(names):
-    return [T["pair"].format(name=n, chip=chipnames.MAPPING[n]) if n in chipnames.MAPPING else T["unknown"].format(name=n) for n in sorted(set(names) & set(chipnames.WATCH))]
+def explained(names, projects):
+    """What the names and projects in this issue are, in one or two short paragraphs."""
+    names = set(names)
+    chips = {n for n in names if n not in chipnames.WATCH} | {chipnames.MAPPING[n] for n in names if n in chipnames.MAPPING}
+    said = [T["generation"]["one" if len(some) == 1 else "many"].format(chips=listed(some), generation=g) for g, all_ in chipnames.GENERATIONS.items() if (some := chips & set(all_))]
+    stands = collections.defaultdict(list)
+    for n in names & set(chipnames.MAPPING):
+        stands[chipnames.MAPPING[n]].append(n)
+    said += [T["pair"]["one" if len(some) == 1 else "many"].format(names=listed(some), chip=chip) for chip, some in sorted(stands.items())]
+    said += [T["unknown"].format(name=n) for n in sorted(names & set(chipnames.UNEXPLAINED))]
+    about = [T["project"].format(project=evidence.md(p), about=T["projects"][p]) for p in sorted(projects) if p in T["projects"]]
+    return [". ".join(x) + "." for x in (said, about) if x]
 
 
 def full_list(lo, hi, posts, offline, files):
@@ -244,14 +279,14 @@ def full_list(lo, hi, posts, offline, files):
     return "\n\n".join(out + ["---", T["footer"].format(repos=len(tracker.REPOS)), T["source"]]) + "\n"
 
 
-def write(lo, hi, posts, offline, files):
-    """(subject, body) of the email."""
+def write(lo, hi, posts, offline, files, odd=None, trend=None):
+    """(subject, body) of the email. odd and trend come from post_ideas.py: (heading, text, link or None, picture path, what the picture shows)."""
     page = f"{evidence.REPO_FILES}{PAGES.relative_to(ROOT)}/{lo}.md"
     kinds = {k: [p for p in posts if group(p) == k] for k in ("removed", "swapped", "history")}
     big = main_burst(posts)
     first = sorted((p for b in big for p in b), key=lambda p: p["when"])
     left = {k: len(v) - (len(first) if k == "removed" else 0) for k, v in kinds.items()}
-    lead = [some_of("lead_burst", len(big), day=day_name(first[0]["day"]), posts=f"{len(first):,}", who=number(len(big)), start=first[0]["when"][11:16], end=first[-1]["when"][11:16])] if big else []
+    lead = [some_of("lead_burst", len(big), day=day_name(first[0]["day"]), posts=f"{len(first):,}", who=number(len(big)), start=first[0]["when"][11:16], end=first[-1]["when"][11:16], eastern=eastern(first))] if big else []
     if files:
         lead.append(some_of("lead_files", len(files), repos=listed({c["repo"].split("/")[1] for c in files}), day=day_name(files[0]["date"]),
                             names=listed({n for x in files[0]["matches"] + files[0]["dropped"] for n in x["name"]})))
@@ -266,14 +301,13 @@ def write(lo, hi, posts, offline, files):
 
     def heading(kind, n):
         return [] if alone else [f"## {T['heading'][kind]}: {some_of('count_' + ('files' if kind == 'files' else 'posts'), n)}"]
-    lost = [n for p in kinds["removed"] + kinds["history"] for n in p["names"]] + [n for c in files for x in c["matches"] + c["dropped"] for n in x["name"]]
-    if means := meanings(lost):  # the swaps table explains its own names
-        out.append(T["means"].format(names="; ".join(means)))
+    every = [n for p in posts for n in p["names"]] + [n for c in files for x in c["matches"] + c["dropped"] for n in x["name"]]
+    out += explained(every, {p["url"].split("/")[4] for p in posts if group(p) != "swapped"} | {c["repo"].split("/")[1] for c in files})  # the swaps table explains its own projects
     if files:
         out += heading("files", len(files))
         for c in files:
             out.append(f"**{commit_link(c)}**, {day_name(c['date'])}")
-            out += [f"{evidence.md(m['path'])}<br>{struck(m)}" for m in c["matches"][:SHOWN]]
+            out += [f"{evidence.md(m['path'])}<br>{struck(m)}<br>{in_words(m)}." for m in c["matches"][:SHOWN]]
             if len(c["matches"]) > SHOWN:
                 out.append(T["lines_shown"].format(shown=SHOWN, n=len(c["matches"])))
             out += dropped(c)
@@ -283,10 +317,10 @@ def write(lo, hi, posts, offline, files):
             p = example(b)
             repos = evidence.md(listed({x["url"].split("/")[4] for x in b}))
             out.append(f"**{T['burst'].format(n=len(b), repos=repos, time=lasted(b), day=day_name(b[0]['day']))}**<br>{struck(p['match'], (p['who'], p['author']))}<br>"
-                       + T["example"].format(link=anchor(p["url"], short(p["url"]))))
+                       + T["example"].format(changes=in_words(p["match"], (p["who"], p["author"])), link=anchor(p["url"], short(p["url"]))))
         alone_posts = [p for p in kinds["removed"] if not p["burst"]]
         for p in alone_posts[:LINES]:
-            out.append(f"**{anchor(p['url'], short(p['url']))}**, {day_name(p['day'])}<br>{struck(p['match'], (p['who'], p['author']))}" + (f"<br>{T['offline']}" if p["url"] in offline else ""))
+            out.append(f"**{anchor(p['url'], short(p['url']))}**, {day_name(p['day'])}<br>{struck(p['match'], (p['who'], p['author']))}<br>{in_words(p['match'], (p['who'], p['author']))}." + (f"<br>{T['offline']}" if p["url"] in offline else ""))
         if len(alone_posts) > LINES:
             out.append(T["posts_shown"].format(shown=LINES, n=len(alone_posts)))
     if kinds["swapped"]:
@@ -298,7 +332,8 @@ def write(lo, hi, posts, offline, files):
         for repo, some in sorted(repos.items(), key=lambda kv: (-len(kv[1]), kv[0])):
             was = sorted({n for p in some for n in p["match"]["name"]})
             links = ", ".join(anchor(p["url"], short(p["url"]).split(" ")[1]) for p in some) if len(some) <= 4 else anchor(page, some_of("count_posts", len(some)))
-            rows.append([evidence.md(repo), links, ", ".join(was), ", ".join(dict.fromkeys(chipnames.MAPPING[n] for n in was))])
+            about = T["projects"].get(repo)
+            rows.append([evidence.md(repo) + (f'<br><span style="color:#666;font-size:13px">{about}</span>' if about else ""), links, ", ".join(was), ", ".join(dict.fromkeys(chipnames.MAPPING[n] for n in was))])
         out.append(table(rows))
     if kinds["history"]:
         out += heading("history", len(kinds["history"]))
@@ -307,7 +342,11 @@ def write(lo, hi, posts, offline, files):
             out.append(f"**{anchor(p['url'], short(p['url']))}**, {day_name(p['day'])}<br>" + T["history_short"].format(deleted=m["deleted"], versions=m["versions"], names=listed(p["names"])))
         if len(kinds["history"]) > LINES:
             out.append(T["posts_shown"].format(shown=LINES, n=len(kinds["history"])))
-    out += [f"**{anchor(page, T['see_all'])}**", "---", T["key"], T["footer"].format(repos=len(tracker.REPOS)), T["source"]]
+    out += [f"**{anchor(page, T['see_all'])}**"]
+    for extra in filter(None, (odd, trend)):
+        title, text, link, path, shows = extra
+        out += [f"## {title}", text + (f" {link}" if link else ""), f'<img src="{RAW}{path.relative_to(ROOT)}" alt="{html.escape(shows)}" style="width:100%;max-width:600px;border:1px solid #ddd">']
+    out += ["---", T["tips"], T["footer"].format(repos=len(tracker.REPOS)), T["source"]]
     return subject, "\n\n".join(out)
 
 
@@ -378,11 +417,12 @@ def main():
     if not posts and not files:
         print(f"nothing to report for {week_name(lo, hi)}, so no issue")
         return
-    subject, body = write(lo, hi, posts, offline, files)
+    import post_ideas
+    odd = post_ideas.odd_finds(posts, files)
+    subject, body = write(lo, hi, posts, offline, files, post_ideas.odd_one(lo, odd), post_ideas.trend(lo, posts, files))
     PAGES.mkdir(parents=True, exist_ok=True)
     (PAGES / f"{lo}.md").write_text(full_list(lo, hi, posts, offline, files))
-    import post_ideas
-    mine = post_ideas.section(lo, hi, posts, files)
+    mine = post_ideas.section(lo, hi, posts, files, odd)
     if not live:
         a.out.mkdir(parents=True, exist_ok=True)
         (a.out / f"issue-{lo}.md").write_text(f"Subject: {subject}\n\n{body}\n")
