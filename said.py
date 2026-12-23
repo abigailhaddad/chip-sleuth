@@ -85,8 +85,13 @@ def load():
 
 
 def agree(name, rows=None):
-    """Repositories whose code says this name is the chip."""
-    return sorted({r["repo"] for r in (load() if rows is None else rows) if r["name"] == name and not r["denies"]})
+    """Repositories whose code says this name is the chip, leaving out any that also say it is not."""
+    rows = [r for r in (load() if rows is None else rows) if r["name"] == name]
+    return sorted({r["repo"] for r in rows} - set(disagree(name, rows)))
+
+
+def disagree(name, rows):
+    return sorted({r["repo"] for r in rows if r["name"] == name and r["denies"]})
 
 
 def page(rows):

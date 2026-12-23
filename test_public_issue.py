@@ -89,6 +89,8 @@ tests["code that states the pair counts"] = all(said.pairs(x, n) for x, n in [("
     ("8 × NVIDIA B300（设备报告名 L20D，compute capability 10.3）", "L20D"), ("NVIDIA H200, 143771 MiB (reported as `NVIDIA L20X`)", "L20X"), ("(B300 / B30Z): the hf backend fails", "B30Z")])
 tests["lists and claims about something else do not"] = not any(said.pairs(x, n) for x, n in [("{'h800': 1024, 'l20y': 1024, 'h200': 1024}", "L20Y"), ('"l20y" in device_name or "h800" in device_name', "L20Y"), ("(?:A800|H200|B300|B30Z|GB200)", "B30Z"), ("'NVIDIA L20X', 'H200', 'x'", "L20X")])
 tests["a line that says it is not the chip is a denial"] = said.denies("NVIDIA L20X 141GB (reports as `NVIDIA L20X`; **not** a true H200)", "L20X") and not said.denies("L20X is the H200", "L20X")
+some = [{"name": "L20X", "repo": r, "denies": d} for r, d in (("a/a", False), ("b/b", False), ("b/b", True))]
+tests["a repository that says both is not counted as agreeing"] = said.agree("L20X", some) == ["a/a"] and said.disagree("L20X", some) == ["b/b"]
 context.evidence.gh = lambda path: ([{"number": 7, "html_url": "u", "body": "## Summary\n\nTidies docs.\n\nAlso dropped: files that embed hardware identifiers that should not be published in a public repository.\n\nMore."}], None, None)
 tests["the stated reason is quoted whole"] = context.reason({"repo": "a/b", "sha": "1"}) == ("Also dropped: files that embed hardware identifiers that should not be published in a public repository.", 7, "u")
 context.evidence.gh = lambda path: ([{"number": 7, "html_url": "u", "body": "Tidies docs."}], None, None)

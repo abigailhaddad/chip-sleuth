@@ -2,7 +2,7 @@
 
 Lines found by searching GitHub for the alternate name and the real chip name together. These are the authors' own statements and nobody has checked their hardware. Later copies of the same file in other repositories are listed too. GitHub returns at most 1,000 files per name, so there may be more. Articles and link lists are left out.
 
-## L20X: 9 repositories say H200
+## L20X: 8 repositories say H200
 
 - [GONGSHUKAI/Think-RUA](https://github.com/GONGSHUKAI/Think-RUA/blob/0dd5a560de4d4599eb7a33b92d7bbf3a4d978868/scripts/gpu_process_variables.sh), on the first search, 2026-12-23: \# the CUDA toolkit lives in the environment install.sh built, or /usr/local/cuda-12.8 on L20X/H200 cu129 builds
 - [InferMatrixLab/system1-omni](https://github.com/InferMatrixLab/system1-omni/blob/3a93485528205ce0796a456a01b4e75b55440a1c/benchmarks/gdn/README.md), on the first search, 2026-12-23: device as \`NVIDIA L20X\`; H200 is the corrected hardware label used here.

@@ -140,6 +140,9 @@ machines:
 said:
   one: "Code in one other public repository also says {name} is the {chip}"
   many: "Code in {n} other public repositories also says {name} is the {chip}"
+  against:
+    one: "One says it is not"
+    many: "{n} say it is not"
   link: "See the lines"
   new: "New this week: {link} says “{line}”"
 

@@ -255,6 +255,8 @@ def said_in_code(names, lo, hi):
         return []
     name = max(sorted(count), key=count.get)
     text = T["said"]["one" if count[name] == 1 else "many"].format(n=number(count[name]), name=name, chip=chipnames.MAPPING[name])
+    against = len(said.disagree(name, rows))
+    text += ". " + T["said"]["against"]["one" if against == 1 else "many"].format(n=number(against).capitalize()) if against else ""
     out = [f"{text}. {anchor(evidence.REPO_FILES + 'reports/said_in_code/README.md', T['said']['link'])}."]
     new = {r["repo"]: r for r in rows if not r["first"] and not r["denies"] and str(lo) <= r["seen"] <= str(hi)}
     return out + [T["said"]["new"].format(link=anchor(r["url"], r["repo"]), line=evidence.md(r["line"][:200] + ("…" if len(r["line"]) > 200 else ""))) for r in list(new.values())[:SHOWN]]
