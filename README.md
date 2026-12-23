@@ -18,7 +18,7 @@ Data: [names.csv](reports/timeline/names.csv). Names: [chips.yaml](chips.yaml).
 
 ![Running total of GitHub posts that lost a chip name in an edit](charts/edits.png)
 
-The top line counts every post where a person's edit took out a chip name, and most of those are ordinary rewrites. The bottom line counts the posts that pass the rule for the public Chip watch email: the name went and the rest of the sentence stayed, an alternate name was swapped for the real one, or old versions were deleted from the edit history. The rule is in [public_rule.py](public_rule.py). An edit does not say why it was made.
+The top line counts every post where a person's edit took out a chip name, and most of those are ordinary rewrites. The bottom line counts the posts that pass the rule for the public Chip watch email: the name went and the rest of the sentence stayed, an alternate name was swapped for the real one, or old versions were deleted from the edit history. The rule is in [public_rule.py](public_rule.py). An edit does not say why it was made. Twelve of the 38 projects were added on December 23, 2026 and are only counted from December 21.
 
 Data: [edits.csv](reports/timeline/edits.csv).
 

@@ -23,7 +23,10 @@ tile-ai/tilelang verl-project/verl THUDM/slime deepseek-ai/DeepGEMM deepseek-ai/
 inclusionAI/cuLA areal-project/AReaL MoonshotAI/FlashKDA QwenLM/FlashQLA kvcache-ai/Mooncake
 kvcache-ai/ktransformers PaddlePaddle/Paddle PaddlePaddle/FastDeploy bytedance-iaas/AsymGEMM
 ByteDance-Seed/VeOmni Tencent/hpc-ops MiniMax-AI/MSA NVIDIA/cudnn-frontend NVIDIA/nccl
-Tencent-Hunyuan/FlashTopK yulangz/WeftMoE eigent-ai/agenticrl-bench""".split()
+Tencent-Hunyuan/FlashTopK yulangz/WeftMoE eigent-ai/agenticrl-bench
+vllm-project/vllm-omni vllm-project/vllm-gr vllm-project/afd-plugin modelscope/FunASR InferMatrixLab/InferRSI
+InferMatrixLab/system1-omni X-GenGroup/Flow-Factory QwenAudio/Qwen-Audio-Jev fla-org/flash-linear-attention
+openJiuwen-ai/agent-infer redai-studio/Relax NVIDIA/Megatron-LM""".split()  # the last 12 were added 2026-12-23 and are covered from 2026-12-21
 EDITS = "lastEditedAt url author{login}"
 
 

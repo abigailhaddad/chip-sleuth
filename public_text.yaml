@@ -68,6 +68,18 @@ projects:  # plain words for the GitHub projects, from their own descriptions; o
   nccl: NVIDIA's software for moving data between GPUs
   FlashTopK: Tencent's GPU code for AI models
   agenticrl-bench: a set of tests for AI agents
+  vllm-omni: open-source software for running AI models that handle images, audio and video
+  vllm-gr: open-source software for running recommendation models
+  afd-plugin: an add-on for vLLM that splits a model's work across machines
+  FunASR: ModelScope's speech recognition toolkit
+  InferRSI: open-source software for speeding up AI models
+  system1-omni: open-source software for running AI models
+  Flow-Factory: open-source software for fine-tuning AI models
+  Qwen-Audio-Jev: a model that answers questions about audio
+  flash-linear-attention: open-source code for efficient AI models
+  agent-infer: open-source software for running AI agents
+  Relax: open-source software for training AI models
+  Megatron-LM: NVIDIA's software for training AI models
 changed_to: "“{old}” became “{new}”"
 changed_out: "“{old}” was taken out"
 changed_in: "“{new}” was put in"

@@ -4,7 +4,19 @@
   "inclusionAI/cuLA": "7116e4098604cfdd1d3ae076b44a4cbd21641fc9",
   "Tencent-Hunyuan/FlashTopK": "4a1d2c1d2230592be0eba5d6c1a7b68a951a6c50",
   "yulangz/WeftMoE": "c9bd995eca84781b62b92837c0ef39f25131691a",
-  "eigent-ai/agenticrl-bench": "f63c9b3b8ea9e291a89bcbad4ad5213c4d16c66e"
+  "eigent-ai/agenticrl-bench": "f63c9b3b8ea9e291a89bcbad4ad5213c4d16c66e",
+  "vllm-project/vllm-omni": "997f08881a5786baa3b78131c74e2c556378a72d",
+  "vllm-project/vllm-gr": "bde5b1b5e43f68a72446551dab2730cad522167c",
+  "vllm-project/afd-plugin": "b72fe4419beb4d6995656212b17da68c7137ca57",
+  "modelscope/FunASR": "43f434c0130aff53a496ab8641c9f274e0a89af5",
+  "InferMatrixLab/InferRSI": "d059991c8f5c2c9cd8f8688602e4406defc72ae0",
+  "InferMatrixLab/system1-omni": "3a93485528205ce0796a456a01b4e75b55440a1c",
+  "X-GenGroup/Flow-Factory": "64e7004bbfca324a2342362c08ba86c380f6ffea",
+  "QwenAudio/Qwen-Audio-Jev": "81a243e5750121b557b38aa12695d47154dfdae8",
+  "fla-org/flash-linear-attention": "6481b9fa436b07911a227d12ba0b8f59cb6b0c96",
+  "openJiuwen-ai/agent-infer": "4bce9ca269999c99615605cbd5d4706c8b198c98",
+  "redai-studio/Relax": "47920b3ebdeafe81235a6e31dc83ba59b706ae33",
+  "NVIDIA/Megatron-LM": "aad533c54c6b37dd1d4c5b5a8d4d2487270775c4"
  },
  "papers": {
   "2402.06194": 2,
