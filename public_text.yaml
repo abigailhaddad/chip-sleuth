@@ -122,6 +122,26 @@ commit: "commit {sha}"
 lines_shown: "{shown} of {n} changed lines shown."
 dropped_one: "The same commit deleted 1 file that contained {names}."
 dropped_many: "The same commit deleted {n} files that contained {names}."
+reason: "{link} says: “{sentence}”"
+pull: "The pull request"
+kept: "Before that, the project had {n} files of this kind. Only the {gone} naming {names} were deleted. The ones kept include files naming {kept}."
+by_author:
+  one: The post's own author made the change.
+  all: "In all {n} posts, the post's own author made the change."
+  some: "In {k} of the {n} posts, the post's own author made the change."
+machines:
+  heading: A machine named beside the chip
+  swapped: "{link} says its tests ran on “{machine}”. On {day}, its author changed the chip name there from {old} to {new} and left the machine's name in."
+  removed: "{link} says its tests ran on “{machine}”. On {day}, {old} was taken out and the machine's name was left in."
+  commit: "The files changed in {link} say tests ran on “{machine}”."
+  domain: "{k} of its {n} commits use {domain} addresses."
+  domain_all: "All {n} of its commits use {domain} addresses."
+  before: Archived copy from before the change
+said:
+  one: "Code in one other public repository also says {name} is the {chip}"
+  many: "Code in {n} other public repositories also says {name} is the {chip}"
+  link: "See the lines"
+  new: "New this week: {link} says “{line}”"
 
 mine:
   heading: "Only in your copy: could be a post"

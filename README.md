@@ -10,6 +10,10 @@ Issues and pull requests whose text says "NVIDIA" and then the name, by the mont
 
 Data: [names.csv](reports/timeline/names.csv). Names: [chips.yaml](chips.yaml).
 
+## What public code says the names mean
+
+[Lines from public code and docs](reports/said_in_code/README.md) that say what an alternate name is, such as "The driver/scheduler labels this H200 device L20X." Searched every day by [said.py](said.py). Platforms named beside the chips, and the pages that show whose they are, are in [machines.yaml](machines.yaml).
+
 ## Posts that lost a chip name
 
 ![Running total of GitHub posts that lost a chip name in an edit](charts/edits.png)

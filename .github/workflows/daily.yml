@@ -40,6 +40,13 @@ jobs:
           git add reports
           git diff --cached --quiet || git commit -qm "Daily run"
           git pull -q --rebase && git push -q
+      - name: Search public code for lines that explain a name
+        continue-on-error: true
+        run: |
+          python3 said.py || echo "::warning::some names were not searched"
+          git add reports/said_in_code
+          git diff --cached --quiet || git commit -qm "Update what public code says the names mean"
+          git pull -q --rebase && git push -q
       - name: Update the README charts
         run: |
           pip install -q matplotlib

@@ -84,6 +84,32 @@ got = fake([own, {**own, "name": "x", "fork": True}])
 tests["an account with only a hello-world is an odd find"] = len(got) == 1 and "hello-world, it's from 2017, and it's nearly empty. Its description: “My first”." in got[0][0]["public"][0]
 tests["an account with real projects is not"] = fake([own, {**own, "name": "engine", "size": 900}]) == [] and fake([{**own, "size": 900}]) == []
 post_ideas.evidence.gh = real_gh
+import context, said
+tests["code that states the pair counts"] = all(said.pairs(x, n) for x, n in [("The driver/scheduler labels this H200 device L20X.", "L20X"), ("# note hard code for h200 as h200 is detected as L20X in aistudio", "L20X"),
+    ("8 × NVIDIA B300（设备报告名 L20D，compute capability 10.3）", "L20D"), ("NVIDIA H200, 143771 MiB (reported as `NVIDIA L20X`)", "L20X"), ("(B300 / B30Z): the hf backend fails", "B30Z")])
+tests["lists and claims about something else do not"] = not any(said.pairs(x, n) for x, n in [("{'h800': 1024, 'l20y': 1024, 'h200': 1024}", "L20Y"), ('"l20y" in device_name or "h800" in device_name', "L20Y"), ("(?:A800|H200|B300|B30Z|GB200)", "B30Z"), ("'NVIDIA L20X', 'H200', 'x'", "L20X")])
+tests["a line that says it is not the chip is a denial"] = said.denies("NVIDIA L20X 141GB (reports as `NVIDIA L20X`; **not** a true H200)", "L20X") and not said.denies("L20X is the H200", "L20X")
+context.evidence.gh = lambda path: ([{"number": 7, "html_url": "u", "body": "## Summary\n\nTidies docs.\n\nAlso dropped: files that embed hardware identifiers that should not be published in a public repository.\n\nMore."}], None, None)
+tests["the stated reason is quoted whole"] = context.reason({"repo": "a/b", "sha": "1"}) == ("Also dropped: files that embed hardware identifiers that should not be published in a public repository.", 7, "u")
+context.evidence.gh = lambda path: ([{"number": 7, "html_url": "u", "body": "Tidies docs."}], None, None)
+tests["no reason, nothing quoted"] = context.reason({"repo": "a/b", "sha": "1"}) is None
+def tree(kept_too, alias_left=False):
+    import base64
+    names = [f"g/{d}/{i}.json" for d in "abcd" for i in range(3)]
+    def gh(path):
+        if "/trees/" in path:
+            return {"truncated": False, "tree": [{"path": n} for n in names if "old" in path or not n.startswith("g/a/") and (kept_too or not n.startswith("g/b/"))]}, None, None
+        if "/contents/" in path:
+            return {"content": base64.b64encode(b"NVIDIA L20D" if alias_left else b"NVIDIA H200").decode()}, None, None
+        return {"parents": [{"sha": "old"}]}, None, None
+    context.evidence.gh = gh
+    return context.kept({"repo": "a/b", "sha": "new", "dropped": [{"path": f"g/a/{i}.json", "name": ["L20X"]} for i in range(3)]})
+tests["only the alternate names deleted"] = tree(True) == (12, 3, ["H200"])
+tests["not said when others went or an alternate name stayed"] = tree(False) is None and tree(True, True) is None
+context.evidence.gh = real_gh
+AI = context.MACHINES["AIStudio"]["match"]
+tests["platform names"] = bool(re.search(AI, "on `aistudio-workflow_1-x`")) and bool(re.search(AI, "The AIStudio H200 allocation")) and not re.search(AI, "https://aistudio.google.com/apikey")
+tests["who made the change"] = pi.by_author([{"who": "a", "author": "a"}] * 3)[0].startswith("In all 3") and pi.by_author([{"who": "a", "author": "b"}]) == [] and "1 of the 2" in pi.by_author([{"who": "a", "author": "a"}, {"who": "a", "author": "b"}])[0]
 real = [post(n, "a", B.replace("B30Z", "B300"), A) for n in range(1, 8)]
 tests["real names: a burst counts, one does not"] = body(real)[0] is not None and body(real[:1])[0] is None
 

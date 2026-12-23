@@ -32,6 +32,7 @@ import chipnames
 import evidence
 import public_preview as found
 import public_rule
+import said
 import tracker
 from common import WATCH_DIR, gh
 
@@ -246,6 +247,53 @@ def dropped(c):
     return [T["dropped_one" if k == 1 else "dropped_many"].format(n=k, names=listed({n for d in c["dropped"] for n in d["name"]}, " or "))] if k else []
 
 
+def said_in_code(names, lo, hi):
+    """How many public repositories explain the most explained name in this issue, and any line first found this week."""
+    rows = said.load()
+    count = {n: len(said.agree(n, rows)) for n in set(names) & set(chipnames.MAPPING)}
+    if not count or not max(count.values()):
+        return []
+    name = max(sorted(count), key=count.get)
+    text = T["said"]["one" if count[name] == 1 else "many"].format(n=number(count[name]), name=name, chip=chipnames.MAPPING[name])
+    out = [f"{text}. {anchor(evidence.REPO_FILES + 'reports/said_in_code/README.md', T['said']['link'])}."]
+    new = {r["repo"]: r for r in rows if not r["first"] and not r["denies"] and str(lo) <= r["seen"] <= str(hi)}
+    return out + [T["said"]["new"].format(link=anchor(r["url"], r["repo"]), line=evidence.md(r["line"][:200] + ("…" if len(r["line"]) > 200 else ""))) for r in list(new.values())[:SHOWN]]
+
+
+def by_author(posts):
+    k, n = sum(p["who"] == p["author"] for p in posts), len(posts)
+    t = T["by_author"]
+    return [t["one"] if n == 1 else t["all"].format(n=n) if k == n else t["some"].format(k=k, n=n)] if k else []
+
+
+def around(posts, files):
+    """What the network says about this issue: {"commits": {sha: [lines]}, "machines": [paragraphs]}. See context.py."""
+    import context
+    commits, out, t = {}, [], T["machines"]
+    for c in files:
+        some = commits.setdefault(c["sha"], [])
+        if why := context.reason(c):
+            some.append(T["reason"].format(link=anchor(why[2], T["pull"]), sentence=evidence.md(why[0])))
+        if k := context.kept(c):
+            some.append(T["kept"].format(n=f"{k[0]:,}", gone=k[1], names=listed({n for d in c["dropped"] for n in d["name"]}, " or "), kept=listed(k[2])))
+    for platform, found_ in context.machines(posts, files).items():
+        d = context.MACHINES[platform]
+        for kind, x, machine in found_[:LINES]:
+            if kind == "commit":
+                out.append(t["commit"].format(link=commit_link(x), machine=evidence.md(machine)))
+                continue
+            old = x["match"]["name"]
+            line = t["swapped" if group(x) == "swapped" and x["who"] == x["author"] else "removed"].format(
+                link=anchor(x["url"], short(x["url"])), machine=evidence.md(machine), day=day_name(x["day"]), old=listed(old), new=listed({chipnames.MAPPING.get(n, n) for n in old}))
+            have, n = context.domains(x["url"], d["domains"])
+            line += "".join(" " + t["domain_all" if k == n else "domain"].format(k=k, n=n, domain=w) for w, k in have.items())
+            if copy := context.archived(x["url"], x["when"], old[0]):
+                line += f" {anchor(copy, t['before'])}."
+            out.append(line)
+        out.append(d["about"].strip())
+    return {"commits": commits, "machines": out}
+
+
 def explained(names, projects):
     """What the names and projects in this issue are, in one or two short paragraphs."""
     names = set(names)
@@ -260,7 +308,7 @@ def explained(names, projects):
     return [". ".join(x) + "." for x in (said, about) if x]
 
 
-def full_list(lo, hi, posts, offline, files):
+def full_list(lo, hi, posts, offline, files, more=None):
     """Every edit in the issue, before and after, as a page in this repository."""
     out = [f"# {T['page_title'].format(week=week_name(lo, hi))}", T["page_lead"].format(what=listed([some_of("count_" + k, len(v)) for k, v in (("posts", posts), ("files", files)) if v]))]
     for kind in ("removed", "swapped", "history"):
@@ -275,11 +323,13 @@ def full_list(lo, hi, posts, offline, files):
         out.append(T["item"].format(link=commit_link(c), day=day_name(c["date"]), what=what([{"match": m, "names": m["name"]} for m in c["matches"]])))
         for m in c["matches"]:
             out += [evidence.md(m["path"]) + ":", quoted(m)]
-        out += dropped(c)
+        out += dropped(c) + (more or {"commits": {}})["commits"].get(c["sha"], [])
+    if more and more["machines"]:
+        out += [f"## {T['machines']['heading']}", *more["machines"]]
     return "\n\n".join(out + ["---", T["footer"].format(repos=len(tracker.REPOS)), T["source"]]) + "\n"
 
 
-def write(lo, hi, posts, offline, files, odd=None, trend=None):
+def write(lo, hi, posts, offline, files, odd=None, trend=None, more=None):
     """(subject, body) of the email. odd and trend come from post_ideas.py: (heading, text, link or None, picture path, what the picture shows)."""
     page = f"{evidence.REPO_FILES}{PAGES.relative_to(ROOT)}/{lo}.md"
     kinds = {k: [p for p in posts if group(p) == k] for k in ("removed", "swapped", "history")}
@@ -296,6 +346,7 @@ def write(lo, hi, posts, offline, files, odd=None, trend=None):
     top = "burst" if big else "files" if files else next(k for k in ("removed", "swapped", "history") if left[k])
     subject = (T["subject"]["burst"].format(n=f"{len(first):,}", time=lasted(first)) if big else T["subject"]["files"].format(repos=listed({c["repo"].split("/")[1] for c in files})) if files
                else some_of_subject(top, left[top]))
+    more = more or {"commits": {}, "machines": []}  # from around()
     out = [T["week"].format(week=week_name(lo, hi)), " ".join(lead)]
     alone = len(posts) + len(files) < 3  # one or two items need no headings
 
@@ -303,6 +354,7 @@ def write(lo, hi, posts, offline, files, odd=None, trend=None):
         return [] if alone else [f"## {T['heading'][kind]}: {some_of('count_' + ('files' if kind == 'files' else 'posts'), n)}"]
     every = [n for p in posts for n in p["names"]] + [n for c in files for x in c["matches"] + c["dropped"] for n in x["name"]]
     out += explained(every, {p["url"].split("/")[4] for p in posts if group(p) != "swapped"} | {c["repo"].split("/")[1] for c in files})  # the swaps table explains its own projects
+    out += said_in_code(every, lo, hi)
     if files:
         out += heading("files", len(files))
         for c in files:
@@ -310,7 +362,7 @@ def write(lo, hi, posts, offline, files, odd=None, trend=None):
             out += [f"{evidence.md(m['path'])}<br>{struck(m)}<br>{in_words(m)}." for m in c["matches"][:SHOWN]]
             if len(c["matches"]) > SHOWN:
                 out.append(T["lines_shown"].format(shown=SHOWN, n=len(c["matches"])))
-            out += dropped(c)
+            out += dropped(c) + more["commits"].get(c["sha"], [])
     if kinds["removed"]:
         out += heading("removed", len(kinds["removed"]))
         for b in bursts(posts):
@@ -334,7 +386,7 @@ def write(lo, hi, posts, offline, files, odd=None, trend=None):
             links = ", ".join(anchor(p["url"], short(p["url"]).split(" ")[1]) for p in some) if len(some) <= 4 else anchor(page, some_of("count_posts", len(some)))
             about = T["projects"].get(repo)
             rows.append([evidence.md(repo) + (f'<br><span style="color:#666;font-size:13px">{about}</span>' if about else ""), links, ", ".join(was), ", ".join(dict.fromkeys(chipnames.MAPPING[n] for n in was))])
-        out.append(table(rows))
+        out += [table(rows)] + by_author(kinds["swapped"])
     if kinds["history"]:
         out += heading("history", len(kinds["history"]))
         for p in kinds["history"][:LINES]:
@@ -342,6 +394,8 @@ def write(lo, hi, posts, offline, files, odd=None, trend=None):
             out.append(f"**{anchor(p['url'], short(p['url']))}**, {day_name(p['day'])}<br>" + T["history_short"].format(deleted=m["deleted"], versions=m["versions"], names=listed(p["names"])))
         if len(kinds["history"]) > LINES:
             out.append(T["posts_shown"].format(shown=LINES, n=len(kinds["history"])))
+    if more["machines"]:
+        out += [f"## {T['machines']['heading']}", *more["machines"]]
     out += [f"**{anchor(page, T['see_all'])}**"]
     for extra in filter(None, (odd, trend)):
         title, text, link, path, shows = extra
@@ -419,9 +473,10 @@ def main():
         return
     import post_ideas
     odd = post_ideas.odd_finds(posts, files)
-    subject, body = write(lo, hi, posts, offline, files, post_ideas.odd_one(lo, odd), post_ideas.trend(lo, posts, files))
+    more = around(posts, files)
+    subject, body = write(lo, hi, posts, offline, files, post_ideas.odd_one(lo, odd), post_ideas.trend(lo, posts, files), more)
     PAGES.mkdir(parents=True, exist_ok=True)
-    (PAGES / f"{lo}.md").write_text(full_list(lo, hi, posts, offline, files))
+    (PAGES / f"{lo}.md").write_text(full_list(lo, hi, posts, offline, files, more))
     mine = post_ideas.section(lo, hi, posts, files, odd)
     if not live:
         a.out.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,11 @@
+# Names of computing platforms that turn up beside chip names, and what shows whose they are.
+# Add one only with a public page that ties the name to the owner.
+AIStudio:
+  match: '(?i)\bai ?studio(?:-[\w-]+)?\b(?!\.(?:google|baidu))'
+  owner: Ant Group
+  domains: [antgroup.com, alipay.com]  # commit addresses that support the match for a given pull request
+  about: >-
+    AIStudio is also the name of a platform at Ant Group, the company behind Alipay. Ant's public code
+    [connects to it at aistudio.alipay.com](https://web.archive.org/web/20261223204840/https://raw.githubusercontent.com/inclusionAI/Avernet/55283751e22acb1d6f6b629ada9aeb6ad88a5bc6/apps/evolverun/clawweb/public/modules/clawinsight/server/services/aistudio-service.ts)
+    and says ["h200 is detected as L20X in aistudio"](https://web.archive.org/web/20261212111712/https://github.com/inclusionAI/Duo/blob/b2f308cfcb483e42a8bb5573d09df250ab19a413/duo/runtime/tools/utils.py).
+    Other companies use the name too. None of this shows who owns the machines or where they are.
