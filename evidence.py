@@ -6,6 +6,8 @@ A finding is a dict:
   quotes          [(label, text)] shown as quoted blocks
   shots           [(url, [texts to box], caption)] taken with boxshot.py, logged out
   edits           [{url, editor, edited, removed}] shown as GitHub's own edit-history dialog
+  changes         matches from public_rule.py: the sentence, with the name crossed out
+  routine         True if it is probably ordinary, so it gets one line
   save            [(url, [texts the archived copy must contain])], or just urls; see archive.py
 """
 import concurrent.futures as cf
@@ -148,25 +150,42 @@ def md(text):
     return "".join(f'<a href="{html.escape(p)}">{plain(p)}</a>' if i % 2 else plain(p) for i, p in enumerate(parts))
 
 
-def markdown(sections, head, tail):
-    """The email as a Buttondown body. Screenshots are links to this repo, not pictures."""
+def quoted(label, text, most=500):
+    """A label and a quotation, cut at `most` characters."""
+    joined = re.sub(r"(?<=\S)\n(?!\s*(?:[-*#|>]|\d+\.|\n))\s*", " ", text[:most])  # undo hard line breaks inside a paragraph
+    lines = [md(l.strip()) for l in joined.splitlines() if l.strip()]
+    return [f"{md(label)}" + (f" (first {most} of {len(text):,} characters)" if len(text) > most else "") + ":", "\n".join(f"> {l}<br>" for l in lines)] if lines else []
+
+
+def markdown(head, worth, routine, missed, notes, checked, late):
+    """The daily email as a Buttondown body: what is worth a look, what is probably routine, what could not be checked, then the small print."""
+    import public_issue
+    t = public_issue.T["daily"]
+    a = lambda url, text: f'<a href="{html.escape(url)}">{md(text)}</a>'
     out = [head]
-    for title, found in sections:
-        out.append(f"## {md(title)} ({len(found)})")
-        for f in found:
-            out.append(f'### <a href="{html.escape(f["url"])}">{md(f["title"])}</a>')
-            out.append("\n".join(f"- {md(' '.join(x.split()))}" for x in f.get("facts", [])))
-            for label, q in f.get("quotes", []):
-                out.append(f"**{md(label)}**")
-                out.append("\n".join("> " + md(l.strip()) + "<br>" for l in q.splitlines() if l.strip()))
-            if f.get("images"):
-                out.append("**Screenshots**")
-                out.append("\n".join(f'- <a href="{REPO_FILES}{Path(p).resolve().relative_to(HERE)}">{md(c)}</a> (<a href="{html.escape(u)}">source</a>)' for p, c, u in f["images"]))
-            if f.get("saved"):
-                out.append("**Archived copies**")
-                out.append("\n".join(f'- <a href="{html.escape(r["copy"] or u)}">{md(u.replace("https://", ""))}</a>: {md(archive.describe(r))}' for u, r in f["saved"]))
-    out.append("---")
-    out.append("\n\n".join(md(x) for x in tail.splitlines() if x.strip()))
+    if worth:
+        out.append(f"## {t['worth']}")
+    for f in worth:
+        out.append(f"### {a(f['url'], f['title'])}")
+        out += [public_issue.struck(m) for m in f.get("changes", [])]
+        out.append("\n".join(f"- {md(' '.join(x.split()))}" for x in f.get("facts", [])))
+        for label, q in f.get("quotes", []):
+            out += quoted(label, q)
+        if f.get("images"):
+            out.append(f"{t['screenshots']}: " + " · ".join(a(f"{REPO_FILES}{Path(p).resolve().relative_to(HERE)}", c) for p, c, u in f["images"]))
+        if f.get("saved"):
+            good = [(u, r) for u, r in f["saved"] if r["status"] == "ok"]
+            bad = len(f["saved"]) - len(good)
+            out.append(f"{t['archived']}: " + " · ".join([a(r["copy"] or u, re.sub(r"^https?://(?:www\.)?", "", u)[:60]) for u, r in good] + ([t["unsaved"].format(n=bad)] if bad else [])))
+    if routine:
+        out += [f"## {t['routine']}", t["routine_note"]]
+        for f in routine:
+            said = next((q for _, q in f.get("quotes", []) if q.strip()), "")
+            said = " ".join(re.sub(r"[|*#>`]+|<[^>]*>", " ", said).split()).lstrip("- ")
+            out.append(f"**{a(f['url'], f['title'])}**" + (f"<br>{md(said[:160])}{'…' if len(said) > 160 else ''}" if said else ""))
+    if missed:
+        out += [f"## {t['missed']}", "\n".join(f"- {md(g)}" for g in missed[:20])] + ([t["missed_shown"].format(shown=20, n=len(missed))] if len(missed) > 20 else [])
+    out += ["---", md(checked)] + [md(n) for n in notes] + ([t["late"] + " " + " · ".join(a(u, re.sub(r".*/web/\d+/(?:https?://)?", "", u)[:60]) for u in late)] if late else [])
     return "\n\n".join(x for x in out if x)
 
 
@@ -183,14 +202,13 @@ def shrink(findings):
             f["images"][i] = (small, caption, url)
 
 
-def buttondown(subject, sections, head, tail, edition):
+def buttondown(subject, body, edition):
     """Make a Buttondown draft and send one test copy, to PREVIEW_TO only. This never sends to subscribers:
     mode is always "draft", topic_mail refuses to send an edition ending in -example, and the tag has no subscribers."""
     import topic_mail
     to = os.environ["PREVIEW_TO"].strip()
     if not re.fullmatch(r"[^\s,;@]+@[^\s,;@]+", to):
         raise ValueError("PREVIEW_TO must be exactly one address")
-    body = markdown(sections, head, tail)
     (WATCH_DIR / "last-email.md").write_text(body)
     got = topic_mail.send(TAG, " ".join(subject.split()), body, f"{edition}-example", mode="draft", preview_to=[to])
     if got["status"] != "draft":

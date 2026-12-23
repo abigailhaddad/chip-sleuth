@@ -103,3 +103,26 @@ mine:
   screenshot: "screenshot: {what}"
   no_shot: "Screenshot failed: {url}"
   not_checked: "Not checked: {what} ({error})"
+
+# the owner's daily email (post_watch.py, evidence.py)
+daily:
+  subject_worth: "Chip watch: {title}"
+  subject_more: ", and {n} more"
+  subject_routine: "Chip watch: nothing big, {n} probably routine"
+  subject_failed: "Chip watch: a check failed"
+  subject_lost: "Chip watch: some pages could not be archived"
+  subject_nothing: "Chip watch: still running, nothing found"
+  n_worth: "{n} worth a look"
+  n_routine: "{n} probably routine"
+  n_missed: "{n} not checked"
+  nothing: Nothing found today.
+  worth: Worth a look
+  routine: Probably routine
+  routine_note: The sentence was rewritten or cut along with the name, or a name was added instead of taken out.
+  missed: Could not check
+  missed_shown: "{shown} of {n} shown."
+  screenshots: Screenshots
+  archived: Archived copies
+  unsaved: "{n} not confirmed yet"
+  late: "Archived since an earlier email:"
+  checked: "Checked {papers} papers, files in {repos} repositories, {orgs} Hugging Face organizations and whether {online} repositories are online."

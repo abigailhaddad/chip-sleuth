@@ -58,7 +58,7 @@ def check(gaps):
         gone, came = (sorted(set(GPU.findall(a)) - set(GPU.findall(b))) for a, b in ((old, text), (text, old)))
         if gone or came:  # a model name appeared or vanished; other edits stay in git history
             yield {"title": f"{page['name']}: " + "; ".join(x for x in (gone and "no longer names " + ", ".join(gone), came and "now names " + ", ".join(came)) if x),
-                   "url": page["url"], "facts": [], "save": [(page["url"], came)], "shots": [(page["url"], came[:1], "The page now")],
+                   "url": page["url"], "facts": [], "routine": not any(n in chipnames.WATCH for n in came), "save": [(page["url"], came)], "shots": [(page["url"], came[:1], "The page now")],
                    "quotes": [(label, "\n".join(sorted(ls))[:1500]) for label, ls in (("Lines gone", cut), ("Lines added", new)) if ls]}
 
 

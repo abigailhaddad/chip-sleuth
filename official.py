@@ -56,7 +56,7 @@ def check(state, gaps):
     seen = seen or {"rules": [], "doj": [], "since": str(dt.date.today() - dt.timedelta(days=7))}
     for label, rows in (("added to", new), ("taken off or reworded on", gone)):
         if rows:
-            yield {"title": f"{len(rows)} entries {label} the Entity List", "url": "https://www.ecfr.gov/current/title-15/part-744/appendix-Supplement%20No.%204%20to%20Part%20744",
+            yield {"title": f"{len(rows)} entries {label} the Entity List", "routine": label != "added to", "url": "https://www.ecfr.gov/current/title-15/part-744/appendix-Supplement%20No.%204%20to%20Part%20744",
                    "facts": ["A reworded entry shows up both as added and as taken off."] + ([f"30 of {len(rows)} shown; all are in entity_list.yaml's history"] if len(rows) > 30 else []),
                    "quotes": [("Entries", "\n".join(f"{e['country']}: {e['name']} ({e['added']})" for e in rows[:30]))], "save": []}
     for r in rules:

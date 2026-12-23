@@ -72,6 +72,19 @@ with tempfile.TemporaryDirectory() as tmp:
 here = Path(__file__).resolve().parent
 tests["README links exist"] = not [x for x in re.findall(r"\]\((?!http)([^)#]+)\)", (here / "README.md").read_text()) if not (here / x).exists()]
 
+import evidence
+import post_watch as pw
+B30 = {"kind": "removed", "name": ["B30Z"], "before": "We ran it on 8x B30Z here.", "after": "We ran it on 8x GPU here."}
+look = [{"title": "Big one", "url": "https://github.com/o/r/pull/1", "facts": ["Edited today"], "changes": [B30]}]
+dull = [{"title": "Small one", "url": "https://github.com/o/r/pull/2", "facts": [], "quotes": [("Lines", "| B30Z | old row |")], "routine": True}]
+gaps = ["Some page: not read (timeout)", "3 of 9 Wayback copies are not confirmed yet"]
+page = evidence.markdown(pw.summary(look, dull, gaps), look, dull, *pw.split_gaps(gaps), "Checked 1.", [])
+tests["daily email: groups in order, change crossed out"] = (page.index("## Worth a look") < page.index("Big one") < page.index("<del>B30Z</del>") < page.index("## Probably routine") < page.index("Small one")
+                                                             < page.index("## Could not check") < page.index("Some page") < page.index("Checked 1.") < page.index("3 of 9 Wayback"))
+tests["daily email: summary counts and subject"] = page.startswith("1 worth a look, 1 probably routine, 1 not checked.") and pw.subject_line(look, dull, gaps, {}) == "Chip watch: Big one"
+tests["daily email: a failed check is in the subject when nothing is worth a look"] = pw.subject_line([], dull, ["NOT CHECKED: x"], {}) == "Chip watch: a check failed"
+tests["daily email: quiet day"] = pw.summary([], [], []) == "Nothing found today." and pw.subject_line([], [], [], {}) == "Chip watch: still running, nothing found"
+
 bad = [k for k, ok in tests.items() if not ok]
 print(f"{len(tests) - len(bad)} of {len(tests)} pass", *bad, sep="\n  FAILED: " if bad else "")
 raise SystemExit(bool(bad))

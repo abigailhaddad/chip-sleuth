@@ -42,6 +42,7 @@ import hourly
 import official
 import pages
 import paper_watch
+import public_issue
 import public_rule
 import tracker
 from common import CLOUD, DATA, ENV, WATCH_DIR, gh
@@ -134,10 +135,11 @@ def pr_details(repo, number, finding):
 def commit_finding(repo, c, diff, gone):
     parent, subject = c["parents"][0]["sha"], c["commit"]["message"].splitlines()[0]
     who = (c.get("author") or {}).get("login")
-    f = {"title": subject[:140], "url": c["html_url"], "quotes": [], "edits": [], "shots": [], "save": [(c["html_url"] + ".diff", sorted(k for k in gone if k in diff)), (c["html_url"], [])],
-         "facts": [f"Repo: {repo}, {c['commit']['committer']['date'][:16].replace('T', ' ')} UTC",
-                   "Names taken out: " + ", ".join(f"{k} x{v}{' (said to mean ' + chipnames.MAPPING[k] + ')' if k in chipnames.MAPPING else ''}" for k, v in gone.items())]}
     hit = by_file(diff)
+    taken = sorted((k for k in gone if COVER.fullmatch(k)), key=lambda k: -gone[k])
+    f = {"title": f"{', '.join(taken)} taken out of {len(hit)} file{'s' * (len(hit) != 1)} in {repo.split('/')[1]}", "url": c["html_url"], "quotes": [], "edits": [], "shots": [], "save": [(c["html_url"] + ".diff", sorted(k for k in gone if k in diff)), (c["html_url"], [])],
+         "facts": [f"{c['commit']['committer']['date'][:16].replace('T', ' ')} UTC, commit message: \"{subject[:140]}\"",
+                   "Names taken out: " + ", ".join(f"{k} x{v}{' (said to mean ' + chipnames.MAPPING[k] + ')' if k in chipnames.MAPPING else ''}" for k, v in gone.items())]}
     lines = []
     for path, cut in hit:
         last, _, err = gh(f"repos/{repo}/commits?path={urllib.parse.quote(path)}&sha={parent}&per_page=1")
@@ -207,7 +209,10 @@ def files(state, gaps):
                     with open(OUT / "commits.jsonl", "a") as f:
                         f.write(json.dumps({"repo": repo, "sha": c["sha"], "date": c["commit"]["committer"]["date"], "subject": c["commit"]["message"].splitlines()[0],
                                             "matches": matches, "dropped": dropped}) + "\n")
-                yield commit_finding(repo, c, diff, gone)
+                f = commit_finding(repo, c, diff, gone)
+                if matches:  # shown crossed out instead
+                    f["quotes"] = f["quotes"][1:]
+                yield f | {"changes": matches[:3], "routine": not matches}
         heads[repo] = new[0]["sha"]
 
 
@@ -225,7 +230,7 @@ def keep_added(repo, c, diff):
             out.parent.mkdir(exist_ok=True)
             out.write_text(text[:1_000_000])
         ADDED.append({"title": f"{repo}: {path} now names {', '.join(names)}", "url": c["html_url"],
-                      "facts": [f"{c['commit']['committer']['date'][:16].replace('T', ' ')} UTC, {c['commit']['message'].splitlines()[0][:140]}"] + ([] if text else ["The file could not be copied"]),
+                      "routine": True, "facts": [f"{c['commit']['committer']['date'][:16].replace('T', ' ')} UTC, {c['commit']['message'].splitlines()[0][:140]}"] + ([] if text else ["The file could not be copied"]),
                       "quotes": [("Lines added", "\n".join(l.strip()[:300] for l in plus if COVER.search(l.replace("_", " ")))[:1200])],
                       "save": [(f"https://raw.githubusercontent.com/{repo}/{c['sha']}/{urllib.parse.quote(path)}", names)]})
 
@@ -245,7 +250,7 @@ def deleted_history(state, gaps):
         if len(posts) >= MANY_DELETED and key not in done and who not in monitor_bots():
             done.add(key)
             named = sum(r["names_chip"] for r in posts.values())
-            yield {"title": f"{who} deleted old versions of {len(posts)} posts on {day}", "url": next(iter(posts)), "save": [],
+            yield {"title": f"{who} deleted old versions of {len(posts)} posts on {day}", "url": next(iter(posts)), "save": [], "routine": not named,
                    "facts": [f"{named} of them have a surviving version that names a watched chip", evidence.account(who)] + ([f"20 of {len(posts)} posts shown"] if len(posts) > 20 else []),
                    "quotes": [("Posts", "\n".join(f"{u} ({r['deleted']} of {r['versions']} versions deleted)" for u, r in list(posts.items())[:20]))]}
     state["deleted_seen"] = sorted(done, key=lambda k: k[-10:])[-200:]
@@ -393,7 +398,7 @@ def offline(state, gaps):
                 copy = json.loads(web("https://archive.org/wayback/available?url=" + url))["archived_snapshots"].get("closest", {}).get("url")
                 yield {"title": f"{r} went offline", "url": url, "facts": [f"Newest archived copy: {copy}" if copy else "No archived copy found"],
                        "shots": [(url, ["404"], "The page now")], "save": []}
-        yield from ({"title": f"{r} is back online", "url": f"https://github.com/{r}", "facts": [], "save": [f"https://github.com/{r}"]}
+        yield from ({"title": f"{r} is back online", "url": f"https://github.com/{r}", "facts": [], "save": [f"https://github.com/{r}"], "routine": True}
                     for r in old if r not in gone and r not in odd)
     state["gone"] = sorted(set(gone) | (set(old or []) & set(odd)))
 
@@ -411,23 +416,48 @@ def single_edits(state, gaps):
         for url, es in posts.items():
             gone = {n for e in es for n in e["removed"] if COVER.fullmatch(n) or e.get("history")}
             if gone:
+                changes = [m for e in es for m in (public_rule.check(e["before"], e["after"])[0] or []) if not e.get("history")]
                 cut = [l for e in es for l in difflib.unified_diff((e["before"] or "").splitlines(), (e["after"] or "").splitlines(), lineterm="", n=0)
                        if l[:1] == "-" and l[:3] != "---" and COVER.search(l)]
-                yield {"title": f"{who} removed {', '.join(sorted(gone))}", "url": url, "save": [url],
-                       "facts": [f"Edited {es[0]['edited'][:16].replace('T', ' ')} UTC; post went from {len(es[0]['before'] or '')} to {len(es[-1]['after'] or '')} characters",
+                yield {"title": f"{who} took {', '.join(sorted(gone))} out of {public_issue.short(url)}", "url": url, "save": [url],
+                       "changes": changes[:3], "routine": not changes and not any(e.get("history") for e in es),
+                       "facts": [f"Edited {es[0]['edited'][:16].replace('T', ' ')} UTC",
                                  evidence.account(who)] + [f"{e['history']['deleted']} of {e['history']['versions']} versions were deleted from the edit history by {who}, last at {e['edited'][:16].replace('T', ' ')} UTC"
                                                            for e in es if e.get("history")],
-                       "quotes": [("Lines removed or rewritten", "\n".join(l[:500] for l in cut[:6]))],
+                       "quotes": [] if changes else [("Lines removed or rewritten", "\n".join(l[1:501] for l in cut[:6]))],
                        "edits": [{"url": url, "editor": who, "edited": e["edited"], "removed": e["removed"]} for e in es[:2] if not e.get("history")]}
     state["edits_seen"] = sorted({k for k in old if k.rsplit("|", 1)[1] >= since} | set(map(key, rows)))
     state.pop("edits", None)
 
 
+D = public_issue.T["daily"]
 PARTS = [("Alternate names removed from files in code repos", files), ("Papers that dropped a chip name in a new version", versions),
          ("New papers printing an alternate name", new_papers), ("Hugging Face model pages that dropped a chip name", hugging_face),
          ("Watched repos that went offline or came back", offline), ("Edits to GitHub posts that removed an alternate name", single_edits),
          ("Files that started naming an alternate name", added_names), ("Accounts that deleted edit history on many posts", deleted_history),
          ("Cloud companies' GPU pages that changed", lambda state, gaps: pages.check(gaps)), ("Entity List, export rules and Justice Department cases", official.check)]
+
+
+NOTE = re.compile(r"Wayback copies are not confirmed|\d+ of \d+ (?:shown|screenshots taken)")
+
+
+def split_gaps(gaps):
+    """(what could not be checked, smaller notes)"""
+    return [g for g in gaps if not NOTE.search(g)], [g for g in gaps if NOTE.search(g)]
+
+
+def summary(worth, routine, gaps):
+    counts = [(len(worth), "n_worth"), (len(routine), "n_routine"), (len(split_gaps(gaps)[0]), "n_missed")]
+    said = [D[k].format(n=n) for n, k in counts if n]
+    return (", ".join(said) + "." if said else D["nothing"]) if worth or routine else " ".join([D["nothing"], *(x + "." for x in said)])
+
+
+def subject_line(worth, routine, gaps, lost):
+    if worth:
+        return D["subject_worth"].format(title=worth[0]["title"]) + (D["subject_more"].format(n=len(worth) - 1) if len(worth) > 1 else "")
+    if any(g.startswith("NOT CHECKED") for g in gaps):
+        return D["subject_failed"]
+    return D["subject_routine"].format(n=len(routine)) if routine else D["subject_lost"] if lost else D["subject_nothing"]
 
 
 def main():
@@ -464,33 +494,37 @@ def main():
     gaps += [f"NOT ARCHIVED after {r['tries']} tries: {u} ({archive.describe(r).split(';')[0]}; from \"{r['title']}\")" for u, r in lost.items()]
     failed = any(g.startswith("NOT ") for g in gaps)
     if today.weekday() == 0 or total or failed:
-        head = "Each item is an automatic match nobody has read yet. A removed name can be an ordinary rewrite.\n" if total else "Nothing found today.\n"
-        tail = [f"Checked: {len(state.get('papers', {}))} papers for new versions, files in {len(FILE_REPOS)} repos, model pages of {len(HF_ORGS)} Hugging Face",
-                f"organizations, {len((ROOT / 'repos.txt').read_text().split())} repos for going offline. Edits to posts are checked {'daily' if CLOUD else 'hourly'} in a separate list of repos."]
-        tail += ["", "Archived since an earlier email listed them as unfinished:"] + [f"- {r['copy']}" for r in late.values()] if late else []
-        tail += ["", f"Gaps ({len(gaps)}):"] + [f"- {g}" for g in gaps[:20]] if gaps else []
-        subject = f"Chip watch: {total} found" if total else "Chip watch: a check failed" if any(g.startswith("NOT CHECKED") for g in gaps) else "Chip watch: some pages could not be archived" if lost else "Chip watch: still running, nothing found"
+        worth, routine = ([dict(f, part=t) for t, fs in sections for f in fs if bool(f.get("routine")) == r] for r in (False, True))
+        for f in routine:  # no pictures of these; the pages are still archived
+            f["shots"], f["edits"] = [], []
+        checked = D["checked"].format(papers=len(state.get("papers", {})), repos=len(FILE_REPOS), orgs=len(HF_ORGS), online=len((ROOT / "repos.txt").read_text().split()))
+        finished, late = list(late), [r["copy"] for r in late.values()]
+        head = summary(worth, routine, gaps)
+        subject = subject_line(worth, routine, gaps, lost)
         if "--dry-run" in sys.argv:
-            print(subject, json.dumps(sections, indent=1)[:6000], "\n".join(tail))
+            print(subject, evidence.markdown(head, worth, routine, *split_gaps(gaps), checked, late), sep="\n\n")
         elif not first:
-            before = len(gaps)
             if "--extra" in sys.argv:  # hand-written findings, as a JSON list
-                sections.append(("Background, checked by hand", json.loads(Path(sys.argv[sys.argv.index("--extra") + 1]).read_text())))
-            if sections:
-                evidence.collect([f for _, fs in sections for f in fs], OUT / "shots" / f"{dt.datetime.now():%Y-%m-%d-%H%M}", gaps)
-            tail += ([] if before or len(gaps) == before else ["", "Gaps:"]) + [f"- {g}" for g in gaps[before:]]
-            tail += ["", "Sent by the daily chip check " + ("on GitHub (the post-watch workflow in chip-sleuth), as a Buttondown draft with one test copy to you" if CLOUD else "on your Mac (com.abigail.chip-sleuth-hourly)") + ". To stop it, ask Claude to turn it off."]
-            plain = "\n".join([head] + [f"{t}\n" + "\n".join(f"- {f['title']}\n  {f['url']}" for f in fs) + "\n" for t, fs in sections] + tail)
+                worth += [dict(f, part="Background, checked by hand") for f in json.loads(Path(sys.argv[sys.argv.index("--extra") + 1]).read_text())]
+            if worth or routine:
+                evidence.collect(worth + routine, OUT / "shots" / f"{dt.datetime.now():%Y-%m-%d-%H%M}", gaps)
+            head = summary(worth, routine, gaps)  # taking the screenshots can add gaps
+            missed, notes = split_gaps(gaps)
+            groups = [(D["worth"], worth), (D["routine"], routine)]
+            groups = [(t, fs) for t, fs in groups if fs]
+            tail = [f"{D['missed']}:", *(f"- {g}" for g in missed), ""] if missed else []
+            tail += [checked, *notes, *late]
+            plain = "\n".join([head, ""] + [f"{t}\n" + "\n".join(f"- {f['title']}\n  {f['url']}" for f in fs) + "\n" for t, fs in groups] + tail)
             note = Path(sys.argv[sys.argv.index("--note") + 1]).read_text() if "--note" in sys.argv else f"<p>{head}</p>"
             if "--subject" in sys.argv:
                 subject = sys.argv[sys.argv.index("--subject") + 1]
             try:
                 if CLOUD:
-                    evidence.shrink([f for _, fs in sections for f in fs])
+                    evidence.shrink(worth + routine)
                     edition = f"{'test-' if trying else ''}{dt.datetime.now(dt.timezone.utc):%Y-%m-%d}"
-                    evidence.buttondown(("[Test] " if trying else "") + subject, sections, head, "\n".join(tail), edition)
+                    evidence.buttondown(("[Test] " if trying else "") + subject, evidence.markdown(head, worth, routine, missed, notes, checked, late), edition)
                 else:
-                    evidence.send(subject, sections, note, plain, "\n".join(tail), deliver=not trying)
+                    evidence.send(subject, groups, note, plain, "\n".join(tail), deliver=not trying)
             except Exception as err:  # never lose the alert: queue the plain version
                 if CLOUD or trying:  # nothing is saved, so the next run finds and sends it again
                     raise
@@ -499,9 +533,9 @@ def main():
             queue = archive.load()
             for u in lost:
                 queue[u]["reported"] = True
-            for u in late:
+            for u in finished:
                 queue[u]["told_unfinished"] = False
-            for u in {u for _, fs in sections for f in fs for u, r in f.get("saved", []) if r["status"] != "ok"}:
+            for u in {u for f in worth + routine for u, r in f.get("saved", []) if r["status"] != "ok"}:
                 queue[u]["told_unfinished"] = True
             archive.store(queue)
     if "--dry-run" not in sys.argv and not trying:
