@@ -47,6 +47,13 @@ jobs:
           git add reports/said_in_code
           git diff --cached --quiet || git commit -qm "Update what public code says the names mean"
           git pull -q --rebase && git push -q
+      - name: Search issues for the system each chip runs on
+        continue-on-error: true
+        run: |
+          python3 systems.py || echo "::warning::some systems were not searched"
+          git add reports/systems
+          git diff --cached --quiet || git commit -qm "Update which system the chips run on"
+          git pull -q --rebase && git push -q
       - name: Update the README charts
         run: |
           pip install -q matplotlib

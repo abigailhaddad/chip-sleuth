@@ -1,0 +1,9 @@
+# Marks in a Linux version that show whose version of Linux a computer runs. `search` is what to ask GitHub for.
+# These show the system, not who owns or rents the computer or where it is. First match wins.
+- {mark: '\.al(8|7|nx3)\b', name: Alibaba Cloud Linux, search: '"al8.x86_64"'}
+- {mark: '\.an(8|23)\b', name: 'Anolis OS, a relative of Alibaba Cloud Linux', search: '"an8.x86_64"'}
+- {mark: '\.(tl3|tl4|tlinux\d*)\b|tlinux', name: "TencentOS, Tencent's version of Linux", search: '"tl4.x86_64"'}
+- {mark: 'velinux|\bbsk|\.bsk', name: "a ByteDance version of Linux", search: '"bsk" "platform"'}
+- {mark: 'kwai', name: "a version marked “kwai”, the name of Kuaishou's app", search: '"kwai.x86_64"'}
+- {mark: '\.hce2\b', name: "Huawei Cloud's version of Linux", search: '"hce2.x86_64"'}
+- {mark: '\.jd_\d+', name: 'a version marked “jd”; whose it is has not been confirmed', search: '"oe.jd_702"'}

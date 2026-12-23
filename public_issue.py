@@ -33,6 +33,7 @@ import evidence
 import public_preview as found
 import public_rule
 import said
+import systems
 import tracker
 from common import WATCH_DIR, gh
 
@@ -262,6 +263,21 @@ def said_in_code(names, lo, hi):
     return out + [T["said"]["new"].format(link=anchor(r["url"], r["repo"]), line=evidence.md(r["line"][:200] + ("…" if len(r["line"]) > 200 else ""))) for r in list(new.values())[:SHOWN]]
 
 
+def ran_on(names, lo, hi):
+    """Which Linux the computers ran, in public issues naming this kind of alternate name, and any such issue posted this week."""
+    rows, t = [r for r in systems.load() if r["chip"] in chipnames.MAPPING], T["systems"]
+    kinds = {n[:3] for n in names if n in chipnames.MAPPING}
+    best = max(sorted(kinds), key=lambda k: len({r["url"] for r in rows if r["chip"][:3] == k}), default=None)
+    some = [r for r in rows if r["chip"][:3] == best]
+    count = systems.tally(some, {r["chip"] for r in some})
+    out = []
+    if count and count.most_common(1)[0][0] != systems.OTHER and (total := sum(count.values())) >= 5:
+        where, k = count.most_common(1)[0]
+        out.append(t["all" if k == total else "most"].format(n=total, k=k, names=listed({r["chip"] for r in some}, " or "), system=where) + f" {anchor(evidence.REPO_FILES + 'reports/systems/README.md', t['link'])}.")
+    new = {r["url"]: r for r in rows if str(lo) <= r["created"] <= str(hi) and systems.system(r["version"]) != systems.OTHER}
+    return out + [t["new"].format(link=anchor(u, short(u)), name=r["chip"], system=systems.system(r["version"])) for u, r in list(new.items())[:SHOWN]]
+
+
 def by_author(posts):
     k, n = sum(p["who"] == p["author"] for p in posts), len(posts)
     t = T["by_author"]
@@ -357,6 +373,7 @@ def write(lo, hi, posts, offline, files, odd=None, trend=None, more=None):
     every = [n for p in posts for n in p["names"]] + [n for c in files for x in c["matches"] + c["dropped"] for n in x["name"]]
     out += explained(every, {p["url"].split("/")[4] for p in posts if group(p) != "swapped"} | {c["repo"].split("/")[1] for c in files})  # the swaps table explains its own projects
     out += said_in_code(every, lo, hi)
+    out += ran_on(every, lo, hi)
     if files:
         out += heading("files", len(files))
         for c in files:

@@ -122,6 +122,21 @@ tests["missing day holds"] = len(pi.unchecked(lo, hi, {"day": "2026-12-21"}, run
 tests["unchecked repo holds"] = len(pi.unchecked(lo, hi, {"day": "2026-12-21"}, runs[1:] + [{"day": "2026-12-15", "gaps": ["x: name edits NOT CHECKED (404)"]}])) == 1
 tests["stale file check holds"] = len(pi.unchecked(lo, hi, {"day": "2026-12-20"}, runs)) == 1
 
+import systems
+ENV = "GPU 0: NVIDIA L20X\nPython platform : Linux-5.10.134-16.103.al8.x86_64-x86_64-with-glibc2.35\n"
+tests["system read"] = systems.read(ENV)[1] == "5.10.134-16.103.al8.x86_64" and systems.system("5.10.134-16.103.al8.x86_64") == "Alibaba Cloud Linux" and set(systems.read(ENV)[0]) == {"L20X"}
+tests["system read from a device list"] = bool(systems.read("- Platform: Linux-5.10.134-16.3.al8.x86_64-x86_64-with-glibc2.35\n- CUDA device(s): NVIDIA L20Z, NVIDIA L20Z"))
+tests["no system, no count"] = systems.read("GPU 0: NVIDIA L20X") is None and systems.read("Platform: Linux-5.10.134-16.3.al8.x86_64") is None
+tests["other systems"] = [systems.system(v) for v in ("5.15.0-124-generic", "5.10.0-1.oe.jd_702.x86_64", "6.6.98-40.4.tl4.x86_64")] == [systems.OTHER, next(m["name"] for m in systems.MARKS if "jd" in m["mark"]), next(m["name"] for m in systems.MARKS if "tl4" in m["mark"])]
+fake = [{"url": f"https://github.com/a/b/issues/{n}", "created": "2026-12-01", "chip": "L20X", "version": "5.10.134-1.al8.x86_64"} for n in range(6)]
+real_load, systems.load = systems.load, lambda: fake
+all_same = pi.ran_on(["L20X"], lo, hi)
+fake[0]["version"] = "5.15.0-1-generic"
+mixed = pi.ran_on(["L20X"], lo, hi)
+fake[1]["created"] = "2026-12-15"
+tests["systems: all, most, new, none"] = "All 6 ran" in all_same[0] and "5 of them ran" in mixed[0] and len(mixed) == 1 and len(pi.ran_on(["L20X"], lo, hi)) == 2 and pi.ran_on(["H200"], lo, dt.date(2026, 12, 14)) == []
+systems.load = real_load
+
 bad = [k for k, ok in tests.items() if not ok]
 print(f"{len(tests) - len(bad)} of {len(tests)} pass", *bad, sep="\n  FAILED: " if bad else "")
 raise SystemExit(bool(bad))

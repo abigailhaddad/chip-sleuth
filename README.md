@@ -14,6 +14,10 @@ Data: [names.csv](reports/timeline/names.csv). Names: [chips.yaml](chips.yaml).
 
 [Lines from public code and docs](reports/said_in_code/README.md) that say what an alternate name is, such as "The driver/scheduler labels this H200 device L20X." Searched every day by [said.py](said.py). Platforms named beside the chips, and the pages that show whose they are, are in [machines.yaml](machines.yaml).
 
+## Which system the chips run on
+
+[GitHub issues that show both a chip name and the computer's Linux version](reports/systems/README.md). Some companies run their own version of Linux, and the version number shows it. Searched every day by [systems.py](systems.py), using the list in [systems.yaml](systems.yaml).
+
 ## Posts that lost a chip name
 
 ![Running total of GitHub posts that lost a chip name in an edit](charts/edits.png)
