@@ -152,6 +152,7 @@ def md(text):
 
 def quoted(label, text, most=500):
     """A label and a quotation, cut at `most` characters."""
+    text = re.sub(r"\r\n?", "\n", text)
     joined = re.sub(r"(?<=\S)\n(?!\s*(?:[-*#|>]|\d+\.|\n))\s*", " ", text[:most])  # undo hard line breaks inside a paragraph
     lines = [md(l.strip()) for l in joined.splitlines() if l.strip()]
     return [f"{md(label)}" + (f" (first {most} of {len(text):,} characters)" if len(text) > most else "") + ":", "\n".join(f"> {l}<br>" for l in lines)] if lines else []

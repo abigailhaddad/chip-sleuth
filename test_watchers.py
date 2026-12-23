@@ -83,6 +83,7 @@ tests["daily email: groups in order, change crossed out"] = (page.index("## Wort
                                                              < page.index("## Could not check") < page.index("Some page") < page.index("Checked 1.") < page.index("3 of 9 Wayback"))
 tests["daily email: summary counts and subject"] = page.startswith("1 worth a look, 1 probably routine, 1 not checked.") and pw.subject_line(look, dull, gaps, {}) == "Chip watch: Big one"
 tests["daily email: a failed check is in the subject when nothing is worth a look"] = pw.subject_line([], dull, ["NOT CHECKED: x"], {}) == "Chip watch: a check failed"
+tests["daily email: broken lines are joined, list items are not"] = evidence.quoted("Q", "one\r two\r\nthree\n- four")[1].count("<br>") == 2
 tests["daily email: quiet day"] = pw.summary([], [], []) == "Nothing found today." and pw.subject_line([], [], [], {}) == "Chip watch: still running, nothing found"
 
 bad = [k for k, ok in tests.items() if not ok]
