@@ -72,6 +72,7 @@ tests["leftovers fixed since are not reported"] = list(post_ideas.oddities(pi.ga
 im = Image.new("RGB", (600, 3000), "white"); d = ImageDraw.Draw(im); d.rectangle((0, 0, 600, 100), "#eeeeee"); d.rectangle((50, 2000, 300, 2030), outline="#dd0000", width=4)
 small = post_ideas.around_box(im)
 tests["tall screenshot is cropped around the box"] = small.height < 1400 and any(small.getpixel((100, y))[1] < 50 for y in range(small.height)) and small.getpixel((5, 5)) == (238, 238, 238)
+tests["the page counts read naturally"] = "\n1 post. Text" in (body([post(1, "a", B, A)]) and pi.full_list(*WEEK, *pi.gather(*WEEK)[:3]))
 real = [post(n, "a", B.replace("B30Z", "B300"), A) for n in range(1, 8)]
 tests["real names: a burst counts, one does not"] = body(real)[0] is not None and body(real[:1])[0] is None
 

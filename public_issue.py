@@ -227,7 +227,7 @@ def meanings(names):
 
 def full_list(lo, hi, posts, offline, files):
     """Every edit in the issue, before and after, as a page in this repository."""
-    out = [f"# {T['page_title'].format(week=week_name(lo, hi))}", T["page_lead"].format(n=f"{len(posts):,}", files=len(files))]
+    out = [f"# {T['page_title'].format(week=week_name(lo, hi))}", T["page_lead"].format(what=listed([some_of("count_" + k, len(v)) for k, v in (("posts", posts), ("files", files)) if v]))]
     for kind in ("removed", "swapped", "history"):
         some = sorted((p for p in posts if group(p) == kind), key=lambda p: (p["when"], p["url"]))
         if some:

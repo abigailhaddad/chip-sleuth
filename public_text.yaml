@@ -52,7 +52,7 @@ footer: >-
 
 # the page that lists every edit
 page_title: "Chip watch: every edit, week of {week}"
-page_lead: "{n} posts and {files} commits. Post text is quoted as it was before and after the edit."
+page_lead: "{what}. Text is quoted as it was before and after the edit."
 item: "**{link}**, {day}. {what}"
 did:
   removed: "Taken out: {names}."
