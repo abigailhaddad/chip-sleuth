@@ -47,7 +47,7 @@ see_all: See every edit, before and after
 key: "<del>Crossed out</del> words were taken out. **Bold** words were put in."
 source: "What each alternate name is said to stand for comes from [Promontory Labs](https://promontorylabs.com/blog/chips-1/)."
 footer: >-
-  Computer code finds these by comparing the text before and after each edit, in {repos} GitHub repositories. An edit does not say why it was made.
+  Covers {repos} GitHub repositories. An edit does not say why it was made.
   Edits that also reworded the sentence are not listed. Times are UTC.
 
 # the page that lists every edit
@@ -73,7 +73,7 @@ dropped_many: "The same commit deleted {n} files that contained {names}."
 
 mine:
   heading: "Only in your copy: could be a post"
-  note: Found by code, so open the links before posting. Screenshots show account names.
+  note: Open the links before posting. Screenshots show account names.
   none: Nothing stood out this week.
   burst: {one: "One account took chip names out of {n} posts in {time}", many: "{who} accounts took chip names out of {n} posts in {time}"}
   burst_one: "{n} posts in {time}"
