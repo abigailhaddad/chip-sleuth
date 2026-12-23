@@ -32,7 +32,7 @@ Data: [entity_list.yaml](entity_list.yaml), read from the [regulation text](http
 |---|---|
 | [daily.yml](.github/workflows/daily.yml) | Finds edits that took out chip names, saves copies of recent posts, and updates the charts |
 | [post-watch.yml](.github/workflows/post-watch.yml) | Checks code, papers, Hugging Face, cloud GPU pages, the Entity List and Justice Department releases, then emails what it found |
-| [public-issue.yml](.github/workflows/public-issue.yml) | Drafts the weekly public Chip watch issue when there is something to report |
+| [public-issue.yml](.github/workflows/public-issue.yml) | Drafts the weekly public Chip watch issue when there is something to report, with every edit listed on a page in [reports/issues](reports/issues) |
 
 The search for unknown chip names, [new_chips.py](new_chips.py), runs on a Mac.
 

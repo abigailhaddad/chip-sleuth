@@ -149,7 +149,7 @@ def md(text):
 
 
 def markdown(sections, head, tail):
-    """The email as a Buttondown body. Screenshots stay in this private repo, so they are links, not pictures."""
+    """The email as a Buttondown body. Screenshots are links to this repo, not pictures."""
     out = [head]
     for title, found in sections:
         out.append(f"## {md(title)} ({len(found)})")
@@ -160,7 +160,7 @@ def markdown(sections, head, tail):
                 out.append(f"**{md(label)}**")
                 out.append("\n".join("> " + md(l.strip()) + "<br>" for l in q.splitlines() if l.strip()))
             if f.get("images"):
-                out.append("**Screenshots** (log in to GitHub to open them)")
+                out.append("**Screenshots**")
                 out.append("\n".join(f'- <a href="{REPO_FILES}{Path(p).resolve().relative_to(HERE)}">{md(c)}</a> (<a href="{html.escape(u)}">source</a>)' for p, c, u in f["images"]))
             if f.get("saved"):
                 out.append("**Archived copies**")

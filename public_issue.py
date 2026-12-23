@@ -2,7 +2,10 @@
 
 Usage: python3 public_issue.py [--week MONDAY] [--to DATE] [--out FOLDER]      write the issue to files; sends nothing
        python3 public_issue.py --draft                                        last week, as a Buttondown draft plus one test copy to PREVIEW_TO
-       python3 public_issue.py --send                                         last week, to the subscribers
+       python3 public_issue.py --send                                         last week, to the subscribers, plus the same test copy
+       python3 public_issue.py --week MONDAY --test                           any week, as a draft marked [Test] plus one test copy; skips the check that every day was read
+
+The test copy ends with post_ideas.py's section, which subscribers never get. Every edit is listed on a page in reports/issues/.
 
 What counts is decided in public_rule.py and public_preview.py; the words are in public_text.yaml. Before an issue is made, every post in it is
 read again on GitHub: a post that has the name back is left out. --draft and --send stop (exit 3) if a day of the week was not checked.
@@ -12,10 +15,13 @@ import argparse
 import collections
 import concurrent.futures as cf
 import datetime as dt
+import difflib
 import html
 import json
+import math
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -30,7 +36,8 @@ from common import WATCH_DIR, gh
 
 ROOT = Path(__file__).resolve().parent
 T = yaml.safe_load((ROOT / "public_text.yaml").read_text())
-SHOWN = 3  # examples from one account's burst, and lines from one commit
+PAGES = ROOT / "reports/issues"
+SHOWN, LINES = 3, 5  # lines from one commit, and posts listed one by one under a heading; the full list is a page in PAGES
 CLOUD_ONLY = ["reports/removals/*.jsonl.gz"]
 
 
@@ -117,58 +124,215 @@ def one(p, offline):
     return out + ([T["offline"]] if p["url"] in offline else [])
 
 
-def build(lo, hi):
-    """(subject, body, notes), or (None, None, notes) if there is nothing to report."""
+def struck(m, logins=()):
+    """The sentence on one line: words taken out are crossed out, words put in are bold, long unchanged stretches are shortened."""
+    names = m["name"]
+    old = found.redact(found.cut(m["before"], names), logins)
+    if not m["after"]:
+        return f"<del>{evidence.md(old)}</del> {T['sentence_deleted']}"
+    after = m["after"] if len(m["after"]) < 320 and not old.startswith("...") else found.after_cut(m["before"], m["after"], names)
+    a, b = (re.findall(r"\s+|[\w.]*\w|[^\w\s]", t) for t in (old, found.redact(after, logins)))
+    steps = []  # [same?, old text, new text]
+    for tag, i, j, k, n in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        x, y, same = "".join(a[i:j]), "".join(b[k:n]), tag == "equal"
+        if steps and not steps[-1][0] and (not same or not re.search(r"\w", x) and j < len(a) and n < len(b)):
+            steps[-1][1] += x  # punctuation between two changes belongs to the change
+            steps[-1][2] += y
+        else:
+            steps.append([same, x, y])
+    out = []
+    for i, (same, x, y) in enumerate(steps):
+        if same:
+            head, tail = ("" if i == 0 else x[:45]), ("" if i == len(steps) - 1 else x[-45:])
+            if len(x) > len(head) + len(tail) + 15:
+                x = re.sub(r"\s*\S*$", "", head) + ("… " if i == 0 else " … " if tail else "…") + re.sub(r"^\S*\s+", "", tail)
+            out.append(evidence.md(x))
+            continue
+        lead, end = x[:len(x) - len(x.lstrip())] or y[:len(y) - len(y.lstrip())], x[len(x.rstrip()):] or y[len(y.rstrip()):]
+        out.append(lead + " ".join(filter(None, [x.strip() and f"<del>{evidence.md(x.strip())}</del>", y.strip() and f"<strong>{evidence.md(y.strip())}</strong>"])) + end)
+    return " ".join("".join(out).split())
+
+
+def minutes(posts):
+    at = sorted(dt.datetime.fromisoformat(p["when"].replace("Z", "+00:00")) for p in posts)
+    return max(1, math.ceil((at[-1] - at[0]).total_seconds() / 60))
+
+
+def lasted(posts):
+    n = minutes(posts)
+    return T["one_minute"] if n == 1 else T["minutes"].format(n=n) if n <= 90 else T["one_day"]
+
+
+def number(n):
+    return T["numbers"][n - 1] if n <= len(T["numbers"]) else f"{n:,}"
+
+
+def some_of(key, n, **more):
+    """The one-or-many wording for a count."""
+    return T[key]["one" if n == 1 else "many"].format(n=f"{n:,}", **more)
+
+
+def group(p):
+    return {"deleted": "removed"}.get(p["match"]["kind"], p["match"]["kind"])
+
+
+def bursts(posts):
+    """[[posts of one account on one day that lost a name]], largest first."""
+    out = collections.defaultdict(list)
+    for p in posts:
+        if p["burst"] and group(p) == "removed":
+            out[p["who"], p["day"]].append(p)
+    return sorted((sorted(v, key=lambda p: p["when"]) for v in out.values()), key=len, reverse=True)
+
+
+def main_burst(posts):
+    """All the bursts on the day that lost the most names."""
+    days = collections.defaultdict(list)
+    for b in bursts(posts):
+        days[b[0]["day"]].append(b)
+    return max(days.values(), key=lambda v: sum(map(len, v)), default=[])
+
+
+def example(posts):
+    """The easiest to read: an alternate name if there is one, then the shortest sentence."""
+    return min(posts, key=lambda p: (not set(p["match"]["name"]) & set(chipnames.WATCH), len(p["match"]["before"]), p["url"]))
+
+
+def table(rows):
+    cell = lambda t, x: f'<{t} style="text-align:left;padding:4px 14px 4px 0;border-bottom:1px solid #ddd">{x}</{t}>'
+    return "<table>" + "".join("<tr>" + "".join(cell("td" if i else "th", x) for x in r) + "</tr>" for i, r in enumerate([T["table"], *rows])) + "</table>"
+
+
+def gather(lo, hi):
+    """(posts, urls no longer online, commits, notes)"""
     rows = [r for r in found.load() if str(lo) <= r["edited"][:10] <= str(hi)]
     posts = [{"who": who, "day": day, "burst": burst, "url": url, "names": names, "match": m, "when": when, "author": author}
              for who, day, burst, url, (names, m, when, author) in found.items(found.matches(rows))]
     posts, offline, notes = recheck(posts)
-    files = found.commits(str(lo), str(hi))
-    if not posts and not files:
-        return None, None, notes
-    out = [T["lead"] + (" " + T["lead_history"] if any(p["match"]["kind"] == "history" for p in posts) else "")]
-    used = {n for p in posts for n in p["names"]} | {n for c in files for x in c["matches"] + c["dropped"] for n in x["name"]}
-    if used & set(chipnames.WATCH):
-        names = [T["pair"].format(name=n, chip=chipnames.MAPPING[n]) if n in chipnames.MAPPING else T["unknown"].format(name=n)
-                 for n in sorted(used & set(chipnames.WATCH))]
-        out.append(T["alternate"].format(names="; ".join(names)))
+    return posts, offline, found.commits(str(lo), str(hi)), notes
 
-    groups = collections.defaultdict(list)
-    for p in posts:
-        if p["burst"]:
-            groups[p["who"], p["day"]].append(p)
-    if groups:
-        out.append(f"## {T['heading']['burst']}")
-    for (_, day), some in sorted(groups.items(), key=lambda kv: -len(kv[1])):
-        some.sort(key=lambda p: p["when"])
-        repos = collections.Counter(p["url"].split("/")[4] for p in some)
-        out.append(T["burst"].format(day=day_name(day), start=some[0]["when"][11:16], end=some[-1]["when"][11:16], n=len(some),
-                                     repos=evidence.md(listed(repos)), what=what(some)))
-        out.append(T["burst_shown"].format(shown=min(SHOWN, len(some)), n=len(some)))
-        # examples with an alternate name first, then the shortest: the easiest to read
-        some.sort(key=lambda p: (not set(p["match"]["name"]) & set(chipnames.WATCH), len(p["match"]["before"])))
-        for p in some[:SHOWN]:
-            out += [anchor(p["url"], short(p["url"])), quoted(p["match"], (p["who"], p["author"])) if p["match"]["kind"] != "history" else one(p, offline)[1]]
-    for kind in ("swapped", "removed", "history"):
-        some = sorted((p for p in posts if not p["burst"] and (p["match"]["kind"] == kind or kind == "removed" and p["match"]["kind"] == "deleted")), key=lambda p: p["when"])
+
+def commit_link(c):
+    return anchor(f"https://github.com/{c['repo']}/commit/{c['sha']}", f"{c['repo'].split('/')[1]}, " + T["commit"].format(sha=c["sha"][:8]))
+
+
+def dropped(c):
+    k = len(c["dropped"])
+    return [T["dropped_one" if k == 1 else "dropped_many"].format(n=k, names=listed({n for d in c["dropped"] for n in d["name"]}, " or "))] if k else []
+
+
+def meanings(names):
+    return [T["pair"].format(name=n, chip=chipnames.MAPPING[n]) if n in chipnames.MAPPING else T["unknown"].format(name=n) for n in sorted(set(names) & set(chipnames.WATCH))]
+
+
+def full_list(lo, hi, posts, offline, files):
+    """Every edit in the issue, before and after, as a page in this repository."""
+    out = [f"# {T['page_title'].format(week=week_name(lo, hi))}", T["page_lead"].format(n=f"{len(posts):,}", files=len(files))]
+    for kind in ("removed", "swapped", "history"):
+        some = sorted((p for p in posts if group(p) == kind), key=lambda p: (p["when"], p["url"]))
         if some:
-            out.append(f"## {T['heading'][kind]}")
+            out.append(f"## {T['heading'][kind]} ({len(some)})")
         for p in some:
             out += one(p, offline)
     if files:
         out.append(f"## {T['heading']['files']}")
     for c in files:
-        link = anchor(f"https://github.com/{c['repo']}/commit/{c['sha']}", f"{c['repo'].split('/')[1]}, " + T["commit"].format(sha=c["sha"][:8]))
-        out.append(T["item"].format(link=link, day=day_name(c["date"]), what=what([{"match": m, "names": m["name"]} for m in c["matches"]])))
-        for m in c["matches"][:SHOWN]:
+        out.append(T["item"].format(link=commit_link(c), day=day_name(c["date"]), what=what([{"match": m, "names": m["name"]} for m in c["matches"]])))
+        for m in c["matches"]:
             out += [evidence.md(m["path"]) + ":", quoted(m)]
-        if len(c["matches"]) > SHOWN:
-            out.append(T["lines_shown"].format(shown=SHOWN, n=len(c["matches"])))
-        if c["dropped"]:
-            k = len(c["dropped"])
-            out.append(T["dropped_one" if k == 1 else "dropped_many"].format(n=k, names=listed({n for d in c["dropped"] for n in d["name"]}, " or ")))
-    out += ["---", T["footer"].format(repos=len(tracker.REPOS))]
-    return T["subject"].format(week=week_name(lo, hi)), "\n\n".join(out), notes
+        out += dropped(c)
+    return "\n\n".join(out + ["---", T["footer"].format(repos=len(tracker.REPOS)), T["source"]]) + "\n"
+
+
+def write(lo, hi, posts, offline, files):
+    """(subject, body) of the email."""
+    page = f"{evidence.REPO_FILES}{PAGES.relative_to(ROOT)}/{lo}.md"
+    kinds = {k: [p for p in posts if group(p) == k] for k in ("removed", "swapped", "history")}
+    big = main_burst(posts)
+    first = sorted((p for b in big for p in b), key=lambda p: p["when"])
+    left = {k: len(v) - (len(first) if k == "removed" else 0) for k, v in kinds.items()}
+    lead = [some_of("lead_burst", len(big), day=day_name(first[0]["day"]), posts=f"{len(first):,}", who=number(len(big)), start=first[0]["when"][11:16], end=first[-1]["when"][11:16])] if big else []
+    if files:
+        lead.append(some_of("lead_files", len(files), repos=listed({c["repo"].split("/")[1] for c in files}), day=day_name(files[0]["date"]),
+                            names=listed({n for x in files[0]["matches"] + files[0]["dropped"] for n in x["name"]})))
+    for k in ("removed", "swapped", "history"):
+        if left[k]:
+            lead.append(some_of("lead_" + k, left[k], other=T["other"] if lead else ""))
+    top = "burst" if big else "files" if files else next(k for k in ("removed", "swapped", "history") if left[k])
+    subject = (T["subject"]["burst"].format(n=f"{len(first):,}", time=lasted(first)) if big else T["subject"]["files"].format(repos=listed({c["repo"].split("/")[1] for c in files})) if files
+               else some_of_subject(top, left[top]))
+    out = [T["week"].format(week=week_name(lo, hi)), " ".join(lead)]
+    alone = len(posts) + len(files) < 3  # one or two items need no headings
+
+    def heading(kind, n):
+        return [] if alone else [f"## {T['heading'][kind]}: {some_of('count_' + ('files' if kind == 'files' else 'posts'), n)}"]
+    lost = [n for p in kinds["removed"] + kinds["history"] for n in p["names"]] + [n for c in files for x in c["matches"] + c["dropped"] for n in x["name"]]
+    if means := meanings(lost):  # the swaps table explains its own names
+        out.append(T["means"].format(names="; ".join(means)))
+    if files:
+        out += heading("files", len(files))
+        for c in files:
+            out.append(f"**{commit_link(c)}**, {day_name(c['date'])}")
+            out += [f"{evidence.md(m['path'])}<br>{struck(m)}" for m in c["matches"][:SHOWN]]
+            if len(c["matches"]) > SHOWN:
+                out.append(T["lines_shown"].format(shown=SHOWN, n=len(c["matches"])))
+            out += dropped(c)
+    if kinds["removed"]:
+        out += heading("removed", len(kinds["removed"]))
+        for b in bursts(posts):
+            p = example(b)
+            repos = evidence.md(listed({x["url"].split("/")[4] for x in b}))
+            out.append(f"**{T['burst'].format(n=len(b), repos=repos, time=lasted(b), day=day_name(b[0]['day']))}**<br>{struck(p['match'], (p['who'], p['author']))}<br>"
+                       + T["example"].format(link=anchor(p["url"], short(p["url"]))))
+        alone_posts = [p for p in kinds["removed"] if not p["burst"]]
+        for p in alone_posts[:LINES]:
+            out.append(f"**{anchor(p['url'], short(p['url']))}**, {day_name(p['day'])}<br>{struck(p['match'], (p['who'], p['author']))}" + (f"<br>{T['offline']}" if p["url"] in offline else ""))
+        if len(alone_posts) > LINES:
+            out.append(T["posts_shown"].format(shown=LINES, n=len(alone_posts)))
+    if kinds["swapped"]:
+        out += heading("swapped", len(kinds["swapped"]))
+        repos = collections.defaultdict(list)
+        for p in sorted(kinds["swapped"], key=lambda p: p["when"]):
+            repos[p["url"].split("/")[4]].append(p)
+        rows = []
+        for repo, some in sorted(repos.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+            was = sorted({n for p in some for n in p["match"]["name"]})
+            links = ", ".join(anchor(p["url"], short(p["url"]).split(" ")[1]) for p in some) if len(some) <= 4 else anchor(page, some_of("count_posts", len(some)))
+            rows.append([evidence.md(repo), links, ", ".join(was), ", ".join(dict.fromkeys(chipnames.MAPPING[n] for n in was))])
+        out.append(table(rows))
+    if kinds["history"]:
+        out += heading("history", len(kinds["history"]))
+        for p in kinds["history"][:LINES]:
+            m = p["match"]
+            out.append(f"**{anchor(p['url'], short(p['url']))}**, {day_name(p['day'])}<br>" + T["history_short"].format(deleted=m["deleted"], versions=m["versions"], names=listed(p["names"])))
+        if len(kinds["history"]) > LINES:
+            out.append(T["posts_shown"].format(shown=LINES, n=len(kinds["history"])))
+    out += [f"**{anchor(page, T['see_all'])}**", "---", T["key"], T["footer"].format(repos=len(tracker.REPOS)), T["source"]]
+    return subject, "\n\n".join(out)
+
+
+def some_of_subject(kind, n):
+    return T["subject"][kind]["one" if n == 1 else "many"].format(n=f"{n:,}")
+
+
+def build(lo, hi):
+    """(subject, body, notes), or (None, None, notes) if there is nothing to report."""
+    posts, offline, files, notes = gather(lo, hi)
+    return (*write(lo, hi, posts, offline, files), notes) if posts or files else (None, None, notes)
+
+
+def publish(lo):
+    """On GitHub, push the page and screenshots before any email links to them. Raises if that fails."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, check=True)
+    git("config", "user.name", "github-actions")
+    git("config", "user.email", "github-actions@users.noreply.github.com")
+    git("add", str(PAGES))
+    if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode:
+        git("commit", "-qm", f"Chip watch, week of {lo}")
+        git("pull", "-q", "--rebase")
+        git("push", "-q")
 
 
 def unchecked(lo, hi, state, runs):
@@ -193,14 +357,15 @@ def main():
     a.add_argument("--out", type=Path, default=ROOT / "data/public_rule")
     a.add_argument("--draft", action="store_true")
     a.add_argument("--send", action="store_true")
+    a.add_argument("--test", action="store_true")
     a = a.parse_args()
     today = dt.datetime.now(dt.timezone.utc).date()
     lo = a.week or today - dt.timedelta(days=today.weekday() + 7)
     hi = a.to or lo + dt.timedelta(days=6)
     if lo.weekday() or not lo <= hi <= lo + dt.timedelta(days=6):
         sys.exit("--week must be a Monday, and --to a day in that week")
-    live = a.draft or a.send
-    if live:
+    live = a.draft or a.send or a.test
+    if live and not a.test:
         found.SOURCES = CLOUD_ONLY
         runs = [json.loads(x) for x in (ROOT / "reports/runs.jsonl").read_text().splitlines()] if (ROOT / "reports/runs.jsonl").exists() else []
         state = json.loads((WATCH_DIR / "state.json").read_text()) if (WATCH_DIR / "state.json").exists() else {}
@@ -208,22 +373,31 @@ def main():
         if problems:
             print("HELD:", *problems, sep="\n  ", file=sys.stderr)
             sys.exit(3)
-    subject, body, notes = build(lo, hi)
+    posts, offline, files, notes = gather(lo, hi)
     print(*notes, sep="\n", file=sys.stderr)
-    if not body:
+    if not posts and not files:
         print(f"nothing to report for {week_name(lo, hi)}, so no issue")
         return
+    subject, body = write(lo, hi, posts, offline, files)
+    PAGES.mkdir(parents=True, exist_ok=True)
+    (PAGES / f"{lo}.md").write_text(full_list(lo, hi, posts, offline, files))
+    import post_ideas
+    mine = post_ideas.section(lo, hi, posts, files)
     if not live:
         a.out.mkdir(parents=True, exist_ok=True)
         (a.out / f"issue-{lo}.md").write_text(f"Subject: {subject}\n\n{body}\n")
-        print(a.out / f"issue-{lo}.md")
+        (a.out / f"mine-{lo}.md").write_text(mine + "\n")
+        print(a.out / f"issue-{lo}.md", a.out / f"mine-{lo}.md", PAGES / f"{lo}.md")
         return
+    publish(lo)
     import topic_mail
+    # her copy: the issue, then the post ideas. An edition ending in -example can never be sent to subscribers.
+    got = topic_mail.send(evidence.TAG, ("[Test] " if a.test else "") + subject, body + "\n\n" + mine, f"{'test-' if a.test else ''}public-{lo}-example", mode="draft",
+                          preview_to=[os.environ["PREVIEW_TO"].strip()])
+    print("Buttondown:", got["action"], got["status"])
     if a.send:
         got = topic_mail.send(evidence.TAG, subject, body, f"public-{lo}", mode="send")
-    else:
-        got = topic_mail.send(evidence.TAG, subject, body, f"public-{lo}-example", mode="draft", preview_to=[os.environ["PREVIEW_TO"].strip()])
-    print("Buttondown:", got["action"], got["status"])
+        print("Buttondown:", got["action"], got["status"])
 
 
 if __name__ == "__main__":

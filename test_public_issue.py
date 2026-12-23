@@ -21,6 +21,7 @@ def body(rows, now=lambda url: ("", None)):
     return pi.build(dt.date(2026, 12, 14), dt.date(2026, 12, 20))
 
 
+WEEK = (dt.date(2026, 12, 14), dt.date(2026, 12, 20))
 tests = {}
 # A bot's later edit must not hide the person's edit (sglang PR 55269 and others, 2026-12).
 B = "We ran all the tests on 8x B30Z with driver 580."
@@ -34,9 +35,9 @@ tests["an edit before the window is not reported"] = not list(tracker.removals([
 
 subject, text, _ = body([post(1, "secretname", B, A + " Thanks @secretname")])
 shown = html.unescape(re.sub(r"<[^>]+>", "", text))
-tests["subject"] = subject == "Chip watch: week of December 14–20, 2026"
+tests["subject"] = subject == "Chip watch: a chip name taken out of a post"
 tests["account name only in links"] = "secretname" not in shown
-tests["name and before/after shown"] = "B30Z for the B300" in shown and "8x B30Z" in shown and "8x GPU" in shown
+tests["name and change shown"] = "B30Z is said to be the B300" in shown and "8x <del>B30Z</del> <strong>GPU</strong> with driver 580" in text
 tests["nothing found, no issue"] = body([])[0] is None
 tests["name put back, left out"] = body([post(1, "a", B, A)], lambda u: (B, None))[0] is None
 tests["deleted post says so"] = pi.T["offline"] in body([post(1, "a", B, A)], lambda u: ("", "404"))[1]
@@ -45,8 +46,23 @@ try:
     tests["unreadable post stops the issue"] = False
 except RuntimeError:
     tests["unreadable post stops the issue"] = True
-text = body([post(n, "a", B, A) for n in range(1, 8)])[1]
-tests["a cut list says so"] = "3 of the 7 posts:" in text and text.count("Before:") == 3
+seven = [post(n, "a", B, A, f"2026-12-17T04:0{n}:00Z") for n in range(1, 8)]
+subject, text, _ = body(seven)
+tests["a burst leads, with its count and time"] = subject == "Chip watch: 7 posts lost chip names in 6 minutes" and "one account took NVIDIA chip names out of 7 GitHub posts between 04:01 and 04:07" in text
+tests["one example, and the full list has every edit"] = text.count("<del>B30Z") == 1 and "/reports/issues/2026-12-14.md" in text and pi.full_list(*WEEK, *pi.gather(*WEEK)[:3]).count("Before:") == 7
+two = seven + [post(n, "b", B, A, f"2026-12-17T04:1{n}:00Z") for n in range(1, 6)] + [post(9, "c", B, B.replace("B30Z", "B300"), "2026-12-18T01:00:00Z")]
+subject, text, _ = body(two)
+tests["two accounts are added up, swaps are not"] = "12 posts" in subject and "two accounts" in text and "In 1 other post, an alternate name" in text and "Names taken out: 12 posts" in text and "chip name: 1 post" in text
+tests["a cut list says so"] = "5 of 6 posts shown." in body([post(n, f"p{n}", B, A) for n in range(1, 7)])[1]
+import post_ideas
+from PIL import Image, ImageDraw
+evidence_account, post_ideas.evidence.account = post_ideas.evidence.account, lambda who: f"Account {who}"
+body(two)
+got = list(post_ideas.ideas(*WEEK, pi.gather(*WEEK)[0], []))
+tests["post ideas lead with the burst"] = got[0][0] == "Two accounts took chip names out of 12 posts in 14 minutes" and len(got[0][3]) == 2
+im = Image.new("RGB", (600, 3000), "white"); d = ImageDraw.Draw(im); d.rectangle((0, 0, 600, 100), "#eeeeee"); d.rectangle((50, 2000, 300, 2030), outline="#dd0000", width=4)
+small = post_ideas.around_box(im)
+tests["tall screenshot is cropped around the box"] = small.height < 1400 and any(small.getpixel((100, y))[1] < 50 for y in range(small.height)) and small.getpixel((5, 5)) == (238, 238, 238)
 real = [post(n, "a", B.replace("B30Z", "B300"), A) for n in range(1, 8)]
 tests["real names: a burst counts, one does not"] = body(real)[0] is not None and body(real[:1])[0] is None
 

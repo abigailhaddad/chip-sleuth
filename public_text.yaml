@@ -1,22 +1,57 @@
 # Every word a subscriber reads in the public Chip watch issue. public_issue.py fills the {placeholders} and types no text of its own.
-subject: "Chip watch: week of {week}"
-lead: >-
-  These edits to public GitHub posts and files took out the name of an NVIDIA chip, or replaced an alternate name with the chip
-  it is said to stand for, and kept the rest of the sentence.
-lead_history: In some posts, old versions were also deleted from the edit history.
-alternate: >-
-  Some posts call NVIDIA chips by alternate names. This week: {names}. What each name is said to stand for comes from
-  [Promontory Labs](https://promontorylabs.com/blog/chips-1/).
-pair: "{name} for the {chip}"
-unknown: "{name}, meaning unknown"
+# "mine" is only in the owner's copy (post_ideas.py).
+subject:
+  burst: "Chip watch: {n} posts lost chip names in {time}"
+  files: "Chip watch: chip names taken out of files in {repos}"
+  removed: {one: "Chip watch: a chip name taken out of a post", many: "Chip watch: chip names taken out of {n} posts"}
+  swapped: {one: "Chip watch: an alternate chip name replaced in a post", many: "Chip watch: alternate chip names replaced in {n} posts"}
+  history: {one: "Chip watch: old versions of a post deleted", many: "Chip watch: old versions of {n} posts deleted"}
+week: "Week of {week}"
+numbers: [one, two, three, four, five, six, seven, eight, nine]
+one_minute: 1 minute
+minutes: "{n} minutes"
+one_day: one day
+other: "other "
+lead_burst:
+  one: "On {day}, {who} account took NVIDIA chip names out of {posts} GitHub posts between {start} and {end} UTC."
+  many: "On {day}, {who} accounts took NVIDIA chip names out of {posts} GitHub posts between {start} and {end} UTC."
+lead_files:
+  one: "On {day}, a commit took {names} out of files in {repos}."
+  many: "{n} commits took NVIDIA chip names out of files in {repos}."
+lead_removed:
+  one: "In 1 {other}GitHub post, an NVIDIA chip name was taken out."
+  many: "In {n} {other}GitHub posts, an NVIDIA chip name was taken out."
+lead_swapped:
+  one: "In 1 {other}post, an alternate name for an NVIDIA chip was replaced with the chip it is said to stand for."
+  many: "In {n} {other}posts, an alternate name for an NVIDIA chip was replaced with the chip it is said to stand for."
+lead_history:
+  one: "In 1 {other}post, a chip name was taken out and old versions were deleted from the edit history."
+  many: "In {n} {other}posts, a chip name was taken out and old versions were deleted from the edit history."
 heading:
-  burst: Accounts that edited many posts
-  swapped: Alternate name replaced by the chip name
-  removed: Chip name taken out
-  history: Old versions deleted from the edit history
-  files: Chip name taken out of files
-burst: "**{day}, {start} to {end} UTC: {n} posts in {repos}, by one account.** {what}"
-burst_shown: "{shown} of the {n} posts:"
+  removed: Names taken out
+  swapped: Alternate name replaced with the chip name
+  history: Edit history deleted
+  files: Names taken out of files
+count_posts: {one: 1 post, many: "{n} posts"}
+count_files: {one: 1 commit, many: "{n} commits"}
+means: "Alternate names: {names}."
+pair: "{name} is said to be the {chip}"
+unknown: "{name}, meaning unknown"
+burst: "{n} posts in {repos}, one account, {time}, {day}"
+example: "Example from {link}"
+posts_shown: "{shown} of {n} posts shown."
+table: [Project, Posts, Was, Now]
+history_short: "{deleted} of the post's {versions} saved versions deleted. The post no longer names the {names}."
+see_all: See every edit, before and after
+key: "<del>Crossed out</del> words were taken out. **Bold** words were put in."
+source: "What each alternate name is said to stand for comes from [Promontory Labs](https://promontorylabs.com/blog/chips-1/)."
+footer: >-
+  Computer code finds these by comparing the text before and after each edit, in {repos} GitHub repositories. An edit does not say why it was made.
+  Edits that also reworded the sentence are not listed. Times are UTC.
+
+# the page that lists every edit
+page_title: "Chip watch: every edit, week of {week}"
+page_lead: "{n} posts and {files} commits. Post text is quoted as it was before and after the edit."
 item: "**{link}**, {day}. {what}"
 did:
   removed: "Taken out: {names}."
@@ -34,6 +69,25 @@ commit: "commit {sha}"
 lines_shown: "{shown} of {n} changed lines shown."
 dropped_one: "The same commit deleted 1 file that contained {names}."
 dropped_many: "The same commit deleted {n} files that contained {names}."
-footer: >-
-  Computer code finds these by comparing the text before and after each edit, in {repos} GitHub repositories. An edit does not say why it was made.
-  Edits that also reworded the sentence are not listed. Times are UTC.
+
+mine:
+  heading: "Only in your copy: could be a post"
+  note: Found by code, so open the links before posting. Screenshots show account names.
+  none: Nothing stood out this week.
+  burst: {one: "One account took chip names out of {n} posts in {time}", many: "{who} accounts took chip names out of {n} posts in {time}"}
+  burst_one: "{n} posts in {time}."
+  nvidia_swapped: "In NVIDIA's own {repo} repository, someone replaced {pairs}, in {n}"
+  nvidia_removed: "In NVIDIA's own {repo} repository, {names} came out of {n}"
+  files: "A commit took {names} out of files in {repo}"
+  files_fact: "{lines} changed lines; {dropped} deleted files that contained a chip name."
+  history: "{account} deleted {deleted} of {versions} old versions of a post that used to name the {names}"
+  rule: "Commerce rule: {title}"
+  rule_fact: "Published {published}, effective {effective}."
+  doj: "Justice Department: {title}"
+  doj_fact: "Released {day}."
+  record: "Use of {names} is at a monthly high"
+  record_fact: "{name}: {n} GitHub posts opened in {month} so far. Highest earlier month: {before}, with {m}."
+  chart: chart of every name
+  screenshot: "screenshot: {what}"
+  no_shot: "Screenshot failed: {url}"
+  not_checked: "Not checked: {what} ({error})"

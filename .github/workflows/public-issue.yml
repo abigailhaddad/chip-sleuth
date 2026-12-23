@@ -2,13 +2,14 @@ name: public-issue
 
 # Monday night, after that day's daily and post-watch runs: the public Chip watch issue for the week before, if public_rule.py found anything.
 # It goes to subscribers only if the repository variable PUBLIC_SEND is "true". Otherwise it is a Buttondown draft plus one test copy to PREVIEW_TO.
+# The test copy ends with findings that could be a post (post_ideas.py). The page listing every edit, and the screenshots, are committed to reports/issues.
 on:
   schedule:
     - cron: "23 23 * * 1"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: public-issue
@@ -16,12 +17,12 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q pyyaml "git+https://github.com/abigailhaddad/topic-mail@afd5ffc1268f0646b2521dcafe2fdf4045a1b34c"
+      - run: pip install -q pyyaml playwright pillow "git+https://github.com/abigailhaddad/topic-mail@afd5ffc1268f0646b2521dcafe2fdf4045a1b34c"
       - run: python3 test_public_rule.py && python3 test_public_issue.py
       - name: Make the issue
         env:
