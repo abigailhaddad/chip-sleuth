@@ -81,7 +81,7 @@ def fake(repos):
     post_ideas.evidence.gh = lambda path: (repos if "/repos?" in path else {"author": {"login": "z"}, "commit": {"message": "m"}}, None, None)
     return list(post_ideas.bare_accounts(commit))
 got = fake([own, {**own, "name": "x", "fork": True}])
-tests["an account with only a hello-world is an odd find"] = len(got) == 1 and "hello-world, it's from 2017, and it's empty. Its description: “My first”." in got[0][0]["public"][0]
+tests["an account with only a hello-world is an odd find"] = len(got) == 1 and "hello-world, it's from 2017, and it's nearly empty. Its description: “My first”." in got[0][0]["public"][0]
 tests["an account with real projects is not"] = fake([own, {**own, "name": "engine", "size": 900}]) == [] and fake([{**own, "size": 900}]) == []
 post_ideas.evidence.gh = real_gh
 real = [post(n, "a", B.replace("B30Z", "B300"), A) for n in range(1, 8)]

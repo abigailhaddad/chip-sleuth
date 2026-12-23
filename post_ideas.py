@@ -187,7 +187,7 @@ def bare_accounts(files):
         if err or more or len(own) != 1 or not re.fullmatch(r"(?i)(my-?)?(hello-?_?world|first-?repo(sitory)?|test|demo)", own[0]["name"]) or own[0]["size"] > 20:
             continue
         r, url = own[0], f"https://github.com/{who}?tab=repositories"
-        text = o["hello"].format(repo=c["repo"].split("/")[1], name=r["name"], year=r["created_at"][:4], size=o["tiny" if r["size"] else "empty"])
+        text = o["hello"].format(repo=c["repo"].split("/")[1], name=r["name"], year=r["created_at"][:4])  # GitHub gives size 0 to anything under a kilobyte, so 0 is not "empty"
         text += o["hello_described"].format(about=r["description"]) if r["description"] else ""
         yield {"public": (text, o["alt_hello"].format(name=r["name"]))}, (t["hello"].format(name=r["name"]), [text, f"{who}: {profile(who)[1]}"], [(who, url)], [("hello", close_up(boxed(url, [r["name"]])), who, url)])
 

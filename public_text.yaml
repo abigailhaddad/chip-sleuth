@@ -77,10 +77,8 @@ odd:
   have: {one: has, many: have}
   left: "{n} lost the chip name but still {say} “{word}”."
   say: {one: says, many: say}
-  hello: "The account behind the {repo} commit has one public repository that isn't a copy of another project. It's called {name}, it's from {year}, and it's {size}."
+  hello: "The account behind the {repo} commit has one public repository that isn't a copy of another project. It's called {name}, it's from {year}, and it's nearly empty."
   hello_described: " Its description: “{about}”."
-  empty: empty
-  tiny: nearly empty
   link: See it
   alt_edit: "Screenshot of GitHub's edit history for {what}, with the removed words crossed out in red and the new words in green."
   alt_left: "Screenshot of {what}, with a red box around the word {word}."
