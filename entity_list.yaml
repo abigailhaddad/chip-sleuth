@@ -1,164 +1,17 @@
 # Commerce's Entity List. Written by entity_list.py; do not edit. newer_rules: published after as_of, so their changes are not in entries; see not_yet_in_regulation.
-as_of: '2026-12-21'
-source: https://www.ecfr.gov/on/2026-12-21/title-15/part-744/appendix-Supplement%20No.%204%20to%20Part%20744
-count: 3421
+as_of: '2026-12-22'
+source: https://www.ecfr.gov/on/2026-12-22/title-15/part-744/appendix-Supplement%20No.%204%20to%20Part%20744
+count: 3472
 rows_not_read:
 - 1 For this entity, “items subject to the EAR” includes foreign-produced items that are subject to the EAR under § 734.9(e)(1) of the EAR. See § 744.11(a)(2)(i) for related license requirements and lic
 - '2 Cybersecurity research and vulnerability disclosure. The following exports, reexports, and transfers (in-country) to Huawei Technologies Co., Ltd. (Huawei) and its non-U.S. affiliates on the Entity '
 - 3 For this entity, “items subject to the EAR” includes foreign-produced items that are subject to the EAR under § 734.9(g) of the EAR. See §§ 744.11, 744.21, and 746.8 of the EAR for related license r
 - 4 For this entity, “items subject to the EAR” includes foreign-produced items that are subject to the EAR under § 734.9(e)(2) of the EAR. See § 744.11(a)(2)(iv) for related license requirements and li
 - 5 For this entity, “items subject to the EAR” includes foreign-produced items that are subject to the EAR under § 734.9(e)(3) of the EAR. See § 744.11(a)(2)(v) for related license requirements and lic
-newer_rules:
-- title: Additions and Revisions to the Entity List
-  published: '2026-12-22'
-  effective: '2026-12-18'
-  url: https://www.federalregister.gov/documents/2026/12/22/2026-26009/additions-and-revisions-to-the-entity-list
-  abstract: 'In this rule, the Bureau of Industry and Security (BIS) amends the Export Administration Regulations (EAR) by adding 47 entities to the Entity List, under the destinations of Brazil, People''s Republic of China (China), France, Indonesia, Japan, Malaysia, Pakistan, Singapore, South Korea, Taiwan, Thailand, and the United Arab Emirates (UAE). These entities have been determined by the U.S. Government to be acting contrary to the national security or foreign policy interests of the United States. This final rule also modifies three existing entries on the Entity List: two entries under Malaysia and one entry under Singapore.'
+newer_rules: []
 not_yet_in_regulation:
 - name: Pakistan Atomic Energy Commission (PAEC), and subordinate entity National Institute of Lasers and Optronics (NILOP)
   addresses: 'Lehtrar Road, Islamabad, 45640, PK; Lehtrar Road, Nilore, Islamabad, 45650, PK; Hetrat Road, Nilore, Islamabad, 45650, PK; House # 453 St., #16 Sector, Islamabad, PK'
-  federal_register_notice: ''
-- name: Novagate Cloud Brazil LTDA
-  addresses: Rua do Paraiso, 595, Paraiso, Sao Paulo, 04103-001, BR
-  federal_register_notice: ''
-- name: Alprotek Technology Limited
-  addresses: 610 Nathan Road, No. 1318-19, 13/F, Hollywood Plaza, Mongkok, Kowloon, HK; 610 Nathan Road, No. 1318-19, 13/F, Hollywood Plaza, Mongkok, Kowloon,  , CN; 13F-3, No. 93, Section 1, Xintai 5th Road Xizhi District, New Taipei City, TW
-  federal_register_notice: ''
-- name: Global Chip Limited
-  addresses: 20-28 Lam Hing Street, Flat/Room 1013, 10/F, Hope Sea Industrial Centre, HK; 20-28 Lam Hing Street, Flat/Room 1013, 10/F, Hope Sea Industrial Centre, CN; 91-97 Jervois Street, Tung Lee Commercial Building, Room B3, 19/F, Sheung Wan, HK; 91-97 Jervois Street, Tung Lee Commercial Building, Room B3, 19/F, Sheung Wan, CN
-  federal_register_notice: ''
-- name: Wild Bidder Limited
-  addresses: Room 1A, 1/F, 41 Hung To Road Kwun Tong Kowloon, HK; Room 1A, 1/F, 41 Hung To Road Kwun Tong Kowloon, CN; 146 Wai Yip Street, Unit C08, 6/F Mai Gar Industrial Building, Kwun Tong, HK; 146 Wai Yip Street, Unit C08, 6/F Mai Gar Industrial Building, Kwun Tong, CN; 15-17 Hing Yip Street, Chung Mei Centre, Unit 9042, 9/F. Block B, Kwun Tong, Kowloon, HK; 15-17 Hing Yip Street, Chung Mei Centre, Unit 9042, 9/F. Block B, Kwun Tong, Kowloon, CN; 146 Wai Yip Street, Mai Gar Industrial Building, Unit C087, 6/F, Kwun Tong, HK; 146 Wai Yip Street, Mai Gar Industrial Building, Unit C087, 6/F, Kwun Tong, CN; 111 Tung Chau Street, Rm 102, 1/F, The Cloud, Tai Kok Tsui, HK; 111 Tung Chau Street, Rm 102, 1/F, The Cloud, Tai Kok Tsui, CN
-  federal_register_notice: ''
-- name: Novagate Cloud
-  addresses: 231 rue Saint-Honore, Paris, 75001, FR
-  federal_register_notice: ''
-- name: Pt Megaspeed International Indonesia
-  addresses: Metta Dc Jl. Science Boulevard, Jayamukti , Bekasi, 17530, ID; Cyber Building 1, 5th Floor, Jl. Kuningan Barat No. 8, Kuningan Barat, Mampang Prapatan, Kota Adm. , Jakarta Selatan, DKI Jakarta, 12710, ID; Cyber Building 1, 5th Floor, JL. Kuningan Barat No. 8, Desa/Kelurahan Kuningan Barat, Kec. Mampang Prapatan, Kota Adm., Jakarta Selatan, Provinsi DKI Jakarta, 12710, ID
-  federal_register_notice: ''
-- name: PT. Novagate Cloud Indonesia
-  addresses: Raudha Building, 3rd Floor, Block A2-1, West Kuningan Ii Street, Number 21, West Kuningan Village/Sub-District, Mampang Prapatan District, Adm. City Of Jakarta, ID; Gedung Raudha Lantai 3 Blok A2-1 Jalan Kuningan Barat Ii Nomor 21, North Jakarta, ID; Jalan Pantai Kapuk, Gold Coast Office Tower Rt.006 Rw.002, Kamal Muara, Penjaringan, Kota Adm. Jakarta Utara, Dki Jakarta, ID
-  federal_register_notice: ''
-- name: NHP Solution Co., Ltd.
-  addresses: 6F Yurakucho, 2-2-1 X-PRESS, Yurakucho, Chiyoda Ku, Tokyo, 100-0006, JP; 1-12-17, Umeda, Kita-Ku, Osaka, 530-0001, JP; 1, Jusannichimachi, Hachinohe, Aomari, 031-0042, JP; 1, Jusannichimachi, Vianovabldg.3f,, Hachinohe, Aomari, Tohoku, 031-0042, JP; 1-7-1, Kumoji, Naha, Naha, Okinawa, 900-0015, JP; 1-7-1, Kumoji, Ryukyuri-Susogobldg.804, Naha, Okinawa, Kyushu, 900-0015, JP; 2-16, Minami 2-Jo Higashi, Chuo-Ku, Hokkaido, Sapphoro, Hokkaido, 060-0052, JP; 2-2-16, Minami 2-Jo Higashi, Chuo-Ku, Hokkaido, Sapphoro, Hokkaido, 060-0052, JP; Minami 1-Chome 9-1f Room 013-703, Hokkaido, Sapporo City Chuo Ward, Hokkaido, 600051, JP
-  federal_register_notice: ''
-- name: Ubitus KK
-  addresses: 15F, Oak Tower, 6 Chome-8-1 Nishishinjuku, Shinjuku City, Tokyo, 160-0023, JP; 3-8-9 5f, Kachidoki, Chuo-Ku, Tokyo, 104-0054, JP
-  federal_register_notice: ''
-- name: Visual Technology Inc.
-  addresses: 3rd Floor, Dai-2 Tosho Center, 2-1-10 Yanagibashi, Taito-ku, Tokyo, 111-0052, JP; 1-1-1, Meieki, Nakamura-Ku, Jptawa-Nagoya1409 , Nagoya,  Aichi, Chubu, 450-0002, JP; 3f, Daini Tosho Center Bid 2-1-1 Yanagibashi, Taito-Ku, Tokyo, JP
-  federal_register_notice: ''
-- name: Aolani Cloud Sdn Bhd
-  addresses: Ex1 & Ex2 ,11, Jalan Jalil Makmur Bukit Jalil, Kuala Lumpur, 57000, MY; Exsim Data Center Ex1 & Ex2, 11 Jalan Jalil Makmur, Bukit Jalil, Kuala Lumpur, MY; 12th floor, Menara Symphony. No.5, Jalan Prof. Khoo Kay Kim Seksyen 13, Petaling Jaya, Selangor, 46200, MY; 11-1 288 Residency Jalan Semarak Api 4, Setapak, Wilayah Persekutuan, Kuala Lumpur, MY
-  federal_register_notice: ''
-- name: Cosmos International Consultancy
-  addresses: 13A Jalan PJU 5/1, Menara Mitraland, Petaling Jaya, Selangor, 47810, MY; D-10-3A Menara, Mitraland, No 13A, Jalan PJU 5/1 Kota Damansara, 47810, MY; D-20-01, Menara Mitraland, 13A, Jalan PJU 5/1, Kota Damansara, Petaling Jaya, MY
-  federal_register_notice: ''
-- name: CHK Trading Sdn Bhd
-  addresses: No. 7, Jalan Tiara 5, Bandar Baru Klang, Klang, Selangor, 41150, MY; Unit3A-12 Level 3A, Vertical Business Suite, Avenue 3, Bangsar South, No. 8 Jalan Kerinchi, Kuala Lumpur, MY
-  federal_register_notice: ''
-- name: Fusion Digital Sdn. Bhd.
-  addresses: No. 2 & 6 Jalan Teknologies Perint, 1/3 Taman Nusajaya, MY;  51-21-A Menara BHL Bank, Jalan Sultan Ahmad Shah, George Town, Pulau Pinang, MY;  1-10-7, Suntech, Penang Cybercity, Lintang Mayang Pasir 3, Bandar Bayan Baru, Bayan Lepas, Pulau Pinang, MY
-  federal_register_notice: ''
-- name: Gamma Ilham Sdn. Bhd.
-  addresses: No 1-2 Jalan ECO Majestic, Brighton, Semenyih, MY; B4-8 Plaza Dwitasik Bandar Sri Permaisuri, Cheras, Kuala Lumpur, 56000, MY
-  federal_register_notice: ''
-- name: Greaterheat Pte. Ltd.
-  addresses: 'KLIA Kuala Lumpur International Airport, Sepang, Selangor, 64000, MY; Jalan Digital 11, Sedenak Tech Park Bukit BatuMukim, Kulai, JOH, 81000, MY; #18-05 Marina Bay Financial Centre, 12 Marina Boulevard, SG'
-  federal_register_notice: ''
-- name: Novagate Cloud Sdn Bhd
-  addresses: Suite 1 level 23 Menara Komtar IIBD , Johor, 80888, MY
-  federal_register_notice: ''
-- name: Titan AI Tech Pte Ltd.
-  addresses: 'No. 2, Jalan Cyber Point 4, Cyber 8 , Cyberjaya, Selangor, 63000, MY; #03-01 Robinson 112, 068902, SG'
-  federal_register_notice: ''
-- name: ZData Computility
-  addresses: 3 Data Center, Gelang Patah, Iskandar Puteri, Johor, 79100, MY; Jalan Bayu 4, Nusajaya Industrial Park 2, Gelang Patah, Johor, 79250, MY; Level 7 Menara Milenium Jalan Damanlela Pusat Bandar Damansara Damansara Heights Kuala Lumpur, Wilayah Persekutuan, Kuala Lumpur, 50490, MY
-  federal_register_notice: ''
-- name: Quality Solutions
-  addresses: 'Office No. 803-804, Alpha Techno Square, National Aero Space Technology Park (NASTP), Nur Khan Air Base, Rawalpindi, PK; HQs, Office 4th Floor, UIT Tower Opposite Nust Gate, #02, H-13, Islamabad Capital Territory, Islamabad, 46000, PK; No 122, Sector 50-B No 5/1/2, Korangi, Karachi City, Sindh, PK; House No E-19 Railway Housing Society Project No. 3 Model Colony, Karachi, PK; Y-22 SAIF Zone, P.O. Box 120185, Sharjah, AE; 2nd Floor, Office C-249, Al Zahra’a Street Damas Tower (Burj-2000), Sharjah, AE'
-  federal_register_notice: ''
-- name: Aolani Cloud Pte Ltd.
-  addresses: '9 Raffles Place, #26-01 Republic Plaza, 048619, SG; 9 Raffles Place, #26-01 C/O Republic Plaza, 048619, SG; 91B Orchard Road, Ngee Ann City Tower B, Level 22, 238874, SG; 77 Robinson Road, SG; 3 Fraser Street, SG'
-  federal_register_notice: ''
-- name: Aperia International Pte. Ltd.
-  addresses: '#01-46 Link, 3 Ang Mo Kio Street 62, AMK, SG'
-  federal_register_notice: ''
-- name: A-Speed Infotech Pte. Ltd.
-  addresses: '#01-46 Link, 3 Ang Mo Kio Street 62, AMK, SG'
-  federal_register_notice: ''
-- name: Aurica Pte. Ltd.
-  addresses: '#01-46 Link, 3 Ang Mo Kio Street 62, AMK, SG'
-  federal_register_notice: ''
-- name: DSPA-Asia Pte. Ltd.
-  addresses: 18-05 Marina Bay Financial Centre, SG
-  federal_register_notice: ''
-- name: ICool Pte. Ltd.
-  addresses: '#18-05 Marina Bay Financial Centre, 12 Marina Boulevard, SG'
-  federal_register_notice: ''
-- name: IP Management Service Pte. Ltd.
-  addresses: '#18-05 Marina Bay Financial Centre, 12 Marina Boulevard, SG'
-  federal_register_notice: ''
-- name: Metacarbon Pte. Ltd.
-  addresses: '3 Fraser Street #08 or #05-25 DUO Tower, 189352, SG;  12 Woodlands Square #13-62 Woods Square,  , SG;  24 Sin Ming Lane #06-97 Midview City, 573970, SG'
-  federal_register_notice: ''
-- name: Pilot Cloud Pte. Ltd.
-  addresses: '12 Tai Seng Link #04-01B , 534233, SG; 3 Philip Street, #10-04 Royal Group Building, 048693, SG'
-  federal_register_notice: ''
-- name: Novagate Cloud Pte. Ltd.
-  addresses: 5 Temasek Boulevard, Suntec Tower 5, 038985, SG; 1 Temasek Avenue, Millenia Tower, 039192, SG
-  federal_register_notice: ''
-- name: ZData Cloud Technology Pte. Ltd.
-  addresses: '50 Collyer Quay #04-09, 049321, SG; 128 Tanjong Pagar Road, 088535, SG'
-  federal_register_notice: ''
-- name: Mind SJ Corporation
-  addresses: Seonin Shopping Mall, Number 169, 4F, 21 Neighborhood, 181 Saechang Street, Yongsan Ward, Seoul, KR; Seonin Shopping Mall, Number 170, 4F, 21 Neighborhood, 181 Saechang Street, Yongsan Ward, Seoul, KR; 504, J Plus Tower, 17, Yeoksam St. 2-gil, Gangnam Ward, Seoul, KR
-  federal_register_notice: ''
-- name: Air Tiger Express Logistics (Taiwan) Co. Ltd.
-  addresses: 10F-1,2, No. 71 Nanking East Road, Section 2, Taipei, 104055, TW; 12F., No. 111, Sec. 2, Nanking East Rd., Zhongshan Dist., Taipei City, 10485, TW; 9F, No. 59, Zhonghua Rd., Sec. 1, Taipei City, 100006, TW; 16f-5 No.211 Zhongzheng 4th Rd. Qianjin District , Kaohsiung, 80147, TW
-  federal_register_notice: ''
-- name: Flying Tiger Technology Co. Ltd.
-  addresses: 30th Floor, No. 5, 238, Shizheng North 2nd Road, Chaoyang Village, Xitun District, Taichung City, 407607, TW; 1st Floor, No. 42, Lane 325, Zhuangjing Road, Sanzhang Village, Xinyi District, Taipei City, 110017, TW; 7F, No. 132, Yungchi Rd., Taipei, 110411, TW; B1 No. 255, Section 1, Jiuzong R D, Neihu District, Taipei City, TW; 2f, No. 4, Lane 195, Ren’ai Rd., Zhongxi Vil, New Taipei City, 234008, TW; 4f-1, No. 22, Wuqing 3rd Road, Lingya District, Kaohsiung City, 802023, TW; 1f, No. 28, Yuanxi Road, Weixin Village, Pingtung County, Pingtung City, 900009, TW; 2f-2, No. 87, Qichang Street, Jiuchang Village, Nanzi District, Kaohsiung City, 811007, TW
-  federal_register_notice: ''
-- name: Fortune Global Logistics Co.
-  addresses: 7F.-8, No. 7, Hangxiang Rd., Dayuan District, Taoyuan City, 33747, TW; No. 101 Hangxiang Road Dayuan District , Taoyuan City, 337409, TW; 2f, No. 4, Lane 195, Ren’ai Rd., Zhongxi Vil, New Taipei City, 234008, TW; No. 6, Lane 40, Yixing Street, Yixing Village, Xizhi District, New Taipei City, 221002, TW; 2f-1, No. 50, Dazhong Street, Dazhong Village, Bade District, Taoyuan City, 334001, TW; 4F, No. 209, Section 1, Fuxing South Road, Da’an District, Taipei City, 106073, TW; 3F, No. 66, Section 1, Neihu Road, Neihu District, Taipei City, 114066, TW
-  federal_register_notice: ''
-- name: Long Wins Ltd.
-  addresses: 10F-5, No. 6, Sec. 2, Daxing W. Rd., Taoyuan Dist., Taoyuan City, 330012, TW; 1 F., No. 143, Nanjing W. Rd., Datong Dist., Taipei City, 10345, TW; 1F, No. 143, Nanjing West Road, Datong District, Taipei City, 103008, TW; 1F, No. 203-1, Zhongyang Rd., Wayao Vil. Yuanzhang Township, Yunlin County, 655026, TW
-  federal_register_notice: ''
-- name: Peng Zhilong
-  addresses: No. 17, Lane 1, Alley 556, Section 3, Taiwan Boulevard, Shang’an Village, Xitun District, Taichung City, 407025, TW
-  federal_register_notice: ''
-- name: Redstone Auto Electrics Co. Ltd.
-  addresses: 8F, No. 102, Ligong Street, Beitou District, Taipei City, TW; 2F., No. 19, Fuguo Rd., Taipei City, 111079, TW; No. 8, Aly. 1, Ln.  353, Chenggong Rd, Beishi Vil., Guanmiao Dist., Tainan City , 718006, TW; 1F, No. 112 Zhongyong 5th St, Bada District, Taoyuan, TW; 4F-1, No.2, Fuxing 4th Rd, Cianjhen District, Kaohsung, TW; No. 9, Lane 13, Huanhu East Road, Sihu Township, Yunlin County, TW
-  federal_register_notice: ''
-- name: Shang Fu Co. Ltd.
-  addresses: 5F-3, No. 499, Sec. 1, Datong Rd., Xizhi District, New Taipei City, 221415, TW; 1F, No. 8, Alley 21, Lane 72, Chenggong Rd., Huangtang Vil., Taoyuan City, 325022, TW; No. 280, Jianguo Rd., New Taipei City, 239005, TW; 1F, No. 555, Zhongzheng Rd, New Taipei City, 239005, TW; 1F, No. 8-48, Lane 19, Fenglin 3rd Rd, Kaohsiung City, 831127, TW; 1F, No. 1, Lane 378, Jingmei Rd., Jianguo Vil., Taichung City, 411006, TW; No. 28, Lane 296, Dadu Rd., Sec. 3, Taipei City, 112021, TW; No. 18, Lane 43, Yuanhuan W. Rd., Fengzun Vil., Taichung City, 420014, TW; 1F, No. 2, Lane 242, Zhen’an Rd., Zhen’an Vil., Wujie Township, Yilan, 268021, TW; No. 1, Alley 7, Lane 145, Zhongzheng N. Rd., Liufu Vil., New Taipei City, 241037, TW; 1F, No. 13, Lane 65, Gongli St., Changrong Vil., Taichung City, 402004, TW; 1F, No. 94, Datong St., Longquan Vil., Nantau City, 540009, TW; 1F, No. 30, Dongxing Rd., Sec. 2, Donghai Vil., Zhubei City, Hsinchu, 302041, TW; 11F, No. 88, Zhongyang E. Rd., Zhongyang Vil.,
-    Taoyuan City, TW; 3F, 60, Wu Gung 6th Rd., New Taipei City, 248021, TW; 43, He Chun N. Rd., Sec. 2, Nei Ting Li, Taoyuan City, 320020, TW; 7F-2, No. 397, Xingshan Rd., Taipei City, 114521, TW; 5F-3, No. 1, Lane 111, Xingshan Rd., Taipei City, 114029, TW; 5F, No. 637-1, Chongxin Rd., Sec. 5, New Taipei City, 241017, TW; 11F, No. 88, Zhongyang East Road, Zhongyang Village, Zhongli District, Taoyuan City, TW
-  federal_register_notice: ''
-- name: Skardin Industrial Corporation
-  addresses: 8th Floor, No. 123-1, Xingde Rd., Sanchong District, New Taipei City, 24158, TW; 16-2, Hsi 10th St., Kaohsiung Export Processing Zone, Kaohsiung City, 241458, TW; 1F, No. 35, Lane 199, Daren Street, Kunshan Village, Yongkang District, Tainan City, 710047, TW; 10F-11, No. 289, Linsen North Road, Zhongshan District, Taipei City, 104012, TW
-  federal_register_notice: ''
-- name: Super Pendl Technology Co. Ltd.
-  addresses: No. 17, Lane 1, Alley 556, Section 3, Taiwan Boulevard, Shang’an Village, Xitun District, Taichung City, 407111, TW; No.17, Aly 1, Ln 556, Sec 3 Taiwan Boulevard, Xitun Dis, Taichung City, TW; 1F, 17, Alley 1, Lane 122-29, Tai Chung Kang Rd., Sec. 2, Taichung City, TW; 1F, No. 17, Alley 1, Lane 556, Taiwan Blvd., Sec. 3, Shang’an Vi, Taichung City, 407023, TW; No. 17, 1F, Lane 1, Alley 556, Section 3, Taiwan Boulevard, Shanganli, Xitun District, Taichung City, 407023, TW
-  federal_register_notice: ''
-- name: Ubitus Taiwan Limited
-  addresses: Rm. 606, 6F., No. 288, Sec. 6, Civic Blvd., Xinyi Dist., Taipei, 110417, TW; 10F, No. 99, Fuxing North Road, Songshan District, Taipei City, 105037, TW
-  federal_register_notice: ''
-- name: Wang Kai-Ping
-  addresses: 8th Floor, No. 123-1, Xingde Rd., Sanchong District, New Taipei City, 241458, TW; 1F, No. 503, Beiyi Rd., Sec. 2, Yuantan Vil., New Taipei City, 231040, TW
-  federal_register_notice: ''
-- name: Novagate Cloud Company Limited
-  addresses: 123 Building V. Wann Tower, Rama 9 Road, Huai Khwang Subdistrict, Huai Khawang District, Bangkok, TH; 33/4 The Nineth Tower A Building, 35th Floor, Rama 9 Road, Huai Khwang, Bangkok, TH
-  federal_register_notice: ''
-- name: Arun Raj
-  addresses: T1-7F-5 Office, RAKEZ Amenity Centre, Al Hamra Industrial Zone – Free Zone, P.O. Box 10055, RAK, AE
-  federal_register_notice: ''
-- name: Keerthi Prasannakumar
-  addresses: T1-7F-5 Office, RAKEZ Amenity Centre, Al Hamra Industrial Zone – Free Zone, P.O. Box 10055, RAK, AE
-  federal_register_notice: ''
-- name: Phoenix Aviation FZ-LLC
-  addresses: T1-7F-5 Office, RAKEZ Amenity Centre, Al Hamra Industrial Zone – Free Zone, P.O. Box 10055, RAK, AE
   federal_register_notice: ''
 entries:
 - name: Abdul Satar Ghoura
@@ -718,6 +571,12 @@ entries:
   added: 84 FR 22963, 5/21/19. 84 FR 43495, 8/21/19. 85 FR 29852, 5/19/20. 85 FR 36720, 6/18/20. 85 FR 51603, 8/20/20. 87 FR 6026, 2/3/22. 87 FR 55250, 9/9/22.
   entry: Huawei do Brasil Telecomunicacões Ltda, Sao Paulo, Brazil; and Av. Jerome Case, 2600, Sorocaba—SP, 18087-220, Brazil.
   license_requirement: For all items subject to the EAR, see §§ 734.9(e) 1 and 744.11 of the EAR 2
+  review: Presumption of denial
+- name: Novagate Cloud Brazil LTDA
+  country: Brazil
+  added: 91 FR 84488, 12/22/2026.
+  entry: 'Novagate Cloud Brazil LTDA, a.k.a., the following one alias: —Novagate Cloud Brazil Rua do Paraiso, 595, Paraiso, Sao Paulo—SP, 04103-001, Brazil.'
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
 - name: Dimitar Milanov Dimitrov
   country: Bulgaria
@@ -1393,6 +1252,12 @@ entries:
   entry: 'Alpha Trading Investments Limited, a.k.a., the following two aliases: —Alpha Trading Investments; and —Alpha Trading Investments Ltd. Unit 617, 6/F Solo Workshops 131-132, Connaught Road West, Hong Kong.'
   license_requirement: For all items subject to the EAR. (See §§ 734.9(g), 3 746.8(a)(3), and 744.11 of the EAR)
   review: Policy of denial for all items subject to the EAR. See § 746.8(b)
+- name: Alprotek Technology Limited
+  country: China, People's Republic Of
+  added: 91 FR 84488, 12/22/2026.
+  entry: 'Alprotek Technology Limited, a.k.a., the following three aliases: —Alprotek-tech Co., Ltd; —Alprotek Electronics Co., Ltd.; and —APL Technology Co., Ltd 610 Nathan Road, No. 1318-19, 13/F, Hollywood Plaza, Mongkok, Kowloon, Hong Kong. (See alternate address listed under Taiwan)'
+  license_requirement: For all items subject to the EAR. (See §§ 734.9(e)(2) and 744.11 of the EAR) 4
+  review: Presumption of denial
 - name: Altay Municipality Public Security Bureau
   country: China, People's Republic Of
   added: 84 FR 54004, 10/9/19. 85 FR 44161, 7/22/20.
@@ -3544,6 +3409,12 @@ entries:
   entry: Global Broker Solutions Limited, 11 Shing Yip Street, Wah Shing Center, 9th Floor, Unit 9, Kwun Tong, 518002, Hong Kong; and 54-56 Jervois Street, Lower Ground Floor, Room B, Sheung Wan, Hong Kong.
   license_requirement: For all items subject to the EAR. (See §§ 734.9(g), 3 746.8(a)(3), and 744.11 of the EAR)
   review: Policy of denial for all items subject to the EAR. See § 746.8(b)
+- name: Global Chip Limited
+  country: China, People's Republic Of
+  added: 91 FR 84488, 12/22/2026.
+  entry: 'Global Chip Limited, a.k.a., the following one alias: —Global Chip Industrial 20-28 Lam Hing Street, Flat/Room 1013, 10/F, Hope Sea Industrial Centre, Hong Kong; and 91-97 Jervois Street, Tung Lee Commercial Building, Room B3, 19/F, Sheung Wan, Hong Kong.'
+  license_requirement: For all items subject to the EAR. (See §§ 734.9(e)(2) and 744.11 of the EAR) 4
+  review: Presumption of denial
 - name: Global Training Solutions Limited
   country: China, People's Republic Of
   added: 89 FR 55035, 7/3/24.
@@ -7076,6 +6947,12 @@ entries:
   entry: 'Wellgo International Industrial Limited, a.k.a., the following one alias: —Wellgo International Industrial Ltd. Unit B2, 3/F, 18-24 Kwai Cheong Road., Mai Shun Industrial Building, Kwai Chung, New Territories, Hong Kong.'
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
+- name: Wild Bidder Limited
+  country: China, People's Republic Of
+  added: 91 FR 84488, 12/22/2026.
+  entry: Wild Bidder Limited, Room 1A, 1/F, 41 Hung To Road Kwun Tong Kowloon, Hong Kong; and 146 Wai Yip Street, Unit C08, 6/F Mai Gar Industrial Building, Kwun Tong, Hong Kong; and 15-17 Hing Yip Street, Chung Mei Centre, Unit 9042, 9/F. Block B, Kwun Tong, Kowloon, Hong Kong; and 146 Wai Yip Street, Mai Gar Industrial Building, Unit C087, 6/F, Kwun Tong, Hong Kong; and 111 Tung Chau Street, Rm 102, 1/F, The Cloud, Tai Kok Tsui, Hong Kong.
+  license_requirement: For all items subject to the EAR. (See §§ 734.9(e)(2) and 744.11 of the EAR) 4
+  review: Presumption of denial
 - name: Win Key Limited
   country: China, People's Republic Of
   added: 88 FR 70353, 10/11/23. 89 FR 87265, 11/1/24.
@@ -8259,6 +8136,12 @@ entries:
   entry: Luc Teuly, 8 Rue de la Bruyere, 31120 Pinsaguel, France.
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
+- name: Novagate Cloud
+  country: France
+  added: 91 FR 84488, 12/22/2026.
+  entry: Novagate Cloud, 231 rue Saint-Honoré, 75001, Paris, France.
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
 - name: Philippe Sanchez
   country: France
   added: 76 FR 37633, 6/28/11.
@@ -8593,6 +8476,18 @@ entries:
   country: Indonesia
   added: 85 FR 52901, 8/27/20.
   entry: PT. Kuantum Tekno Kreatif, JI. Sarirasa No. 113 Blok 4 Sanijadi, Kec. Sukasari, Bandung, Indonesia, 40151.
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
+- name: Pt Megaspeed International Indonesia
+  country: Indonesia
+  added: 91 FR 84488, 12/22/2026.
+  entry: Pt Megaspeed International Indonesia, Metta Dc Jl. Science Boulevard, Jayamukti Bekasi, 17530, Indonesia; and Cyber Building 1, 5th Floor, Jl. Kuningan Barat No. 8, Kuningan Barat, Mampang Prapatan, Kota Adm. Jakarta Selatan, DKI Jakarta, 12710, Indonesia; and Cyber Building 1, 5th Floor, JL. Kuningan Barat No. 8, Desa/Kelurahan Kuningan Barat, Kec. Mampang Prapatan, Kota Adm. Jakarta Selatan, Provinsi DKI Jakarta, 12710, Indonesia.
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
+- name: PT. Novagate Cloud Indonesia
+  country: Indonesia
+  added: 91 FR 84488, 12/22/2026.
+  entry: PT. Novagate Cloud Indonesia, Raudha Building, 3rd Floor, Block A2-1, West Kuningan Ii Street, Number 21, West Kuningan Village/Sub-District, Mampang Prapatan District, Adm. City Of Jakarta, Indonesia; and Gedung Raudha Lantai 3 Blok A2-1 Jalan Kuningan Barat Ii Nomor 21, North Jakarta, Indonesia; and Jalan Pantai Kapuk, Gold Coast Office Tower Rt.006 Rw.002, Kamal Muara, Penjaringan, Kota Adm. Jakarta Utara, Dki Jakarta, Indonesia.
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
 - name: Abbas Goldoozan
@@ -9453,6 +9348,24 @@ entries:
   entry: 'Kingsemi Japan K.K., a.k.a., the following two aliases: —Kingsemi Kyoto K.K.; and —Kingsemi. 680-1, Omandokorocho, Sagaru, Bukkoji, Karasumadoori, Shimogyo-Ku Daihachi Hase Bldg. 9F-B Kyoto, Kyoto, 600-8413 Japan.'
   license_requirement: For all items subject to the EAR (See § 744.11 of the EAR)
   review: Presumption of denial
+- name: NHP Solution Co., Ltd.
+  country: Japan
+  added: 91 FR 84488, 12/22/2026.
+  entry: 'NHP Solution Co., Ltd., a.k.a., the following two aliases: —NHP Solution; and —NHP Solution Hambai K.K 6F Yurakucho, 2-2-1 X-PRESS, Yurakucho, Chiyoda Ku, Tokyo, 100-0006, Japan; and 1-12-17, Umeda, Kita-Ku, Osaka, 530-0001, Japan; and 1, Jusannichimachi, Hachinohe, Aomari, 031-0042, Japan; and 1, Jusannichimachi, Vianovabldg.3f, 031-0042, Hachinohe, Aomori, Tōhoku, Japan; and 1-7-1, Kumoji, Naha, Okinawa 900-0015, Japan; and 1-7-1, Kumoji, Ryukyuri-Susogobldg.804, 900-0015, Naha, Okinawa, Kyūshū, Japan; and 2-16, Minami 2-Jo Higashi, Chuo-Ku, Sapphoro, Hokkaido, 060-0052, Japan; and 2-2-16, Minami 2-Jo Higashi, Chuo-Ku, Sapporo, Hokkaido, 060-0052, Japan; and Minami 1-Chome 9-1f Room 013-703, 0600051, Hokkaido, Sapporo City Chuo Ward, Japan.'
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
+- name: Ubitus KK
+  country: Japan
+  added: 91 FR 84488, 12/22/2026.
+  entry: Ubitus KK, a.k.a., the following three aliases —Ubitus KK Tokyo; —Ubitus Japan; and —Ubitus K.K 15F, Oak Tower, 6 Chome-8-1 Nishishinjuku, Shinjuku City, Tokyo, 160-0023, Japan; and 3-8-9 5f, Kachidoki, Chuo-Ku, Tokyo, 104-0054, Japan.
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
+- name: Visual Technology Inc.
+  country: Japan
+  added: 91 FR 84488, 12/22/2026.
+  entry: 'Visual Technology Inc., a.k.a., the following four aliases: —Visual Technology Co. Ltd.; —Visual Technology; —VT Inc.; and —Supercomputer Sales 3rd Floor, Dai-2 Tosho Center, 2-1-10 Yanagibashi, Taito-ku, Tokyo, 111-0052 Japan; and 1-1-1, Meieki, Nakamura-Ku, Jptawa-Nagoya1409, 450-0002, Nagoya, Aichi, Chubu, Japan; and 3f, Daini Tosho Center Bid 2-1-1 Yanagibashi, Taito-Ku Tokyo, Japan.'
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
 - name: Yangtze Memory Technologies
   country: Japan
   added: 87 FR 77508, 12/19/22.
@@ -9741,6 +9654,12 @@ entries:
   entry: Ann Teck Tong, 97C, Jalan Kenari 23, Puchong Jaya, Puchong, Selangor, Malaysia Suite D23, Tkt. 2, Plaza Pekeliling, Jalan Tun Razak, Kuala Lumpur, Wilayah, Peresekkutuan, Malaysia.
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
+- name: Aolani Cloud Sdn Bhd
+  country: Malaysia
+  added: 91 FR 84488, 12/22/2026.
+  entry: 'Aolani Cloud Sdn Bhd, a.k.a., the following four aliases: —Aolani Cloud; —Aolani Management Sdn Bhd; —Aolani Cloud II Sdn Bhd; and —Aolani Cloud IV Sdn Bhd Ex1 & Ex2,11, Jalan Jalil Makmur Bukit Jalil, 57000 Kuala Lumpur, Malaysia; and Exsim Data Center Ex1 & Ex2, 11 Jalan Jalil Makmur, Bukit Jalil, Kuala Lumpur, Malaysia; and 12th floor, Menara Symphony. No.5, Jalan Prof. Khoo Kay Kim Seksyen 13 46200 Petaling Jaya, Selangor, Malaysia; and 11-1 288 Residency Jalan Semarak Api 4, Setapak, Wilayah Persekutuan Kuala Lumpur, Malaysia.'
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
 - name: Antcorp System
   country: Malaysia
   added: 73 FR 54508. 9/22/08. 74 FR 8184. 2/24/09.
@@ -9777,6 +9696,18 @@ entries:
   entry: Brian Kaam, a.k.a., Kaam Chee Mun, No. 15, Jalan PJS 11/16, Taman Bandar Sunway, 46150 Petaling Jaya, Selangor, Malaysia.
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
+- name: CHK Trading Sdn Bhd
+  country: Malaysia
+  added: ''
+  entry: 'CHK Trading Sdn Bhd, a.k.a., the following one alias: —Computility Sdn Bhd No. 7, Jalan Tiara 5, Bandar Baru Klang, Klang, Selangor, 41150, Malaysia; and Unit3A-12 Level 3A, Vertical Business Suite, Avenue 3, Bangsar South, No. 8 Jalan Kerinchi, Kuala Lumpur, Malaysia.'
+  license_requirement: For all items subject to the EAR. (See §§ 734.9(e)(2) and 744.11 of the EAR) 4
+  review: Presumption of denial
+- name: Cosmos International Consultancy
+  country: Malaysia
+  added: ''
+  entry: 'Cosmos International Consultancy, a.k.a., the following three aliases: —Cosmos Group; —Cosmos Borneo; and —Borneo Cosmos 13A Jalan PJU 5 ⁄ 1, Menara Mitraland, Petaling Jaya, Selangor 47810, Malaysia; and D-10-3A Menara, Mitraland, No 13A, Jalan PJU 5 ⁄ 1 Kota Damansara, 47810, Malaysia; and D-20-01, Menara Mitraland, 13A, Jalan PJU 5 ⁄ 1, Kota Damansara Petaling Jaya, Malaysia.'
+  license_requirement: For all items subject to the EAR. (See §§ 734.9(e)(2) and 744.11 of the EAR) 4
+  review: Presumption of denial
 - name: Donny Lee
   country: Malaysia
   added: 85 FR 52901, 8/27/20.
@@ -9812,6 +9743,24 @@ entries:
   added: 73 FR 54508, 9/22/08. 77 FR 58006, 9/19/12.
   entry: Festsco Marketing Sdn Bhd, 97C, Jalan Kenari 23, Puchong Jaya, Puchong, Selangor, Malaysia; and Suite D23, Tkt. 2, Plaza Pekeliling, Jalan Tun Razak, Kuala Lumpur, Wilayah Persekkutuan, Malaysia.
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
+- name: Fusion Digital Sdn. Bhd
+  country: Malaysia
+  added: ''
+  entry: 'Fusion Digital Sdn. Bhd., a.k.a., the following two aliases: —Fusion Logistics Sdn Bhd; and —Anu Creations Sdn Bhd No. 2 &6 Jalan Teknologies Perint, 1 ⁄ 3 Taman Nusajaya, Malaysia; 51-21-A Menara BHL Bank, Jalan Sultan Ahmad Shah, George Town, Pulau, Pinang, Malaysia; and 1-10-7, Suntech, Penang Cybercity, Lintang Mayang Pasir 3, Bandar Bayan Baru, Bayan Lepas, Pulau, Pinang, Malaysia.'
+  license_requirement: For all items subject to the EAR. (See §§ 734.9(e)(2) and 744.11 of the EAR) 4
+  review: Presumption of denial
+- name: Gamma Ilham Sdn. Bhd
+  country: Malaysia
+  added: ''
+  entry: Gamma Ilham Sdn. Bhd., No. 1-2 Jalan ECO Majestic, Brighton, Semenyih Malaysia; and B4-8 Plaza Dwitasik Bandar Sri Permaisuri, Cheras, Kuala Lumpur, 56000, Malaysia.
+  license_requirement: For all items subject to the EAR. (See §§ 734.9(e)(2) and 744.11 of the EAR) 4
+  review: Presumption of denial
+- name: Greaterheat Pte. Ltd.
+  country: Malaysia
+  added: ''
+  entry: Greaterheat Pte. Ltd., KLIA Kuala Lumpur International Airport Sepang, Selangor, 64000, Malaysia; and Jalan Digital 11, Sedenak Tech Park Bukit BatuMukim, Kulai, JOH, 81000, Malaysia. (See alternate address under Singapore)
+  license_requirement: For all items subject to the EAR. (See §§ 734.9(e)(2) and 744.11 of the EAR) 4
   review: Presumption of denial
 - name: HAT Logistics SDN BHD
   country: Malaysia
@@ -9861,6 +9810,12 @@ entries:
   entry: Maxwell Prima-Ventures SDN BHD, No. 12-20, Level 12, Duple Office, Plaza Azalea, Persiaran Bandaraya, Seksyen 14, 40000 Shah Alam, Selangor, Malaysia.
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
+- name: Megaspeed International Sdn. Bhd
+  country: Malaysia
+  added: 91 FR 76149, 11/25/26. 91 FR 84488, 12/22/2026.
+  entry: Megaspeed International Sdn. Bhd., B0342, Blok B Eko Galleria, Jalan Eko Botani 3, Taman Eko Botani, Johor, 79100, Malaysia; and 19B, Jalan Tapah, Off Jalan Goh Hock Huat, 41400 Klang Selangor, 41400, Malaysia; and Suite 25, 03a, Level 25 Square Office Tower 106-108, Jalan Wong Ah Foo K, 80000, Johor Bahru, Johor, Malaysia.
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
 - name: MKB Pacific Air SDN BHD
   country: Malaysia
   added: 85 FR 59421, 9/22/20.
@@ -9903,10 +9858,10 @@ entries:
   entry: Montana Advanced Engineering Sdn Bhd., Level 26, Tower 2, Etiqa Twins 11, Jalan Pinang, Kuala Lumpur, Malaysia 50450; and Level 20, Menara Standard Chartered, 30 Jalan Sultan Ismail, Kuala Lumpur, Malaysia, 50250; and P.O. Box 4, Level 13A, Menara Park, Block D, Megan Ave. II, No 12, Jalan Yap Kwan Seng, Kuala Lumpur, Malaysia.
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
-- name: MSFusion Sdn. Bhd. No. 10-01
+- name: MSFusion Sdn. Bhd
   country: Malaysia
-  added: 91 FR 76149, 11/25/26.
-  entry: MSFusion Sdn. Bhd. No. 10-01, Jalan Mutiara Emas 2/5, Taman Mount Austin, 81100, Johor Bahru, Malaysia; and Suite 61.02, Level 61 Menara Exchange 106, Lingkaran TRX, Tun Razak Exchange, 5188, Kuala Lumpur, Malaysia; and Unit No. B0341Block B Eko Galleria Jalan Eko Botani 3 Taman Eko Botani, Iskandar Puteri, Johor, 79100, Malaysia; and Bandar Cemerlang Industrial Park, 81800, Kota Tinggi, Johor, Malaysia.
+  added: 91 FR 76149, 11/25/26. 91 FR 84488, 12/22/2026.
+  entry: MSFusion Sdn. Bhd., No. 10-01, Jalan Mutiara Emas 2 ⁄ 5, Taman Mount Austin, 81100, Johor Bahru, Malaysia; and Suite 61.02, Level 61 Menara Exchange 106, Lingkaran TRX, Tun Razak Exchange, 55188, Kuala Lumpur, Malaysia; and Unit No. B0341Block B Eko Galleria Jalan Eko Botani 3 Taman Eko Botani, Iskandar Puteri, Johor, 79100, Malaysia; and Bandar Cemerlang Industrial Park, 81800, Kota Tinggi, Johor, Malaysia.
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
 - name: Muhamad Fazil bin Khalid
@@ -9927,6 +9882,12 @@ entries:
   entry: Nexus Empire, a.k.a., Vast Solution 2706, Amcorp Bldg., Jalan Persiaran Barat, Petaling Jaya, Selangor, Malaysia.
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
+- name: Novagate Cloud Sdn Bhd
+  country: Malaysia
+  added: 91 FR 84488, 12/22/2026.
+  entry: Novagate Cloud Sdn Bhd., Suite 1 level 23 Menara Komtar IIBD Johor, 80888, Malaysia.
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
 - name: Nur Rochman Achmad
   country: Malaysia
   added: 85 FR 52901, 8/27/20.
@@ -9937,12 +9898,6 @@ entries:
   country: Malaysia
   added: 85 FR 52901, 8/27/20.
   entry: PNPI Group SDN BHD, Menara City One Condominium, Jalan Munshi Abdullah, City Centre, 50100 Kuala Lumpur, Malaysia; and Level 5, Manara City One, Letter Box CP5-01, No. 3, Jalan Munshi Abdullah, 50100 Kuala Lumpur, Wilayah Persekutuan, Malaysia; and Lot Fl-37, Block A, Freight Forwarders Building Klas Cargo Complex, KLIA, 64000 Sepang, Selangor, Malaysia.
-  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
-  review: Presumption of denial
-- name: Pt Megaspeed International B0342
-  country: Malaysia
-  added: 91 FR 76149, 11/25/26.
-  entry: Pt Megaspeed International B0342, Blok B Eko Galleria, Jalan Eko Botani 3, Taman Eko Botani, Johor, 79100, Malaysia; and 19B, Jalan Tapah, Off Jalan Goh Hock Huat, 41400 Klang Selangor, 41400, Malaysia; and Suite 25, 03a, Level 25 Square Office Tower 106-108, Jalan Wong Ah Foo K, 80000, Johor Bahru, Johor, Malaysia.
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
 - name: Quantum Aviation and Supply SDN BHD
@@ -9987,6 +9942,12 @@ entries:
   entry: Syarikat Penghantaran TWW Sdn Bhd, Lot C-7, Block C Mas Advance Cargo Centre KLIA Cargo Village Southern Support Zone 64000, Sepang Selangor Darul Ehsan, Malaysia.
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
+- name: Titan AI Tech Pte Ltd.
+  country: Malaysia
+  added: ''
+  entry: 'Titan AI Tech Pte Ltd., a.k.a., the following one alias: —Etdao Tech Pte. Ltd No. 2, Jalan Cyber Point 4, Cyber 8 Cyberjaya, Selangor, 63000, Malaysia. (See alternate address under Singapore)'
+  license_requirement: For all items subject to the EAR. (See §§ 734.9(e)(2) and 744.11 of the EAR) 4
+  review: Presumption of denial
 - name: Vast Solution Sdn Bhd
   country: Malaysia
   added: 73 FR 54503, 9/22/08.
@@ -9997,6 +9958,12 @@ entries:
   country: Malaysia
   added: 73 FR 54508, 9/22/08. 76 FR 78146, 12/16/11. 77 FR 58006, 9/19/12.
   entry: VTE Industrial Automation Sdn Bhd, 97C, Jalan Kenari 23, Puchong Jaya, Puchong, Selangor, Malaysia; and 45-02, Jalan Kenari 19A, Puchong Jaya, Puchong, Selangor, 47100 Malaysia.
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
+- name: ZData Computility
+  country: Malaysia
+  added: 91 FR 84488, 12/22/2026.
+  entry: 'ZData Computility, a.k.a., the following three aliases: —Computility Technology (Malaysia) Sdn Bhd.; —ZData Cloud Technology Pte. Ltd.; and —AIGC Technology (Malaysia) Sdn Bhd 3 Data Center, Gelang Patah, 79100 Iskandar Puteri, Johor, Malaysia; and Jalan Bayu 4, Nusajaya Industrial Park 2,79250 Gelang Patah, 79250, Gelang Patah, Johor, Malaysia; and Level 7 Menara Milenium Jalan Damanlela Pusat Bandar Damansara Damansara Heights Kuala Lumpur, Wilayah Persekutuan, Kuala Lumpur, 50490, Malaysia.'
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
 - name: Zulkefli bin Yusuf
@@ -10984,6 +10951,12 @@ entries:
   entry: QTech, West Land Trade Centre, Suite 615-B, 6th Floor C/5, Block 7 & 8, Commercial Area, KCHS, Shaheed-e-Millat Road, Karachi, Pakistan.
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: See § 744.2(d) of the EAR
+- name: Quality Solutions
+  country: Pakistan
+  added: 91 FR 84488, 12/22/2026.
+  entry: 'Quality Solutions, a.k.a., the following two aliases: —QS Tech; and —Quality Solutions Technologies Pvt. Ltd Office No. 803-804, Alpha Techno Square, National Aero Space Technology Park (NASTP), Nur Khan Air Base, Rawalpindi, Pakistan; and HQs, Office 4th Floor, UIT Tower Opposite Nust Gate, #02, H-13 Islamabad, Islamabad Capital Territory, 46000, Pakistan; and No 122, Sector 50-B No 5/1/2, Korangi, Karachi City, Sindh, Pakistan; and House No E-19 Railway Housing Society Project No. 3 Model Colony, Karachi, Pakistan. (See alternate address under the United Arab Emirates)'
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
 - name: Quantum Logix
   country: Pakistan
   added: 88 FR 38741, 6/14/23.
@@ -17874,11 +17847,35 @@ entries:
   entry: 'Amaze International, Block 1057 Eunos Avenue 3, #02-85, Singapore 409848. (See alternate address under China).'
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
+- name: Aolani Cloud Pte Ltd.
+  country: Singapore
+  added: 91 FR 84488, 12/22/2026.
+  entry: 'Aolani Cloud Pte Ltd., a.k.a., the following four aliases: —Aolani Cloud; —Aolani Cloud II Pte Ltd.; —Aolani Cloud IV Pte Ltd.; and —Aolani Management Pte Ltd 9 Raffles Place, #26-01 Republic Plaza, 048619, Singapore; and 9 Raffles Place, #26-01 C/O Republic Plaza, 048619, Singapore; and 91B Orchard Road, Ngee Ann City Tower B, Level 22, 238874, Singapore; and 77 Robinson Road, Singapore; and 3 Fraser Street, Singapore.'
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
+- name: Aperia International Pte. Ltd.
+  country: Singapore
+  added: ''
+  entry: 'Aperia International Pte. Ltd., a.k.a., the following one alias: —Aperia Cloud Services #01 -46 Link, 3 Ang Mo Kio Street 62, AMK, Singapore.'
+  license_requirement: For all items subject to the EAR. (See §§ 734.9(e)(2) and 744.11 of the EAR) 4
+  review: Presumption of denial
 - name: Apex Enterprise Solutions
   country: Singapore
   added: 91 FR 76149, 11/25/26.
   entry: 'Apex Enterprise Solutions (Singapore) Private Limited, a.k.a., the following one alias: —Apex. 51 Bras Basah Road, #03-06, Lazada One, Singapore; and 51 Lazada One, 06, Bras Basah Road, Singapore.'
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
+- name: A-Speed Infotech Pte. Ltd.
+  country: Singapore
+  added: ''
+  entry: 'A-Speed Infotech Pte. Ltd., a.k.a., the following one alias: —ASI #01 -46 Link, 3 Ang Mo Kio Street 62, AMK, Singapore.'
+  license_requirement: For all items subject to the EAR. (See §§ 734.9(e)(2) and 744.11 of the EAR) 4
+  review: Presumption of denial
+- name: Aurica Pte. Ltd.
+  country: Singapore
+  added: ''
+  entry: Aurica Pte. Ltd.
+  license_requirement: For all items subject to the EAR. (See §§ 734.9(e)(2) and 744.11 of the EAR) 4
   review: Presumption of denial
 - name: Beijing Highlander Digital Technology Co., Ltd.
   country: Singapore
@@ -17916,11 +17913,23 @@ entries:
   entry: 'Cyberinn PTE LTD, a.k.a., the following alias: —Index Consultancy & Services PTE LTD., 1 Rochor Canal Road, #06-07 Sim Lim Square, 188504, Singapore.'
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
+- name: DSPA-Asia Pte. Ltd.
+  country: Singapore
+  added: ''
+  entry: DSPA-Asia Pte. Ltd., 18-05 Marina Bay Financial Centre, Singapore.
+  license_requirement: For all items subject to the EAR. (See §§ 734.9(e)(2) and 744.11 of the EAR) 4
+  review: Presumption of denial
 - name: Falcon International Trading Company
   country: Singapore
   added: 87 FR 75174, 12/8/22.
   entry: Falcon International Trading Company, Level 39 Marina Bay Financial Center, Tower 2, 10 Marina Boulevard Singapore 018983.
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
+- name: Greaterheat Pte. Ltd.
+  country: Singapore
+  added: ''
+  entry: 'Greaterheat Pte. Ltd., #18-05 Marina Bay Financial Centre, 12 Marina Boulevard, Singapore. (See alternate address under Malaysia)'
+  license_requirement: For all items subject to the EAR. (See §§ 734.9(e)(2) and 744.11 of the EAR) 4
   review: Presumption of denial
 - name: Gryphon Aerospace
   country: Singapore
@@ -17964,11 +17973,23 @@ entries:
   entry: 'Huawei OpenLab, Singapore, a.k.a., the following one alias: —Huawei Singapore OpenLab, Singapore, Singapore.'
   license_requirement: For all items subject to the EAR, see §§ 734.9(e) 1 and 744.11 of the EAR 2
   review: Presumption of denial
+- name: ICool Pte. Ltd.
+  country: Singapore
+  added: ''
+  entry: 'ICool Pte. Ltd., #18-05 Marina Bay Financial Centre, 12 Marina Boulevard, Singapore.'
+  license_requirement: For all items subject to the EAR. (See §§ 734.9(e)(2) and 744.11 of the EAR) 4
+  review: Presumption of denial
 - name: International Aerospace Asia
   country: Singapore
   added: 88 FR 38741, 6/14/23.
   entry: 'International Aerospace Asia, a.k.a. the following two aliases: —IAA —IntAero 14 Ann Siang Road, Singapore, 069694. (See alternate addresses under Malaysia, Thailand and United Kingdom.)'
   license_requirement: For all items subject to the EAR (See § 744.11 of the EAR)
+  review: Presumption of denial
+- name: IP Management Service Pte. Ltd.
+  country: Singapore
+  added: ''
+  entry: 'IP Management Service Pte. Ltd., a.k.a., the following two aliases: —Infra Pro Pte. Ltd.; and —Lesser Heat Pte. Ltd #18-05 Marina Bay Financial Centre, 12 Marina Boulevard, Singapore.'
+  license_requirement: For all items subject to the EAR. (See sect;§ 734.9(e)(2) and 744.11 of the EAR) 4
   review: Presumption of denial
 - name: Izix Group Pte Ltd.
   country: Singapore
@@ -18000,6 +18021,12 @@ entries:
   entry: 'Merlin Trading Company, a.k.a, the following one alias: —Merlin International Company. 195 Upper Paya Lebar Road, Singapore 534873.'
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
+- name: Metacarbon Pte. Ltd.
+  country: Singapore
+  added: ''
+  entry: 'Metacarbon Pte. Ltd., 3 Fraser Street #08 or #05-25 DUO Tower, 189352, Singapore; and 12 Woodlands Square #13-62 Woods Square, Singapore; and, 24 Sin Ming Lane #06-97 Midview City, 573970, Singapore.'
+  license_requirement: For all items subject to the EAR. (See §§ 734.9(e)(2) and 744.11 of the EAR) 4
+  review: Presumption of denial
 - name: Microsun Electronics Pte. Ltd
   country: Singapore
   added: 75 FR 1701, 1/13/10.
@@ -18024,11 +18051,23 @@ entries:
   entry: 'NEL Electronics, (a.k.a., NEL Electronics Pte Ltd),158 Kallang Way, #02-505 Kallang Basin, Singapore 349245; and 158 Kallang Way, #03-511, Singapore 349245; and Blk 1001 Tai Seng Ave. #01-2522, Singapore 534411. (See alternate addresses under China)'
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
+- name: Novagate Cloud Pte. Ltd.
+  country: Singapore
+  added: 91 FR 84488, 12/22/2026.
+  entry: 'Novagate Cloud Pte. Ltd., a.k.a., the following two aliases: —Novagate Cloud; and —Novagate 5 Temasek Boulevard, Suntec Tower 5, 038985, Singapore; and 1 Temasek Avenue, Millenia Tower, 039192, Singapore.'
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
 - name: Opto Electronics Pte. Ltd
   country: Singapore
   added: 75 FR 1701, 1/13/10.
   entry: Opto Electronics Pte. Ltd, Suite 11-08, Sim Lim Tower, 10 Jalan Besar, Singapore 208787.
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
+- name: Pilot Cloud Pte. Ltd.
+  country: Singapore
+  added: ''
+  entry: 'Pilot Cloud Pte. Ltd., 12 Tai Seng Link #04-01B Singapore 534233; 3 Philip Street, #10-04 Royal Group Building, 048693, Singapore.'
+  license_requirement: For all items subject to the EAR. (See §§ 734.9(e)(2) and 744.11 of the EAR) 4
   review: Presumption of denial
 - name: PowerAir Pte. Ltd.
   country: Singapore
@@ -18072,10 +18111,10 @@ entries:
   entry: 'Suzhou Keda Technology Co., Ltd., a.k.a, the following alias: —Kedacom 1 Tannery Lane One Tat Seng #04-01, Singapore. (See alternate addresses under China, Netherlands, Pakistan, South Korea, and Turkey).'
   license_requirement: All items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
-- name: 'Swiftdata Pte. Ltd. 26 Sin Ming Lane #04-121 Midview City'
+- name: Swiftdata Pte. Ltd.
   country: Singapore
-  added: 91 FR 76149, 11/25/26.
-  entry: 'Swiftdata Pte. Ltd. 26 Sin Ming Lane #04-121 Midview City, Singapore; and 2 Venture Drive, #11-05 Vision Exchange, 608526, Singapore; and 2 Vision Exchange, 05, Venture Drive, Singapore.'
+  added: 91 FR 76149, 11/25/26. 91 FR 84488, 12/22/2026.
+  entry: 'Swiftdata Pte. Ltd., 26 Sin Ming Lane #04-121 Midview City, Singapore; and 2 Venture Drive, #11-05 Vision Exchange, 608526, Singapore; and 2 Vision Exchange, 05, Venture Drive, Singapore; and 10 Collyer Quay, #7-2, Ocean Financial Centre, 049315, Singapore.'
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
 - name: TechCamel Pte. Ltd.
@@ -18084,6 +18123,12 @@ entries:
   entry: 'TechCamel Pte. Ltd., a.k.a., the following two aliases: —TechCamel; and —TECHCAMELTECHCAMEL PTE.LTD. 18 Sin Ming Lane, #07-40 Midview City, 573960, Singapore; and 320 Serangoon Road, #13-05 Centrium Square, 218108, Singapore; and 320 Serangoon Road, #21, 218108, Singapore.'
   license_requirement: For all items subject to the EAR (See §§ 734.9(g), 3 746.8(a)(3), and 744.11 of the EAR)
   review: Policy of denial for all items subject to the EAR. See § 746.8(b)
+- name: Titan AI Tech Pte Ltd.
+  country: Singapore
+  added: ''
+  entry: 'Titan AI Tech Pte Ltd., a.k.a., the following one alias: —Etdao Tech Pte. Ltd. #03-01 Robinson 112, 068902, Singapore. (See alternate address under Malaysia)'
+  license_requirement: For all items subject to the EAR. (See §§ 734.9(e)(2) and 744.11 of the EAR) 4
+  review: Presumption of denial
 - name: Wong Yuh Lan
   country: Singapore
   added: 76 FR 67062, 10/31/11.
@@ -18100,6 +18145,12 @@ entries:
   country: Singapore
   added: 73 FR 74001, 12/5/08.
   entry: 'Yip Kum Kuan, 36 Lorong N Telok Kurau, Unit #03-03, Singapore 425160.'
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
+- name: ZData Cloud Technology Pte. Ltd.
+  country: Singapore
+  added: 91 FR 84488, 12/22/2026.
+  entry: 'ZData Cloud Technology Pte. Ltd., a.k.a., the following two aliases: —Tera Global Technology Pte. Ltd.; and —ZData Cloud Technology. 50 Collyer Quay $04-09, 049321, Singapore; and 128 Tanjong Pagar Road, 088535, Singapore.'
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
 - name: Incoff Aerospace S.R.O
@@ -18227,6 +18278,12 @@ entries:
   added: 80 FR 44849, 7/28/15.
   entry: Korea Automation Industry (KAI), D-304, Songdo BRC Smart Valley 30 Songdomirae-ro Yeonsu-gu, Incheon, South Korea 406-840; and 4F Miejeong B/D, 405-216, MOK 1-Dong, Yangcheon-Ku, Seoul, South Korea; and Number 102-704, Daewoo 2nd, 925-7 Dongchundong, Yeonsu-Ku, Incheon, South Korea.
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
+- name: Mind SJ Corporation
+  country: South Korea
+  added: ''
+  entry: 'Mind SJ Corporation, a.k.a., the following three aliases: —Mind PC; —YK Business; and —YKBH Seonin Shopping Mall, Number 169, 4F, 21 Neighborhood, 181 Saechang Street, Yongsan Ward, Seoul, South Korea; and Seonin Shopping Mall, Number 170, 4F, 21 Neighborhood, 181 Saechang Street, Yongsan Ward, Seoul, South Korea; and 504, J Plus Tower, 17, Yeoksam St. 2-gil, Gangnam Ward, Seoul, South Korea.'
+  license_requirement: For all items subject to the EAR. (See §§ 734.9(e)(2) and 744.11 of the EAR) 4
   review: Presumption of denial
 - name: Suzhou Keda Technology Co., Ltd.
   country: South Korea
@@ -18540,6 +18597,18 @@ entries:
   entry: Ukraine Mediterranean Airlines, a.k.a., UM Airlines, UM Air, 29 Ayar Str., Julia Dumna building, Damascus, Syria. (See alternate addresses under Iran and Ukraine)
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
+- name: Air Tiger Express Logistics
+  country: Taiwan
+  added: 91 FR 84488, 12/22/2026.
+  entry: 'Air Tiger Express Logistics (Taiwan) Co., Ltd., a.k.a., the following three aliases: —Taiwan Tianhu International Logistics Co., Ltd.; —Taiwan Sky Tiger International Logistics Co., Ltd.; and —Air Tiger Logistics (Hong Kong) Limited 10F-1,2, No. 71 Nanking East Road, Section 2, Taipei, 104055, Taiwan and 12F., No. 111, Sec. 2, Nanking East Rd., Zhongshan Dist., Taipei City, 10485, Taiwan; and 9F, No. 59, Zhonghua Rd., Sec. 1, Taipei City, Taipei, 100006, Taiwan; and 16f-5 No.211 Zhongzheng 4th Rd. Qianjin District Kaohsiung, 80147, Taiwan.'
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
+- name: Alprotek Technology Limited
+  country: Taiwan
+  added: ''
+  entry: 'Alprotek Technology Limited, a.k.a., the following three aliases: —Alprotek-tech Co., Ltd.; —Alprotek Electronics Co., Ltd.; and —APL Technology Co., Ltd 13F-3, No. 93, Section 1, Xintai 5th Road Xizhi District, New Taipei City, Taiwan. (See alternate address under China, People''s Republic of)'
+  license_requirement: For all items subject to the EAR. (See §§ 734.9(e)(2) and 744.11 of the EAR) 4
+  review: Presumption of denial
 - name: Arthur Shyu
   country: Taiwan
   added: 80 FR 22640, 4/23/15.
@@ -18556,6 +18625,18 @@ entries:
   country: Taiwan
   added: 81 FR 40178, 6/21/16.
   entry: 'Enrich Ever Technologies Co., Ltd., a.k.a., the following one alias: —Enrich Ever Technologies Co., 9F No. 38 Ming-Fu 13th Street, Taoyuan, Taiwan; and 8F, No. 431, Da-You Road, Taoyuan, Taiwan.'
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
+- name: Flying Tiger Technology Co., Ltd.
+  country: Taiwan
+  added: 91 FR 84488, 12/22/2026.
+  entry: 'Flying Tiger Technology Co., Ltd., a.k.a., the following three aliases: —Feihu Technology Co., Ltd.; —High Praise Co., Ltd; and —Gaosong Enterprise Co., Ltd 30th Floor, No. 5, 238, Shizheng North 2nd Road, Chaoyang Village, Xitun District, Taichung City, 407607, Taiwan; and 1st Floor, No. 42, Lane 325, Zhuangjing Road, Sanzhang Village, Xinyi District, Taipei City, 110017, Taiwan; and 7F, No. 132, Yungchi Rd., Taipei, 110411, Taiwan; and B1 No. 255, Section 1, Jiuzong R D, Neihu District Taipei City Taiwan; and 2f, No. 4, Lane 195, Ren''ai Rd., Zhongxi Vil, New Taipei City, Taipei, 234008, Taiwan; and 4f-1, No. 22, Wuqing 3rd Road, Lingya District, Kaohsiung City, 802023, Taiwan; and 1f, No. 28, Yuanxi Road, Weixin Village, Pingtung City, Pingtung County, 900009, Taiwan; and 2f-2, No. 87, Qichang Street, Jiuchang Village, Nanzi District, Kaohsiung City, 811007, Taiwan.'
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
+- name: Fortune Global Logistics Co.
+  country: Taiwan
+  added: 91 FR 84488, 12/22/2026.
+  entry: 'Fortune Global Logistics Co., a.k.a., the following four aliases: —Huayun International Logistics Co., Ltd.; —Huayun International Co., Ltd.; —Fortune Global Logistics Co.; and —Accton Technology Corporation 7F.—8, No. 7, Hangxiang Rd., Dayuan District, Taoyuan City 33747, Taiwan; and No. 101 Hangxiang Road Dayuan District Taoyuan City, 337409 Taiwan; and 2f, No. 4, Lane 195, Ren''ai Rd., Zhongxi Vil, New Taipei City, Taipei, 234008, Taiwan; and No. 6, Lane 40, Yixing Street, Yixing Village, Xizhi District, New Taipei City, 221002, Taiwan; and 2f-1, No. 50, Dazhong Street, Dazhong Village, Bade District, Taoyuan City, 334001, Taiwan; and 4F, No. 209, Section 1, Fuxing South Road, Da''an District, Taipei City, 106073, Taiwan; and 3F, No. 66, Section 1, Neihu Road, Neihu District, Taipei City, 114066, Taiwan.'
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
 - name: Hangzhou Hualan Microelectronics Co., Ltd.
@@ -18594,12 +18675,61 @@ entries:
   entry: Landstar Tech Company Ltd., 13/F, Number 181, Sec 1, Datong Rd., Sijhih City, Taipei, Taiwan.
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
+- name: Long Wins Ltd.
+  country: Taiwan
+  added: 91 FR 84488, 12/22/2026.
+  entry: 'Long Wins Ltd., a.k.a., the following one alias: —Chang Ying International Trading Co., Ltd 10F-5, No. 6, Sec. 2, Daxing W. Rd., Taoyuan Dist., Taoyuan City, 330012, Taiwan; and 1 F., No. 143, Nanjing W. Rd., Datong Dist., Taipei City, 10345, Taiwan; and 1F, No. 143, Nanjing West Road, Datong District, Taipei City, 103008, Taiwan; and 1F, No. 203-1, Zhongyang Rd., Wayao Vil. Yuanzhang Township, Yunlin County, 655026, Taiwan.'
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
 - name: Neotec Semiconductor Ltd.
   country: Taiwan
   added: 88 FR 13675, 3/6/23.
   entry: 'Neotec Semiconductor Ltd., a.k.a., the following one alias: —Xinde Technology. 4F-1., No. 32, Taiyuan St., Hsinchu County 302, Zhubei City, Taiwan; and Tai Yuen Industrial Park 32 Tai Yuen St FL 4 No Zhubei, Wallis and Futuna 302, Taiwan; and 4f No. 32 Taiyuan St. Chupei City, 30265, Taiwan.'
   license_requirement: For all items subject to the EAR. (See §§ 734.9(g), 3 746.8(a)(3), and 744.21(b) of the EAR)
   review: Policy of denial for all items subject to the EAR apart from food and medicine designated as EAR99, which will be reviewed on a case-by-case basis. See §§ 746.8(b) and 744.21(e)
+- name: Peng Zhilong
+  country: Taiwan
+  added: 91 FR 84488, 12/22/2026.
+  entry: 'Peng Zhilong, a.k.a., the following two aliases: —Nick Peng; and —Peng Chih-Lung No. 17, Lane 1, Alley 556, Section 3, Taiwan Boulevard, Shang''an Village, Xitun District, Taichung City, 407025, Taiwan.'
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
+- name: Redstone Auto Electrics Co., Ltd.
+  country: Taiwan
+  added: ''
+  entry: 'Redstone Auto Electrics Co., Ltd., a.k.a., the following one alias: —Ruishitong Technology Co., Ltd 8F, No. 102, Ligong Street, Beitou District, Taipei City, Taiwan; and 2F., No. 19, Fuguo Rd., Taipei City, Taipei, 111079, Taiwan; and No. 8, Aly. 1, Ln. 353, Chenggong Rd, Beishi Vil., Guanmiao Dist., Tainan City 718006, Taiwan; and 1F, No. 112 Zhongyong 5th St, Bada District, Taoyuan, Taiwan; and 4F-1, No.2, Fuxing 4th Rd, Cianjhen District, Kaohsung, Taiwan; and No. 9, Lane 13, Huanhu East Road, Sihu Township, Yunlin County, Taiwan.'
+  license_requirement: For all items subject to the EAR. (See §§ 734.9(e)(2) and 744.11 of the EAR) 4
+  review: Presumption of denial
+- name: Shang Fu Co., Ltd.
+  country: Taiwan
+  added: 91 FR 84488, 12/22/2026.
+  entry: 'Shang Fu Co., Ltd., a.k.a., the following two aliases: —Shang Fu Company; and —Shang Fu Co., Ltd 5F-3, No. 499, Sec. 1, Datong Rd., Xizhi District, New Taipei City, 221415, Taiwan; and 1F, No. 8, Alley 21, Lane 72, Chenggong Rd., Huangtang Vil., Taoyuan City, Taoyuan, 325022, Taiwan; and No. 280, Jianguo Rd., New Taipei City, Taipei, 239005, Taiwan; and 1F, No. 555, Zhongzheng Rd, New Taipei City, Taipei, 239005, Taiwan; and 1F, No. 8-48, Lane 19, Fenglin 3rd Rd, Kaohsiung City, Kaohsiung, 831127, Taiwan; and 1F, No. 1, Lane 378, Jingmei Rd., Jianguo Vil., Taichung City, Taichung, 411006, Taiwan; and No. 28, Lane 296, Dadu Rd., Sec. 3, Taipei City, Taipei, 112021;, Taiwan and No. 18, Lane 43, Yuanhuan W. Rd., Fengzun Vil., Taichung City, Taichung, 420014, Taiwan; and 1F, No. 2, Lane 242, Zhen''an Rd., Zhen''an Vil., Wujie Township, Yilan, 268021, Taiwan; and No. 1, Alley 7, Lane 145, Zhongzheng N. Rd., Liufu Vil., New Taipei City, New Taipei, 241037;, Taiwan and 1F, No. 13, Lane
+    65, Gongli St., Changrong Vil., Taichung City, 402004, Taiwan; and 1F, No. 94, Datong St., Longquan Vil., Nantau City, Nantou, 540009, Taiwan; and 1F, No. 30, Dongxing Rd., Sec. 2, Donghai Vil., Zhubei City, Hsinchu, 302041, Taiwan; and 11F, No. 88, Zhongyang E. Rd., Zhongyang Vil., Taoyuan City, Taoyuan, Taiwan; and 3F, 60, Wu Gung 6th Rd., New Taipei City, Taipei, 248021, Taiwan; and 43, He Chun N. Rd., Sec. 2, Nei Ting Li, Taoyuan City, Taoyuan, 320020, Taiwan; and 7F-2, No. 397, Xingshan Rd., Taipei City, Taipei, 114521, Taiwan; and 5F-3, No. 1, Lane 111, Xingshan Rd., Taipei City, Taipei, 114029, Taiwan; and 5F, No. 637-1, Chongxin Rd., Sec. 5, New Taipei City, Taipei, 241017, Taiwan; and 11F, No. 88, Zhongyang East Road, Zhongyang Village, Zhongli District, Taoyuan City, Taiwan.'
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
+- name: Skardin Industrial Corporation
+  country: Taiwan
+  added: 91 FR 84488, 12/22/2026.
+  entry: 'Skardin Industrial Corporation, a.k.a., the following two aliases: —Chih-Chen Enterprise Co., Ltd.; and —Dejin Technology Co., Ltd 8th Floor, No. 123-1, Xingde Rd., Sanchong District, New Taipei City, 24158, Taiwan; and 16-2, Hsi 10th St., Kaohsiung Export Processing Zone, Kaohsiung City, 241458, Taiwan; and 1F, No. 35, Lane 199, Daren Street, Kunshan Village, Yongkang District, Tainan City, 710047, Taiwan; and 10F-11, No. 289, Linsen North Road, Zhongshan District, Taipei City, 104012, Taiwan.'
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
+- name: Super Pendl Technology Co., Ltd.
+  country: Taiwan
+  added: 91 FR 84488, 12/22/2026.
+  entry: 'Super Pendl Technology Co., Ltd., a.k.a., the following three aliases: —Seychelles Business Speedy Technology Co., Ltd.; —Seychelles Business Speedy Technology Co., Ltd. Taiwan Branch; and —Powerbrothers International Ltd No. 17, Lane 1, Alley 556, Section 3, Taiwan Boulevard, Shang''an Village, Xitun District, Taichung City, 407111, Taiwan; and No.17, Aly 1, Ln 556, Sec 3 Taiwan Boulevard, Xitun Dis Taichung City, Taiwan; and 1F, 17, Alley 1, Lane 122-29, Tai Chung Kang Rd., Sec. 2, Taichung City, Taichung, Taiwan; and 1F, No. 17, Alley 1, Lane 556, Taiwan Blvd., Sec. 3, Shang''an Vi, Taichung City, Taichung, 407023, Taiwan; and No. 17, 1F, Lane 1, Alley 556, Section 3, Taiwan Boulevard, Shanganli, Xitun District, Taichung City, 407023, Taiwan.'
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
+- name: Ubitus Taiwan Limited
+  country: Taiwan
+  added: 91 FR 84488, 12/22/2026.
+  entry: 'Ubitus Taiwan Limited, a.k.a., the following one alias: —Ubitus Taiwan Rm. 606, 6F., No. 288, Sec. 6, Civic Blvd., Xinyi Dist., Taipei, 110417, Taiwan; and 10F, No. 99, Fuxing North Road, Songshan District, Taipei City, 105037, Taiwan.'
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
+- name: Wang Kai-Ping
+  country: Taiwan
+  added: 91 FR 84488, 12/22/2026.
+  entry: Wang Kai-Ping, 8th Floor, No. 123-1, Xingde Rd., Sanchong District, New Taipei City, 241458, Taiwan; and 1F, No. 503, Beiyi Rd., Sec. 2, Yuantan Vil., New Taipei City, Taipei, 231040, Taiwan.
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
 - name: Xunwei Technologies Co., Ltd.
   country: Taiwan
   added: 84 FR 22963, 5/21/19. 85 FR 29853, 5/19/20. 85 FR 36720, 6/18/20. 85 FR 51603, 8/20/20. 87 FR 6026, 2/3/22. 87 FR 55250, 9/9/22.
@@ -18676,6 +18806,12 @@ entries:
   country: Thailand
   added: 78 FR 75463, 12/12/13.
   entry: 'Mostafa Oveici, a.k.a., the following one alias: Mosi Oveici. 21 Tower 2nd Floor Zone A805 Srinakarin Road, Suanluang Bangkok 10250 Thailand. (See alternate address under Iran)'
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
+- name: Novagate Cloud Company Limited
+  country: Thailand
+  added: 91 FR 84488, 12/22/2026.
+  entry: 'Novagate Cloud Company Limited, a.k.a., the following one alias: —Novagate Cloud Co. Ltd 123 Building V. Wann Tower, Rama 9 Road, Huai Khwang Subdistrict, Huai Khawang District, Bangkok, Thailand; and 33/4 The Nineth Tower A Building, 35th Floor, Rama 9 Road, Huai Khwang, Bangkok, Thailand.'
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
 - name: Shanghai Fudan Microelectronics
@@ -19458,6 +19594,12 @@ entries:
   entry: Aristeidis A. Pappas, Villa D71, Al Hamra Village, Ras Al Khaimah, U.A.E.
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
+- name: Arun Raj
+  country: United Arab Emirates
+  added: 91 FR 84488, 12/22/2026.
+  entry: Arun Raj, T1-7F-5 Office, RAKEZ Amenity Centre, Al Hamra Industrial Zone—Free Zone, P.O. Box 10055, RAK, UAE.
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
 - name: Astec Astronomy FZCO
   country: United Arab Emirates
   added: 90 FR 14035, 3/28/25.
@@ -19812,6 +19954,12 @@ entries:
   entry: Kadin Satco FZE, No. 28 Street 6, Phase Springs 10, Emirates Hills, Dubai, U.A.E.
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
+- name: Keerthi Prasannakumar
+  country: United Arab Emirates
+  added: 91 FR 84488, 12/22/2026.
+  entry: Keerthi Prasannakumar, T1-7F-5 Office, RAKEZ Amenity Centre, Al Hamra Industrial Zone—Free Zone, P.O. Box 10055, RAK, UAE.
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
 - name: Khalaj Trading LLC
   country: United Arab Emirates
   added: 89 FR 25505, 4/11/24.
@@ -20058,6 +20206,12 @@ entries:
   entry: Perfect Tyre Trading Co LLC, Al Ain—Al Sanaiya—Inh. Mohammed Sultan Aldarmaki—Bld, Dubai, U.A.E.; and Post Box No. 67221, Abu Dhabi, U.A.E.
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
+- name: Phoenix Aviation FZ-LLC
+  country: United Arab Emirates
+  added: 91 FR 84488, 12/22/2026.
+  entry: 'Phoenix Aviation FZ-LLC, a.k.a., the following one alias: —Phoenix Aviation T1-7F-5 Office, RAKEZ Amenity Centre, Al Hamra Industrial Zone—Free Zone, P.O. Box 10055, RAK, UAE.'
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
 - name: Presto Freight International, LLC
   country: United Arab Emirates
   added: 84 FR 21236, 5/14/19.
@@ -20068,6 +20222,12 @@ entries:
   country: United Arab Emirates
   added: 73 FR 54503, 9/22/08.
   entry: Pyramid Technologies, P.O. Box 42340, Dubai, U.A.E.; and No. 3-4, Sharafia Ahmed Ali Building, Al Nakheel, Deira, Dubai 396, U.A.E.
+  license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
+  review: Presumption of denial
+- name: Quality Solutions
+  country: United Arab Emirates
+  added: 91 FR 84488, 12/22/2026.
+  entry: 'Quality Solutions, a.k.a., the following one alias: —Jawdat Alhelool Tr. LLC Y-22 SAIF Zone, P.O. Box 120185 Sharjah, UAE; and 2nd Floor, Office C-249, Al Zahra''a Street Damas Tower (Burj-2000), Sharjah, UAE. (See alternate address under Pakistan)'
   license_requirement: For all items subject to the EAR. (See § 744.11 of the EAR)
   review: Presumption of denial
 - name: Rainbow General Trading Company
