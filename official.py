@@ -25,7 +25,7 @@ def one_day(day):
         q = {"parameters[date]": stamp, "pagesize": 50, "page": n, "fields": "uuid,title,date,url,body"}
         d = json.loads(entity_list.get(DOJ + urllib.parse.urlencode(q)))
         count, n = int(d["metadata"]["resultset"]["count"]), n + 1
-        got.update({r["uuid"]: r for r in d["results"]})
+        got.update({(r["uuid"], r["url"], r["title"]): r for r in d["results"]})  # a translation has the same uuid as the English release
         time.sleep(0.5)
         if not d["results"]:
             break

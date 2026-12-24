@@ -24,6 +24,11 @@ tests["entity rows, names, country carried down"] = [(e["name"], e["country"]) f
 for text, want in (("smuggled Nvidia processors", True), ("conspiring to export semiconductors to China", True), ("sold export-controlled computer servers", True), ("stole potato chips and a server's tips", False)):
     tests[f"press release: {text}"] = bool(official.CHIPS.search(text)) == want
 
+same = [{"uuid": "1", "title": t, "url": u, "body": t} for t, u in (("Man smuggled Nvidia chips", "https://x/en"), ("Hombre culpable", "https://x/es"))]
+real_get, official.entity_list.get = official.entity_list.get, lambda url: json.dumps({"metadata": {"resultset": {"count": 2}}, "results": same})
+tests["press release: a translation does not replace the English"] = [r["url"] for r in official.one_day("2026-12-01")[0]] == ["https://x/en", "https://x/es"]
+official.entity_list.get = real_get
+
 row = "|   0  NVIDIA {}   On  | 00000000:18:00.0 Off |  0 |\n| N/A   38C  P0  121W / 700W |  1MiB / {}MiB |"
 for name, mib, want in (("H800", 143771, True), ("H800", 81559, False), ("H20-3e", 143771, False), ("H200", 143771, False), ("L20X", 143771, False), ("H100", 97871, False)):
     tests[f"memory: {name} with {mib}"] = bool(memory.read(row.format(name, mib))) == want
