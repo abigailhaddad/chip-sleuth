@@ -26,7 +26,7 @@ ByteDance-Seed/VeOmni Tencent/hpc-ops MiniMax-AI/MSA NVIDIA/cudnn-frontend NVIDI
 Tencent-Hunyuan/FlashTopK yulangz/WeftMoE eigent-ai/agenticrl-bench
 vllm-project/vllm-omni vllm-project/vllm-gr vllm-project/afd-plugin modelscope/FunASR InferMatrixLab/InferRSI
 InferMatrixLab/system1-omni X-GenGroup/Flow-Factory QwenAudio/Qwen-Audio-Jev fla-org/flash-linear-attention
-openJiuwen-ai/agent-infer redai-studio/Relax NVIDIA/Megatron-LM""".split()  # the last 12 were added 2026-12-23 and are covered from 2026-12-21
+openJiuwen-ai/agent-infer redai-studio/Relax NVIDIA/Megatron-LM Interactive-Active-AI/NextTransformer""".split()  # the last 13 were added 2026-12-23 and are covered from 2026-12-21
 EDITS = "lastEditedAt url author{login}"
 
 

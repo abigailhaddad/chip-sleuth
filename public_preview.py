@@ -40,7 +40,7 @@ def redact(text, logins=()):
     return text
 
 
-OWNERS = {"orgs", "sgl-project", "vllm-project", "nvidia", "flashinfer-ai", "deepseek-ai", "inclusionai", "kvcache-ai", "tile-ai", "verl-project", "areal-project", "modelscope", "infermatrixlab", "x-gengroup", "qwenaudio", "fla-org", "openjiuwen-ai", "redai-studio"}
+OWNERS = {"orgs", "sgl-project", "vllm-project", "nvidia", "flashinfer-ai", "deepseek-ai", "inclusionai", "kvcache-ai", "tile-ai", "verl-project", "areal-project", "modelscope", "infermatrixlab", "x-gengroup", "qwenaudio", "fla-org", "openjiuwen-ai", "redai-studio", "interactive-active-ai"}
 
 
 def cut(sentence, names, width=150):

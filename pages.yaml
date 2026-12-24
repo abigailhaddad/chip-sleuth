@@ -5,3 +5,8 @@
 - {id: tencent-gpu, name: Tencent Cloud GPU servers (Chinese), url: https://cloud.tencent.com/document/product/560/19700}
 - {id: volcengine-gpu, name: ByteDance Volcengine GPU servers (Chinese), url: https://www.volcengine.com/docs/6419/68289}
 - {id: autodl-gpu, name: AutoDL GPU guide (Chinese), url: https://www.autodl.com/docs/gpu/}
+# count: true also reports a name that is mentioned more or fewer times, for a page that changed a name in one place and kept it in another.
+- {id: cuhk-econ-cluster, name: Chinese University of Hong Kong economics computing cluster, url: https://scrp.econ.cuhk.edu.hk/about, count: true}
+# Automatic checks that keep chip names out of a project. rule: true reports any changed line.
+- {id: nexttransformer-rule, name: NextTransformer's list of banned GPU names, url: https://raw.githubusercontent.com/Interactive-Active-AI/NextTransformer/main/nexttransformer/checks/public.py, rule: true}
+- {id: relax-rule, name: Relax's list of banned GPU names, url: https://raw.githubusercontent.com/redai-studio/Relax/main/.gitleaks.toml, rule: true}

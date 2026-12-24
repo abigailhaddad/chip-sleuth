@@ -79,6 +79,7 @@ projects:  # plain words for the GitHub projects, from their own descriptions; o
   flash-linear-attention: open-source code for efficient AI models
   agent-infer: open-source software for running AI agents
   Relax: open-source software for training AI models
+  NextTransformer: open-source code for researching new AI model designs
   Megatron-LM: NVIDIA's software for training AI models
 changed_to: "“{old}” became “{new}”"
 changed_out: "“{old}” was taken out"

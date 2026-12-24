@@ -13,7 +13,7 @@ runs it on GitHub, where the email is a Buttondown draft plus one test copy; hou
 6. Single edits that removed an alternate name (hourly.py emails only at 5+ posts by one account).
 7. Files in FILE_REPOS that started naming an alternate name: a copy is kept in added/ and on the Wayback Machine, in case it is taken out later.
 8. Accounts that deleted old versions of MANY_DELETED or more posts from GitHub's edit history in a day, whatever the posts say.
-9. Cloud companies' public GPU pages (pages.py). 10. The Entity List, new rules on it, and Justice Department releases about chips (official.py).
+9. Public GPU pages of cloud companies and a university, and two lists of banned chip names (pages.py), plus ordinary names with too much memory (memory.py). 10. The Entity List, new rules on it, and Justice Department releases about chips (official.py).
 Mondays it emails even if nothing was found. State: data/post_watch/ (gitignored), or reports/post_watch/ on GitHub. Each part that fails is
 named in the email and retried from the same starting point the next day.
 """
@@ -39,6 +39,7 @@ import chipnames
 import evidence
 import find_papers
 import hourly
+import memory
 import official
 import pages
 import paper_watch
@@ -435,12 +436,23 @@ def single_edits(state, gaps):
     state.pop("edits", None)
 
 
+def wrong_memory(state, gaps):
+    """Issues memory.py found since the last run. The first run only sets the starting point."""
+    rows, old = memory.load(), state.get("memory")
+    for url in sorted({r["url"] for r in rows if not r["first"]} - set(old or [])) if old is not None else []:
+        r = next(r for r in rows if r["url"] == url)
+        yield {"title": f"A GPU shown as {r['name']} has {r['mib']:,} MiB of memory; that model has at most {memory.MOST[r['name']]:,}", "url": url, "facts": [f"Posted {r['created']}"],
+               "routine": False, "save": [(url, [r["name"]])], "shots": [(url, [r["name"]], "The post now")], "quotes": [("What it shows", r["line"])]}
+    state["memory"] = sorted({r["url"] for r in rows})
+
+
 D = public_issue.T["daily"]
 PARTS = [("Alternate names removed from files in code repos", files), ("Papers that dropped a chip name in a new version", versions),
          ("New papers printing an alternate name", new_papers), ("Hugging Face model pages that dropped a chip name", hugging_face),
          ("Watched repos that went offline or came back", offline), ("Edits to GitHub posts that removed an alternate name", single_edits),
          ("Files that started naming an alternate name", added_names), ("Accounts that deleted edit history on many posts", deleted_history),
-         ("Cloud companies' GPU pages that changed", lambda state, gaps: pages.check(gaps)), ("Entity List, export rules and Justice Department cases", official.check)]
+         ("Ordinary chip names with too much memory", wrong_memory),
+         ("Public pages about GPUs that changed", lambda state, gaps: pages.check(gaps)), ("Entity List, export rules and Justice Department cases", official.check)]
 
 
 NOTE = re.compile(r"Wayback copies are not confirmed|\d+ of \d+ (?:shown|screenshots taken)")

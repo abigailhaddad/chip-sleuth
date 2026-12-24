@@ -18,6 +18,10 @@ Data: [names.csv](reports/timeline/names.csv). Names: [chips.yaml](chips.yaml).
 
 [GitHub issues that show both a chip name and the computer's Linux version](reports/systems/README.md). Some companies run their own version of Linux, and the version number shows it. Searched every day by [systems.py](systems.py), using the list in [systems.yaml](systems.yaml).
 
+## Ordinary names with too much memory
+
+[GitHub issues where a GPU shows an ordinary name but more memory than that model has](reports/memory/README.md), such as an "H800" with 141 GB. Searched every day by [memory.py](memory.py). It can mean the name was changed, or a software fault.
+
 ## Posts that lost a chip name
 
 ![Running total of GitHub posts that lost a chip name in an edit](charts/edits.png)
@@ -39,7 +43,7 @@ Data: [entity_list.yaml](entity_list.yaml), read from the [regulation text](http
 | Workflow | What it does |
 |---|---|
 | [daily.yml](.github/workflows/daily.yml) | Finds edits that took out chip names, saves copies of recent posts, and updates the charts |
-| [post-watch.yml](.github/workflows/post-watch.yml) | Checks code, papers, Hugging Face, cloud GPU pages, the Entity List and Justice Department releases, then emails what it found |
+| [post-watch.yml](.github/workflows/post-watch.yml) | Checks code, papers, Hugging Face, public GPU pages, lists of banned chip names, the Entity List and Justice Department releases, then emails what it found |
 | [public-issue.yml](.github/workflows/public-issue.yml) | Drafts the weekly public Chip watch issue when there is something to report, with every edit listed on a page in [reports/issues](reports/issues) |
 
 The search for unknown chip names, [new_chips.py](new_chips.py), runs on a Mac.

@@ -1,0 +1,210 @@
+About | SCRP CUHK Economics
+SCRP | CUHK Economics
+Helper Bot
+About
+What is SCRP?
+Design
+Hardware Specifications
+Staff
+Cluster Status
+SCRP-Chat Status
+Using the Cluster
+Getting an Account
+Accessing the Cluster
+File Transfer
+Storage
+Group Storage
+SCRP-Assistant AI Assistant
+SCRP-Chat GenAI Service
+ChatGPT and Codex
+Tools for Agents
+SCRP-Data Repository
+Jupyter
+Slurm Workload Manager
+Environment Modules
+Ubuntu Operating System
+FAQ
+Software Guides
+Julia -->
+Julia
+Lean
+MATLAB
+MPI
+Ollama
+Python
+R
+Singularity
+Stata
+Blog
+Video Tutorials
+LLM Benchmark
+About
+What is SCRP?
+SCRP is a high-performance computing cluster managed by the Department of Economics of The Chinese University of Hong Kong, designed to serve both research and teaching roles. Although miniscule in size when compared to most HPC clusters, it utilizes many of the same technology such as fast Infiniband interconnect, parallel storage and multi-node workload management.
+As of 2026-2-2,
+the total resources available are:
+Resource
+Quantity
+CPU cores
+Total: 3064
+AMD Zen 5: 128
+AMD Zen 4: 1648
+AMD Zen 3: 496
+AMD Zen 2: 512
+Intel Xeon 6: 128
+Intel Xeon 4: 112
+RAM
+26.5TB
+GPU
+Total: 72
+NVIDIA H200 NVL: 16
+NVIDIA H100 NVL: 8
+NVIDIA A100/A800: 14
+NVIDIA RTX PRO 6000: 2
+NVIDIA L40S: 1
+NVIDIA RTX 3090: 11
+NVIDIA RTX 3060: 20
+Distributed Flash Storage
+175TB
+24GB/s
+>500K IOPS
+Archival Storage
+600TB
+Design
+SCRP’s design is similar to most HPC cluster and consists of four types of computer servers:
+Login nodes handle user login and light computation.
+Compute nodes handle heavy computation.
+Storage nodes handle file storage.
+Management node handles background tasks.
+As a user, you will spend most of your time interacting with the login nodes—tasks such as file transfer and coding should all be done on them.
+As all nodes share a common file system, your files will be available
+everywhere even though you are only uploading them to a login node.
+See Account and Access for details.
+You can do light computations on the login nodes, but since they are shared by
+all users they are not suitable for heavy use.
+For the latter you will want to run your code on a compute node.
+SCRP uses the Slurm Workload Manager to allocate
+computational resources to users. The guides to available software have more details
+on how to use Slurm.
+Hardware Specifications
+SCRP consists of 26 nodes in total.
+scrp-login-[1,2]
+AMD EPYC 7742 (64 cores, 128 threads)
+512GB DDR4-3200 ECC RAM
+500GB SATA SSD x 2
+Mellanox ConnectX-6 200Gb/s NIC
+scrp-node-[1,2,3]
+AMD EPYC 7742 (64 cores, 64 threads)
+512GB DDR4-3200 ECC RAM
+NVIDIA GeForce RTX 3060 x 4
+500GB SATA SSD + 2TB NVMe SSD
+Mellanox ConnectX-3 Single 56Gb/s NIC
+scrp-node-[4,5,23]
+AMD EPYC 9754 x 2 (256 cores, 256 threads)
+1.5TB DDR5-4800 ECC RAM
+500GB SATA SSD + 2TB NVMe SSD x 2
+Mellanox ConnectX-6 200Gb/s NIC
+scrp-node-[6,7]
+AMD EPYC 9654 x 2 (192 cores, 192 threads)
+1.5TB DDR5-4800 ECC RAM
+512GB SATA SSD + 2TB NVMe SSD x 2
+Mellanox ConnectX-6 200Gb/s NIC
+scrp-node-[8,9]
+AMD EPYC 7742 (64 cores, 64 threads)
+512GB DDR4-3200 ECC RAM
+NVIDIA GeForce RTX 3090 x 4 with NVLink
+500GB SATA SSD + 2TB NVMe SSD
+Mellanox ConnectX-6 200Gb/s NIC
+scrp-node-10
+AMD EPYC 7763 (64 cores, 64 threads)
+1TB DDR4-3200 ECC RAM
+NVIDIA RTX 4090 x 1
+NVIDIA RTX 3090 x 2
+500GB SATA SSD + 2TB NVMe SSD
+Mellanox ConnectX-6 200Gb/s NIC
+scrp-node-11
+AMD EPYC 7763 x 2 (128 cores, 128 threads)
+1TB DDR4-3200 ECC RAM
+NVIDIA A100 x 2
+500GB SATA SSD + 2TB NVMe SSD
+Mellanox ConnectX-6 200Gb/s NIC
+scrp-node-12
+AMD Ryzen Threadripper PRO 3995WX (64 cores, 64 threads)
+512GB DDR4-3200 ECC RAM
+500GB SATA SSD + 2TB NVMe SSD
+Mellanox ConnectX-6 200Gb/s NIC
+scrp-node-13
+AMD EPYC 7763 x 2 (128 cores, 128 threads)
+2TB DDR4-3200 ECC RAM
+HGX A800: NVIDIA A800 x 8 with NVLink
+Mellanox ConnectX-6 200Gb/s NIC
+scrp-node-[14,18]
+AMD EPYC 9654 (96 cores, 96 threads)
+768GB DDR5-4800 ECC RAM
+500GB SATA SSD + 2TB NVMe SSD
+Mellanox ConnectX-6 200Gb/s NIC
+scrp-node-[15-17]
+AMD Ryzen 7950X (16 cores, 16 threads)
+128GB DDR5-3600 ECC RAM
+1TB NVMe SSD
+Mellanox ConnectX-6 200Gb/s NIC
+scrp-node-19
+AMD EPYC 7763 (64 cores, 64 threads)
+512GB DDR4-3200 ECC RAM
+NVIDIA RTX 3060 x 8
+500GB SATA SSD + 2TB NVMe SSD
+Mellanox ConnectX-6 200Gb/s NIC
+scrp-node-20
+Intel 6767P x 2 (128 cores, 128 threads)
+1TB DDR5-6400 ECC RAM
+NVIDIA Hopper x 8 with NVLink
+2TB NVMe SSD
+Mellanox ConnectX-6 200Gb/s NIC
+scrp-node-21
+Intel 8480C x 2 (112 cores, 112 threads)
+2TB DDR5-4400 ECC RAM
+NVIDIA Hopper x 8 with NVLink
+3.84TB NVMe SSD x 2
+Mellanox ConnectX-6 200Gb/s NIC
+scrp-node-22
+AMD EPYC 7763 x 2 (128 cores, 128 threads)
+2TB DDR5-3200 ECC RAM
+NVIDIA A100 x 4 with NVLink
+NVIDIA L40S x 1
+NVIDIA RTX 3090 x2 with NVLink
+Mellanox ConnectX-6 200Gb/s NIC
+scrp-node-24
+AMD EPYC 9555 x 2 (128 cores, 128 threads)
+2.3TB DDR5-6400 ECC RAM
+NVIDIA Hopper x 8 with NVLink
+3.84TB NVMe SSD + 2TB NVMe SSD
+Mellanox ConnectX-6 200Gb/s NIC
+scrp-control is the cluster’s management node.
+AMD EPYC 7302 (16 cores, 32 threads)
+128GB DDR4-2666 ECC RAM
+Storage Disks:
+4TB Intel P4510 NVMe SSD x 2
+8TB Intel P4510 NVMe SSD x 2
+Mellanox ConnectX-6 Single 200b/s NIC
+scrp-data-[1-2] are the cluster’s distrubted storage nodes.
+AMD EPYC 7542 (32 cores, 64 threads)
+256GB DDR4-3200 ECC RAM
+Storage Disks:
+1.6TB Intel P4610 NVMe SSD x 2
+8TB Intel P4510 NVMe SSD x 6
+Mellanox ConnectX-6 200Gb/s NIC x 2
+scrp-archive is the cluster’s archival storage node.
+Intel Xeon 4314 (16 cores, 32 threads)
+128GB DDR4-2667 ECC RAM
+Storage Disks:
+480GB NVMe SSD x 2
+22TB SAS HDD x 36
+Mellanox ConnectX-6 200Gb/s NIC
+Staff
+Director of Economic Computing Services
+Assistant Computer Officers
+Data Scientists
+Contact Us
+SCRP High Performance Computing Cluster
+Department of Economics
+The Chinese University of Hong Kong

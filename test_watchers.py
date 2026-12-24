@@ -7,6 +7,7 @@ from pathlib import Path
 
 import chipnames
 import entity_list
+import memory
 import official
 import pages
 import post_watch as pw
@@ -23,6 +24,14 @@ tests["entity rows, names, country carried down"] = [(e["name"], e["country"]) f
 for text, want in (("smuggled Nvidia processors", True), ("conspiring to export semiconductors to China", True), ("sold export-controlled computer servers", True), ("stole potato chips and a server's tips", False)):
     tests[f"press release: {text}"] = bool(official.CHIPS.search(text)) == want
 
+row = "|   0  NVIDIA {}   On  | 00000000:18:00.0 Off |  0 |\n| N/A   38C  P0  121W / 700W |  1MiB / {}MiB |"
+for name, mib, want in (("H800", 143771, True), ("H800", 81559, False), ("H20-3e", 143771, False), ("H200", 143771, False), ("L20X", 143771, False), ("H100", 97871, False)):
+    tests[f"memory: {name} with {mib}"] = bool(memory.read(row.format(name, mib))) == want
+memory.load, state = lambda: [{"url": "u1", "name": "H800", "mib": 143771, "line": "x", "created": "2026-12-01", "first": True}], {}
+quiet = list(pw.wrong_memory(state, []))
+old = memory.load(); memory.load = lambda: old + [dict(old[0], url="u2", first=False)]
+tests["memory: first run quiet, then only the new post"] = quiet == [] and [f["url"] for f in pw.wrong_memory(state, [])] == ["u2"] and list(pw.wrong_memory(state, [])) == []
+
 with tempfile.TemporaryDirectory() as tmp:
     pages.OUT, page = Path(tmp), {}
     (pages.OUT / "x.yaml").write_text("- {id: p, name: P, url: u}")
@@ -34,6 +43,18 @@ with tempfile.TemporaryDirectory() as tmp:
     say("price up\nL20X 2 yuan"); new = list(pages.check([]))
     tests["page: first read is quiet"] = first == [] and same == []
     tests["page: model names in and out"] = len(new) == 1 and "no longer names A100" in new[0]["title"] and "now names L20X" in new[0]["title"]
+
+    (Path(tmp) / "pages.yaml").write_text("- {id: q, name: Q, url: u, count: true}")
+    say("total H200 16\nnode H200"); list(pages.check([]))
+    say("total H200 16\nnode Hopper"); vague = list(pages.check([]))
+    say("total H200 16\nnode Hopper, was H200"); back = list(pages.check([]))
+    tests["counted page: a name changed in one place"] = len(vague) == 1 and "now names Hopper" in vague[0]["title"] and vague[0]["routine"] is False
+    tests["counted page: more mentions"] = len(back) == 1 and "more mentions of H200 (1 mentions before, 2 now)" in back[0]["title"]
+
+    (Path(tmp) / "pages.yaml").write_text("- {id: r, name: R, url: u, rule: true}")
+    say("ban L20[XYZ]"); list(pages.check([]))
+    say("ban L20[WXYZ]"); rule = list(pages.check([]))
+    tests["rule file: any changed line"] = len(rule) == 1 and rule[0]["quotes"] == [("Lines gone", "ban L20[XYZ]"), ("Lines added", "ban L20[WXYZ]")] and rule[0]["save"] == [("u", [])]
 
     pw.OUT, pw.gh_file = Path(tmp), lambda r, p, s: "ran on L20X"
     c = {"sha": "a" * 40, "html_url": "h", "commit": {"committer": {"date": "2026-12-20T00:00:00Z"}, "message": "m"}}

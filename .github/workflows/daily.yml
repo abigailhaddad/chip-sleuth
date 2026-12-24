@@ -54,6 +54,13 @@ jobs:
           git add reports/systems
           git diff --cached --quiet || git commit -qm "Update which system the chips run on"
           git pull -q --rebase && git push -q
+      - name: Search issues for ordinary names with too much memory
+        continue-on-error: true
+        run: |
+          python3 memory.py || echo "::warning::some memory sizes were not searched"
+          git add reports/memory
+          git diff --cached --quiet || git commit -qm "Update ordinary names with too much memory"
+          git pull -q --rebase && git push -q
       - name: Update the README charts
         run: |
           pip install -q matplotlib
