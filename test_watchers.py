@@ -37,6 +37,23 @@ quiet = list(pw.wrong_memory(state, []))
 old = memory.load(); memory.load = lambda: old + [dict(old[0], url="u2", first=False)]
 tests["memory: first run quiet, then only the new post"] = quiet == [] and [f["url"] for f in pw.wrong_memory(state, [])] == ["u2"] and list(pw.wrong_memory(state, [])) == []
 
+import io
+import urllib.error
+real_open, asked = pages.urllib.request.urlopen, []
+def flaky(answers):
+    asked.clear()
+    def open_(req, timeout):
+        asked.append(1)
+        a = answers[len(asked) - 1]
+        if isinstance(a, Exception):
+            raise a
+        return io.BytesIO(a)
+    pages.urllib.request.urlopen = open_
+    return pages.read({"url": "https://x"})[1], len(asked)
+slow, refused = urllib.error.URLError("timed out"), urllib.error.HTTPError("https://x", 403, "no", {}, None)
+tests["page: a timeout is tried again, a refusal is not"] = flaky([slow, b"x" * 600]) == (None, 2) and flaky([slow] * 3)[1] == 3 and flaky([refused, b"x" * 600])[1] == 1
+pages.urllib.request.urlopen = real_open
+
 with tempfile.TemporaryDirectory() as tmp:
     pages.OUT, page = Path(tmp), {}
     (pages.OUT / "x.yaml").write_text("- {id: p, name: P, url: u}")
@@ -48,6 +65,11 @@ with tempfile.TemporaryDirectory() as tmp:
     say("price up\nL20X 2 yuan"); new = list(pages.check([]))
     tests["page: first read is quiet"] = first == [] and same == []
     tests["page: model names in and out"] = len(new) == 1 and "no longer names A100" in new[0]["title"] and "now names L20X" in new[0]["title"]
+
+    say("NVIDIA H20 141GB\nNVIDIA H20z baidu.com/h20z_141g_cgpu"); small = list(pages.check([]))
+    say("NVIDIA H20 141GB"); lost = list(pages.check([]))
+    tests["page: H20z is the H20Z, and is looked for as the page spells it"] = "now names H20, H20Z" in small[0]["title"] and small[0]["save"][0][1] == ["H20", "H20z"]
+    tests["page: an alternate name that disappears is worth a look"] = len(lost) == 1 and "no longer names H20Z" in lost[0]["title"] and lost[0]["routine"] is False
 
     (Path(tmp) / "pages.yaml").write_text("- {id: q, name: Q, url: u, count: true}")
     say("total H200 16\nnode H200"); list(pages.check([]))

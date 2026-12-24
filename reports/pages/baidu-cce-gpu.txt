@@ -1,0 +1,1403 @@
+GPU虚拟化之隔离性最优型的最佳实践 - 容器引擎CCE | 百度智能云文档
+百度智能云
+最新活动
+产品
+解决方案
+企业服务
+云市场
+合作与生态
+开发者
+服务与支持
+了解智能云
+备案
+文档
+管理控制台
+This app works best with JavaScript enabled.
+文档中心 容器引擎 CCE 文档指南
+搜索本产品文档关键词
+立即试用
+容器引擎 CCE
+文档指南
+容器引擎 CCE
+功能发布记录
+产品公告
+Kubernetes 版本发布说明
+Kubernetes版本概览及机制
+CCE发布Kubernetes 1.36版本说明
+CCE发布Kubernetes 1.35版本说明
+CCE发布Kubernetes 1.34版本说明
+CCE发布Kubernetes 1.32 版本说明
+CCE发布Kubernetes 1.31版本说明
+CCE发布Kubernetes 1.30版本说明
+CCE发布Kubernetes 1.28版本说明
+CCE发布Kubernetes 1.26版本说明
+CCE发布Kubernetes 1.24版本说明
+CCE发布Kubernetes 1.22版本说明
+CCE发布Kubernetes 1.20版本说明
+CCE发布Kubernetes 1.18版本说明
+安全漏洞修复公告
+漏洞CVE-2025-1097、CVE-2025-1098等修复公告
+修复漏洞CVE-2021-30465公告
+漏洞CVE-2020-14386修复公告
+漏洞CVE-2019-5736修复公告
+关于 runc 的安全问题（CVE-2024-21626）影响声明
+CCE集群审计组件kube-external-auditor升级公告
+CCE 镜像仓库下线公告
+关于停止CCE独立集群的公告
+CCE托管集群收取管理费用公告
+【产品变更】关于容器网络组件自动升级公告
+containerd运行时发布记录
+容器运行时版本发布说明
+containerd2.2介绍
+节点组系统标签上线公告
+关于 NGINX 安全漏洞（CVE-2026-42945）的影响声明
+【产品变更】关于 CCE cloud-node-controller 组件升级公告
+【产品变更】关于 CCE 添加已有节点能力转为白名单开放的公告
+【产品变更】关于CDS CSI接入系统标签的公告
+产品描述
+介绍
+核心概念
+优势
+特性
+应用场景
+使用限制
+产品定价
+产品定价
+快速入门
+使用CCE容器引擎流程概述
+快速部署nginx应用
+操作指南
+使用须知
+集群管理
+创建集群
+查看集群
+操作集群
+通过kubectl连接集群
+CCE节点资源预留说明
+CCE 节点 CDS 扩容
+CCE安全组说明
+集群快照
+升级集群Kubernetes版本
+托管集群使用说明
+使用KMS密钥进行Secret落盘加密
+节点管理
+添加节点
+移出节点
+设置节点封锁
+设置GPU显存共享
+管理节点标签
+管理污点
+自定义Kubelet参数
+kubelet容器监控只读端口风险提示
+节点排水
+设置节点缩容保护
+节点远程登录
+节点组管理
+节点组介绍
+创建和管理节点组
+添加备选机型
+配置扩缩容策略
+添加外部已有节点
+节点组节点故障检测自愈
+升级节点组
+自定义节点组 Kubelet 配置
+节点组批量连续命名节点名称
+节点异常问题排查
+通过节点组升级GPU节点驱动版本
+节点组更换操作系统
+将 CCE 节点迁移至 cgroup v2
+配置节点组 OS 参数
+ARM 架构节点支持说明
+命名空间管理
+命名空间基本操作
+设置资源配额
+设置资源限制
+Helm管理
+Helm模板
+Helm实例
+工作负载
+Deployment管理
+Daemonset管理
+Statefulset管理
+Job管理
+CronJob管理
+查看容器组
+使用私有镜像创建工作负载
+流量接入
+通过 CCE 使用 K8S Service
+通过 YAML 创建 LoadBalancer Service
+Service复用已有负载均衡BLB
+使用直连 Pod 模式 LoadBalancer Service
+LoadBalancer Service Annotation说明
+通过 CCE 使用 K8S Ingress
+通过YAML创建CCE_Ingress
+CCE 基于 nginx-ingress实现灰度发布
+使用 NGINX Ingress
+NGINX Ingress 使用配置参考
+BLB Ingress Annotation说明
+网络管理
+创建VPC-ENI模式集群
+容器网段空间耗尽如何继续扩容(VPC网络模式)
+CCE 支持 IPv4 和 IPv6 双栈网络
+对等连接场景下容器流量转发配置
+容器网段空间耗尽如何继续扩容(VPC-ENI模式)
+使用Network Policy网络策略
+网络连通性
+容器网络通过 NAT 网关访问公网
+网络维护
+CCE容器网络常见错误码对应表
+网络编排
+容器网络 QoS 管理
+集群 Pod 子网拓扑分布（容器网络 v2）
+VPC-ENI指定子网分配IP（容器网络 v2）
+DNS
+DNS 原理概述
+DNS 问题排查指南
+CoreDNS 组件手动升级指南
+配置管理
+Configmap管理
+Secret管理
+存储管理
+概述
+使用本地存储
+使用云盘CDS
+使用文件存储CFS
+使用对象存储BOSFS 2.0
+使用对象存储BOSFS 1.0
+使用并行文件存储PFS
+使用并行文件存储PFS L2
+使用极速文件缓存RapidFS
+使用并行文件存储PFS L3
+监控日志
+日志中心
+日志概述
+在容器引擎控制台配置采集规则
+使用CRD配置采集规则
+查看集群控制面日志
+查看业务日志
+使用Prometheus监控集群
+CCE 事件中心
+CCE 集群异常事件报警
+集群服务画像
+集群审计
+集群审计仪表盘
+Java应用监控
+Python应用监控
+权限管理
+权限概述
+配置IAM预置权限策略
+配置IAM自定义权限策略
+配置IAM标签权限策略
+配置预置RBAC权限策略
+配置集群OIDC认证
+虚拟节点
+管理虚拟节点
+配置BCI Pod
+配置bci-profile
+弹性伸缩
+容器水平伸缩（HPA）
+容器定时水平伸缩（CronHPA）
+CCE 集群节点弹性伸缩
+使用 cce-autoscaling-placeholder 实现秒级弹性伸缩
+云原生AI
+云原生AI概述
+队列管理
+新建队列
+删除队列
+修改队列
+逻辑队列和物理队列使用说明
+任务管理
+新建TensorFlow任务
+新建Pytorch任务
+新建Mxnet任务
+新建PaddlePaddle任务
+新建AITraining任务
+查看任务信息
+删除任务
+基于 NCCL的RDMA分布式训练示例
+数据集管理
+新建数据集
+操作数据集
+查看数据集
+删除数据集
+AI 加速套件
+AIAK 简介
+使用AIAK-Inference 加速推理业务
+使用 AIAK-Training 部署分布式训练任务
+使用AIAK-Training Pytorch版
+AI监控大盘
+NVIDIA芯片资源观测
+GPUManager组件
+AI Job Scheduler组件
+GPU工作负载资源
+GPU节点资源
+GPU资源池总览
+昇腾芯片资源观测
+昇腾节点资源
+昇腾工作负载资源
+昇腾资源池总览
+接入监控实例并开启采集任务
+GPU虚拟化
+GPU独占和共享说明
+单GPU容器共享多卡使用说明
+GPU虚拟化适配表
+MPS 最佳实践&注意事项
+共享GPU场景下的镜像构建注意事项
+关闭节点显存共享功能注意事项
+组件管理
+组件概述
+CCE GPU Manager 说明
+CCE Deep Learning Frameworks Operator 说明
+CCE RDMA Device Plugin 说明
+CCE AI Job Scheduler 说明
+CCE 动态调度插件说明
+CCE Fluid说明
+CCE CSI PFS Plugin 说明
+CCE CSI BOS Plugin 说明
+CCE CSI CDS Plugin 说明
+CCE NPU Manager 说明
+CCE Image Accelerate 说明
+CCE Ingress Nginx Controller 说明
+CCE Ingress Controller 说明
+CCE Log Operator 说明
+CCE P2P Accelerator 说明
+CCE Node Problem Detector 说明
+CCE Node Remedier 说明
+CCE QoS Agent 说明
+CCE NodeLocal DNSCache 说明
+CCE Ascend Mindx DL说明
+CoreDNS 说明
+CCE Network Plugin说明
+CCE LB Controller 说明
+CCE CronHPA Controller 说明
+CCE CSI PFS L2 Plugin
+Kube Scheduler 说明文档
+Kube Controller Manager 说明
+Kube ApiServer 说明
+CCE Backup Controller 说明
+CCE Credential Controller 说明
+CCE Virtual Kubelet组件
+CCE Onepilot 说明
+CCE CSI RapidFS Plugin说明
+CCE CSI BOS2 Plugin 说明
+CCE DeepTracker 说明
+CCE Cluster AutoScaler 组件说明
+CCE CSI PFS L3 Plugin 说明
+备份中心
+备份概述
+备份仓库
+备份管理
+恢复管理
+巡检与诊断
+集群巡检
+GPU运行环境检查
+故障诊断
+通信库检查
+训练任务诊断
+安全容器
+安全容器Kata概述
+Docker、Containerd、安全容器运行时的对比
+安全容器在Pod层面的兼容字段
+创建和管理安全容器节点组
+CCE Agent
+CCE Agent 介绍
+智能对话
+智能巡检与诊断
+使用须知与安全说明
+IM通知渠道（飞书）配置
+定时任务
+典型实践
+CCE使用检查清单
+CCE-访问公网实践
+CCE集群中使用私有镜像实践
+CCE典型实践之容器网络模式选择
+通过 CCE Ingress 实现虚机和容器服务的统一接入
+云原生AI
+部署 TensorFlow Serving 推理服务
+GPU虚拟化之隔离性最优型的最佳实践
+部署基于vLLM或SGLang的Qwen3-32B单机推理服务
+部署基于SGLang的DeepSeek-V3.1单机推理服务
+部署基于SGLang的Qwen3-32B多机推理服务
+部署SGLang PD分离推理服务
+部署DeepSeek蒸馏模型推理服务
+Linux系统配置常用参数说明
+CCE容器运行时选择
+添加CGroup V2节点
+用户使用自定义 CNI 插件方法
+CCE Resource Recommender 用户文档
+Pod异常问题排查
+节点磁盘自定义挂载目录使用建议
+Pod在CCE中使用RDMA网络
+CCE-Kyverno 使用指南：资源数量限制
+CCE LoadBalancer Service 外部流量策略(Local)最佳实践
+API_V2参考
+概述
+通用说明
+服务域名
+公共头和错误返回
+Cluster相关接口
+Autoscaler相关接口
+InstanceGroup相关接口
+Instance相关接口
+Kubeconfig相关接口
+Network相关接口
+Task相关接口
+组件管理相关接口
+附录
+RBAC相关接口
+套餐适配相关接口
+故障诊断接口
+集群巡检接口
+SDK
+Go-SDK
+概述
+安装SDK工具包
+初始化
+集群管理
+节点管理
+节点组管理
+常见问题
+常见问题总览
+通过kubectl创建简单的服务
+业务应用如何使用负载均衡？
+节点组扩缩容常见问题
+集群管理常见问题
+服务等级协议SLA
+CCE服务等级协议SLA(V2.0)
+常用工具
+视图命令行场景示例
+所有文档
+没有找到结果，请重新输入
+容器引擎 CCE
+功能发布记录
+产品公告
+Kubernetes 版本发布说明
+Kubernetes版本概览及机制
+CCE发布Kubernetes 1.36版本说明
+CCE发布Kubernetes 1.35版本说明
+CCE发布Kubernetes 1.34版本说明
+CCE发布Kubernetes 1.32 版本说明
+CCE发布Kubernetes 1.31版本说明
+CCE发布Kubernetes 1.30版本说明
+CCE发布Kubernetes 1.28版本说明
+CCE发布Kubernetes 1.26版本说明
+CCE发布Kubernetes 1.24版本说明
+CCE发布Kubernetes 1.22版本说明
+CCE发布Kubernetes 1.20版本说明
+CCE发布Kubernetes 1.18版本说明
+安全漏洞修复公告
+漏洞CVE-2025-1097、CVE-2025-1098等修复公告
+修复漏洞CVE-2021-30465公告
+漏洞CVE-2020-14386修复公告
+漏洞CVE-2019-5736修复公告
+关于 runc 的安全问题（CVE-2024-21626）影响声明
+CCE集群审计组件kube-external-auditor升级公告
+CCE 镜像仓库下线公告
+关于停止CCE独立集群的公告
+CCE托管集群收取管理费用公告
+【产品变更】关于容器网络组件自动升级公告
+containerd运行时发布记录
+容器运行时版本发布说明
+containerd2.2介绍
+节点组系统标签上线公告
+关于 NGINX 安全漏洞（CVE-2026-42945）的影响声明
+【产品变更】关于 CCE cloud-node-controller 组件升级公告
+【产品变更】关于 CCE 添加已有节点能力转为白名单开放的公告
+【产品变更】关于CDS CSI接入系统标签的公告
+产品描述
+介绍
+核心概念
+优势
+特性
+应用场景
+使用限制
+产品定价
+产品定价
+快速入门
+使用CCE容器引擎流程概述
+快速部署nginx应用
+操作指南
+使用须知
+集群管理
+创建集群
+查看集群
+操作集群
+通过kubectl连接集群
+CCE节点资源预留说明
+CCE 节点 CDS 扩容
+CCE安全组说明
+集群快照
+升级集群Kubernetes版本
+托管集群使用说明
+使用KMS密钥进行Secret落盘加密
+节点管理
+添加节点
+移出节点
+设置节点封锁
+设置GPU显存共享
+管理节点标签
+管理污点
+自定义Kubelet参数
+kubelet容器监控只读端口风险提示
+节点排水
+设置节点缩容保护
+节点远程登录
+节点组管理
+节点组介绍
+创建和管理节点组
+添加备选机型
+配置扩缩容策略
+添加外部已有节点
+节点组节点故障检测自愈
+升级节点组
+自定义节点组 Kubelet 配置
+节点组批量连续命名节点名称
+节点异常问题排查
+通过节点组升级GPU节点驱动版本
+节点组更换操作系统
+将 CCE 节点迁移至 cgroup v2
+配置节点组 OS 参数
+ARM 架构节点支持说明
+命名空间管理
+命名空间基本操作
+设置资源配额
+设置资源限制
+Helm管理
+Helm模板
+Helm实例
+工作负载
+Deployment管理
+Daemonset管理
+Statefulset管理
+Job管理
+CronJob管理
+查看容器组
+使用私有镜像创建工作负载
+流量接入
+通过 CCE 使用 K8S Service
+通过 YAML 创建 LoadBalancer Service
+Service复用已有负载均衡BLB
+使用直连 Pod 模式 LoadBalancer Service
+LoadBalancer Service Annotation说明
+通过 CCE 使用 K8S Ingress
+通过YAML创建CCE_Ingress
+CCE 基于 nginx-ingress实现灰度发布
+使用 NGINX Ingress
+NGINX Ingress 使用配置参考
+BLB Ingress Annotation说明
+网络管理
+创建VPC-ENI模式集群
+容器网段空间耗尽如何继续扩容(VPC网络模式)
+CCE 支持 IPv4 和 IPv6 双栈网络
+对等连接场景下容器流量转发配置
+容器网段空间耗尽如何继续扩容(VPC-ENI模式)
+使用Network Policy网络策略
+网络连通性
+容器网络通过 NAT 网关访问公网
+网络维护
+CCE容器网络常见错误码对应表
+网络编排
+容器网络 QoS 管理
+集群 Pod 子网拓扑分布（容器网络 v2）
+VPC-ENI指定子网分配IP（容器网络 v2）
+DNS
+DNS 原理概述
+DNS 问题排查指南
+CoreDNS 组件手动升级指南
+配置管理
+Configmap管理
+Secret管理
+存储管理
+概述
+使用本地存储
+使用云盘CDS
+使用文件存储CFS
+使用对象存储BOSFS 2.0
+使用对象存储BOSFS 1.0
+使用并行文件存储PFS
+使用并行文件存储PFS L2
+使用极速文件缓存RapidFS
+使用并行文件存储PFS L3
+监控日志
+日志中心
+日志概述
+在容器引擎控制台配置采集规则
+使用CRD配置采集规则
+查看集群控制面日志
+查看业务日志
+使用Prometheus监控集群
+CCE 事件中心
+CCE 集群异常事件报警
+集群服务画像
+集群审计
+集群审计仪表盘
+Java应用监控
+Python应用监控
+权限管理
+权限概述
+配置IAM预置权限策略
+配置IAM自定义权限策略
+配置IAM标签权限策略
+配置预置RBAC权限策略
+配置集群OIDC认证
+虚拟节点
+管理虚拟节点
+配置BCI Pod
+配置bci-profile
+弹性伸缩
+容器水平伸缩（HPA）
+容器定时水平伸缩（CronHPA）
+CCE 集群节点弹性伸缩
+使用 cce-autoscaling-placeholder 实现秒级弹性伸缩
+云原生AI
+云原生AI概述
+队列管理
+新建队列
+删除队列
+修改队列
+逻辑队列和物理队列使用说明
+任务管理
+新建TensorFlow任务
+新建Pytorch任务
+新建Mxnet任务
+新建PaddlePaddle任务
+新建AITraining任务
+查看任务信息
+删除任务
+基于 NCCL的RDMA分布式训练示例
+数据集管理
+新建数据集
+操作数据集
+查看数据集
+删除数据集
+AI 加速套件
+AIAK 简介
+使用AIAK-Inference 加速推理业务
+使用 AIAK-Training 部署分布式训练任务
+使用AIAK-Training Pytorch版
+AI监控大盘
+NVIDIA芯片资源观测
+GPUManager组件
+AI Job Scheduler组件
+GPU工作负载资源
+GPU节点资源
+GPU资源池总览
+昇腾芯片资源观测
+昇腾节点资源
+昇腾工作负载资源
+昇腾资源池总览
+接入监控实例并开启采集任务
+GPU虚拟化
+GPU独占和共享说明
+单GPU容器共享多卡使用说明
+GPU虚拟化适配表
+MPS 最佳实践&注意事项
+共享GPU场景下的镜像构建注意事项
+关闭节点显存共享功能注意事项
+组件管理
+组件概述
+CCE GPU Manager 说明
+CCE Deep Learning Frameworks Operator 说明
+CCE RDMA Device Plugin 说明
+CCE AI Job Scheduler 说明
+CCE 动态调度插件说明
+CCE Fluid说明
+CCE CSI PFS Plugin 说明
+CCE CSI BOS Plugin 说明
+CCE CSI CDS Plugin 说明
+CCE NPU Manager 说明
+CCE Image Accelerate 说明
+CCE Ingress Nginx Controller 说明
+CCE Ingress Controller 说明
+CCE Log Operator 说明
+CCE P2P Accelerator 说明
+CCE Node Problem Detector 说明
+CCE Node Remedier 说明
+CCE QoS Agent 说明
+CCE NodeLocal DNSCache 说明
+CCE Ascend Mindx DL说明
+CoreDNS 说明
+CCE Network Plugin说明
+CCE LB Controller 说明
+CCE CronHPA Controller 说明
+CCE CSI PFS L2 Plugin
+Kube Scheduler 说明文档
+Kube Controller Manager 说明
+Kube ApiServer 说明
+CCE Backup Controller 说明
+CCE Credential Controller 说明
+CCE Virtual Kubelet组件
+CCE Onepilot 说明
+CCE CSI RapidFS Plugin说明
+CCE CSI BOS2 Plugin 说明
+CCE DeepTracker 说明
+CCE Cluster AutoScaler 组件说明
+CCE CSI PFS L3 Plugin 说明
+备份中心
+备份概述
+备份仓库
+备份管理
+恢复管理
+巡检与诊断
+集群巡检
+GPU运行环境检查
+故障诊断
+通信库检查
+训练任务诊断
+安全容器
+安全容器Kata概述
+Docker、Containerd、安全容器运行时的对比
+安全容器在Pod层面的兼容字段
+创建和管理安全容器节点组
+CCE Agent
+CCE Agent 介绍
+智能对话
+智能巡检与诊断
+使用须知与安全说明
+IM通知渠道（飞书）配置
+定时任务
+典型实践
+CCE使用检查清单
+CCE-访问公网实践
+CCE集群中使用私有镜像实践
+CCE典型实践之容器网络模式选择
+通过 CCE Ingress 实现虚机和容器服务的统一接入
+云原生AI
+部署 TensorFlow Serving 推理服务
+GPU虚拟化之隔离性最优型的最佳实践
+部署基于vLLM或SGLang的Qwen3-32B单机推理服务
+部署基于SGLang的DeepSeek-V3.1单机推理服务
+部署基于SGLang的Qwen3-32B多机推理服务
+部署SGLang PD分离推理服务
+部署DeepSeek蒸馏模型推理服务
+Linux系统配置常用参数说明
+CCE容器运行时选择
+添加CGroup V2节点
+用户使用自定义 CNI 插件方法
+CCE Resource Recommender 用户文档
+Pod异常问题排查
+节点磁盘自定义挂载目录使用建议
+Pod在CCE中使用RDMA网络
+CCE-Kyverno 使用指南：资源数量限制
+CCE LoadBalancer Service 外部流量策略(Local)最佳实践
+API_V2参考
+概述
+通用说明
+服务域名
+公共头和错误返回
+Cluster相关接口
+Autoscaler相关接口
+InstanceGroup相关接口
+Instance相关接口
+Kubeconfig相关接口
+Network相关接口
+Task相关接口
+组件管理相关接口
+附录
+RBAC相关接口
+套餐适配相关接口
+故障诊断接口
+集群巡检接口
+SDK
+Go-SDK
+概述
+安装SDK工具包
+初始化
+集群管理
+节点管理
+节点组管理
+常见问题
+常见问题总览
+通过kubectl创建简单的服务
+业务应用如何使用负载均衡？
+节点组扩缩容常见问题
+集群管理常见问题
+服务等级协议SLA
+CCE服务等级协议SLA(V2.0)
+常用工具
+视图命令行场景示例
+文档中心
+容器引擎CCE
+典型实践
+云原生AI
+GPU虚拟化之隔离性最优型的最佳实践
+文档中心
+容器引擎CCE
+典型实践
+云原生AI
+GPU虚拟化之隔离性最优型的最佳实践
+...
+有问题
+预约专家咨询
+本页目录
+1. 概述
+2. 业务流程
+3. 前提条件
+3.1 集群创建
+3.2 安装必要组件：
+3.2.1 CCE GPU Manager组件：
+3.2.2 CCE Deep Learning Frameworks Operator和CCE AI Job Scheduler 组件
+3.3 节点开启显存共享步骤：
+3.4 批量打开节点的GPU虚拟化功能
+3.5 获得RBAC授权
+4. GPU 资源描述
+4.1 GPU卡型号和资源名称
+4.2 资源描述
+5. 创建任务
+5.1. 在控制台创建任务
+5.1.1 单卡/多卡独占
+5.1.2 单卡共享（不进行算力隔离，仅显存隔离）
+5.1.3 单卡共享（显存隔离和算力隔离）
+5.2. 在控制台创建工作负载
+5.3. 使用 YAML 创建任务/工作负载
+5.3.1 单卡独占
+5.3.2 多卡独占
+5.3.3 单卡共享（不进行算力隔离，仅显存隔离）
+5.3.4 单卡共享（显存隔离和算力隔离）
+5.3.5 单容器多卡能力（GPU 显存 / 算力同时隔离与仅显存隔离）
+6. 共享GPU场景下的镜像构建注意事项
+7. (可选）验证GPU虚拟化的隔离效果
+8. 关闭显存共享
+GPU虚拟化之隔离性最优型的最佳实践
+更新时间 ： 2026-04-10
+1. 概述
+本文档介绍如何在百度智能云容器引擎 CCE 中使用 GPU 虚拟化的隔离性最优型能力。通过本文档，您可以了解如何选择和配置 GPU 资源，按需使用 GPU 独占或共享模式，并在任务创建、镜像构建、运行验证与节点维护等环节中保证任务的稳定性和安全性。
+2. 业务流程
+3. 前提条件
+在开始使用 GPU 虚拟化的隔离性最优型服务前，请先完成以下准备工作：
+已注册并登录百度智能云账号，且已创建可用的 CCE 集群。
+已在目标集群中安装 CCE GPU Manager 、 CCE Deep Learning Frameworks Operator 和 CCE AI Job Scheduler 组件。
+已按业务需求完成 GPU 节点的显存共享或 GPU 虚拟化配置。
+若您需要通过 YAML 创建任务或工作负载，请提前获取目标集群凭证，并确保对目标命名空间具备相应的工作负载创建权限。
+若您是子用户，请先完成所需的 IAM 与 RBAC 授权。
+3.1 集群创建
+可参考 集群创建 相关文档。
+导航路径： 产品服务->云原生->容器引擎 CCE->集群管理->集群列表
+登录百度智能云平台：
+若没有用户名，请先完成注册，操作请参考 注册百度账号 。
+若有用户名，登录操作请参考 登录 。
+登录成功后，选择“产品服务>云原生>容器引擎 CCE”，进入“集群管理>集群列表”页面。
+（可选）“集群列表”页面会显示所有已创建的 CCE 集群名称/ID、状态、版本等信息，并且用户可以通过集群名称进行搜索集群的操作。
+（可选）选择区域，请根据实际需求进行选择切换。容器引擎 CCE 服务目前支持华北—北京、华北—保定、华南-广州、华东-苏州、中国香港等区域。
+点击“创建集群”，进入“选择模板”界面，根据模板介绍结合业务需求选择模板。
+默认单一区域下集群配额为20个，每个集群内节点配额为200个。
+如有需求，可以提 工单 提升配额。
+点击“确认”，根据集群创建导航并结合业务需求配置。
+付费及地域
+基础配置
+网络配置
+容器网络为独立的地址空间，须与节点网络、节点子网、其他集群的容器网络相互独立。
+节点配置
+用户可以选择“新建节点”。
+选择后点击添加节点，弹出“添加节点”对话框。
+注意：在实例配置部分，若该节点想使用GPU虚拟化功能，配置时请参考隔离性最优型对应的GPU虚拟化适配表。为确保任务能够顺利创建，请根据适配表选择合适的实例，否则创建任务时识别不到不适配的GPU。
+服务器配置
+3.2 安装必要组件：
+导航路径： 产品服务->云原生->容器引擎 CCE->集群管理->集群列表->目标集群->组件管理->云原生 AI
+您需要在 【组件管理->云原生 AI】 中安装 CCE GPU Manager 、 CCE Deep Learning Frameworks Operator 和 CCE AI Job Scheduler 组件。
+3.2.1 CCE GPU Manager组件：
+组件参数说明：
+参数
+可选值
+必填
+说明
+组件类型
+隔离性最优型
+是
+请注意对应的 GPU 虚拟化适配表。
+GPU 显存共享单位
+GiB
+是
+GPU 显存切分的最小单位，目前仅支持 GiB 。
+精细化调度
+开启 / 关闭
+否
+关闭后，资源上报不区分具体 GPU 型号；开启后，创建队列和任务时均支持选择具体 GPU 型号。
+3.2.2 CCE Deep Learning Frameworks Operator和CCE AI Job Scheduler 组件
+进入组件管理部分安装即可
+3.3 节点开启显存共享步骤：
+登录 百度智能云官网 ，并进入管理控制台。
+选择“产品服务 > 云原生 > 容器引擎 CCE”，进入 集群管理 > 集群列表 。
+在集群列表页面中，单击目标集群名称进入集群管理页面。
+选择页面左侧 节点管理 > Worker ，进入节点列表页面。
+在节点列表中，选择需要设置显存共享的 GPU 节点，单击 开启显存共享 。
+打开显存共享开关后单击 确定 ，完成设置显存共享。
+3.4 批量打开节点的GPU虚拟化功能
+方法一： 批量针对 已有节点 添加虚拟化节点标签
+登录 百度智能云官网 ，并进入管理控制台。
+选择“产品服务 > 云原生 > 容器引擎 CCE”，进入 集群管理 > 集群列表 。
+在集群列表页面中，单击目标集群名称进入集群管理页面。
+选择页面左侧 节点管理 > Worker ，进入节点列表页面。
+点击 标签与污点管理 进入
+点击 编辑标签 ，输入标签键和值，点击 确定
+Plain Text
+复制
+1 标签键：cce.baidubce.com/gpu-share-device-plugin
+2 值：enable
+方法二 ：使用节点组默认添加节点标签
+登录 百度智能云官网 ，并进入管理控制台。
+选择“产品服务 > 云原生 > 容器引擎 CCE”，进入 集群管理 > 集群列表 。
+在集群列表页面中，单击目标集群名称进入集群管理页面。
+选择页面左侧 节点管理 > 节点组 ，进入节点组页面。
+点击 【创建节点组】 。
+填写节点组基本配置。
+参数
+必填
+说明
+节点组名称
+是
+自定义填写，支持大小写字母、数字、中文以及 - _ / . ，必须以字母开头，长度为 1 - 65。
+VPC 网络
+是
+选择集群所属的 VPC 网络。
+节点配置
+是
+配置可用区、节点子网、实例规格等信息。后续扩容节点组将以此配置作为创建节点的模板。创建节点时填写的节点数量即初始设置的期望节点数。
+自动伸缩
+否
+启用后，系统会根据节点配置和自动伸缩配置，在符合扩容条件时自动扩容，并自动计算节点费用、生成订单。扩容完成后，可自行查看节点和订单信息。
+高级设置
+否
+支持对扩缩容策略、 kubelet 数据目录、容器数据目录、部署前执行脚本、部署后执行脚本、自定义 kubelet 参数、封锁节点（ cordon ）、资源标签、K8S 标签、污点设置（ Taints ）、注释（ Annotations ）等参数进行设置。
+配置 K8S 标签 时，请填写以下内容：
+Text
+复制
+1 标签键：cce.baidubce.com/gpu-share-device-plugin
+2 值：enable
+3.5 获得RBAC授权
+导航路径：请根据 配置 IAM 预置权限策略 与 配置预置 RBAC 权限策略 的指引进入对应授权页面。
+注意： 若您是子用户，需先获得主账号或具有管理员权限的子用户授予的 RBAC 权限后，才能新建任务；若不是子用户，则无需执行本步骤。
+获得IAM授权。子用户需要先在IAM中至少被授予CCE的只读权限，详细的授权流程请参考 配置IAM预置权限策略
+获得RBAC授权。详细的授权流程请参考 配置预置RBAC权限策略
+4. GPU 资源描述
+4.1 GPU卡型号和资源名称
+正确指定 GPU 卡型号对应的资源名称是使用 GPU虚拟化的隔离性最优型 的关键，在创建任务前，了解GPU资源配置和适配才可以正确的创建任务。若需指定 GPU 卡算力资源或显存资源，请在资源名称后加上“_core”或“_memory”。
+以下是常见 GPU 卡型号及其对应的资源名称：
+GPU卡型号
+资源名称
+NVIDIA V100 16GB
+baidu.com/v100_16g_cgpu
+NVIDIA V100 32GB
+baidu.com/v100_32g_cgpu
+NVIDIA T4
+baidu.com/t4_16g_cgpu
+NVIDIA A100 80GB
+baidu.com/a100_80g_cgpu
+NVIDIA A100 40GB
+baidu.com/a100_40g_cgpu
+NVIDIA A800 80GB
+baidu.com/a800_80g_cgpu
+NVIDIA A30
+baidu.com/a30_24g_cgpu
+NVIDIA A10
+baidu.com/a10_24g_cgpu
+NVIDIA RTX3090
+baidu.com/rtx_3090_cgpu
+NVIDIA RTX4090
+baidu.com/rtx_4090_cgpu
+NVIDIA H800
+baidu.com/h800_80g_cgpu
+NVIDIA L20
+baidu.com/l20_cgpu
+NVIDIA H20 96GB
+baidu.com/h20_96g_cgpu
+NVIDIA H20 141GB
+baidu.com/h20_141g_cgpu
+NVIDIA H20z
+baidu.com/h20z_141g_cgpu
+4.2 资源描述
+参数（资源名称）
+类型
+单位
+必填
+说明
+baidu.com/xxx_xxx_cgpu
+int64
+1
+否
+GPU 卡数量。共享场景下请填写 1 ；单容器多卡场景下表示申请的 GPU 共享卡个数。
+baidu.com/xxx_xxx_cgpu_core
+int64
+5%
+否
+GPU 卡算力资源，最小单位为 5% 。
+baidu.com/xxx_xxx_cgpu_memory
+int64
+GiB
+否
+GPU 卡显存资源。
+baidu.com/xxx_xxx_cgpu_memory_percent
+int64
+1%
+否
+按百分比申请 GPU 卡显存，最小单位为 1% 。
+5. 创建任务
+用户可通过 CCE控制台 创建任务/工作负载或者 YAML 创建任务/工作负载，可根据您的需求选择不同的方式创建。创建的细节如下文所示。
+注意： 共享 GPU 场景下的镜像构建注意事项，请参考第 6 部分。
+5.1. 在控制台创建任务
+操作步骤(可参考 云原生AI任务管理 )
+登录 百度智能云官网 ，并进入管理控制台。
+选择“产品服务 > 云原生 > 容器引擎 CCE”，单击进入容器引擎管理控制台。
+单击左侧导航栏中的 集群管理 > 集群列表 。
+在集群列表页面中，单击目标集群名称进入集群管理页面。
+在集群管理页面单击 云原生AI > 任务管理 。
+在任务管理页面单击 新建任务 。
+在新建任务页面中，完成任务基本信息配置：
+配置任务基本信息。
+参数
+必填
+说明
+任务名称
+是
+自定义任务名称，支持大小写字母、数字以及 - _ / . ，必须以中文或字母开头，长度为 1 - 65。
+命名空间
+是
+选择新建任务所属的命名空间。
+选择队列
+是
+选择新建任务关联的队列。
+任务优先级
+否
+选择任务对应的优先级。
+允许超发
+否
+开启后可使用任务抢占超发能力，需先安装 CCE AI Job Scheduler 组件并升级到 1.4.0 及以上版本。
+延迟容忍
+否
+开启后，系统将优先把该任务或工作负载调度到集群碎片资源。
+配置代码信息。
+参数
+必填
+说明
+代码配置类型
+否
+指定代码配置方式，目前支持 【BOS 文件】 、 【本地文件上传】 与 【暂不配置】 。
+执行命令
+否
+指定代码执行命令。
+9.完成数据相关信息配置：
+设置数据源：当前同时支持数据集和持久卷声明。选择数据集时列出所有可用的数据集，选择后会同时选择与数据集同名的持久卷声明；使用持久卷声明时直接选择即可。
+10.点击“下一步”，进入容器相关配置。
+配置任务类型信息。
+参数
+必填
+说明
+选择框架
+是
+选择 【TensorFlow】 。
+训练方式
+是
+指定为 【单机】 或 【分布式】 。
+选择角色
+是
+训练方式为 【单机】 时，仅可选择 【Worker】 ；训练方式为 【分布式】 时，还可选择 【PS】 、 【Chief】 、 【Evaluator】 。
+配置容器组信息，必要时可同时完成高级设置。
+参数
+必填
+说明
+期望 Pod 数
+是
+指定容器组的 Pod 数量。
+重启策略
+是
+可选 【失败重启】 或 【从不重启】 。
+镜像地址
+是
+指定容器镜像拉取地址，也可通过 【选择镜像】 选择所需镜像。共享 GPU 场景下的镜像构建注意事项见第 6 部分。
+镜像版本
+否
+指定镜像版本；若不指定，默认拉取 latest 。
+容器配额
+是
+指定容器的 CPU、内存、GPU 资源信息。您可在此处选择 GPU 类型为独占或共享。
+5.1.1 单卡/多卡独占
+当您指定GPU类型为独占GPU时，若希望任务使用整张GPU卡资源，操作步骤如下：
+选择 GPU 卡型号。
+输入 GPU 卡数量，范围为 [1~当前集群中单节点所含 GPU 卡最大数量]。
+若希望任务仅使用CPU和内存资源，无需使用GPU资源，操作步骤如下：
+GPU卡型号保持为空，仅输入所需CPU和内存资源量。
+5.1.2 单卡共享（不进行算力隔离，仅显存隔离）
+当您指定GPU类型为共享GPU时，若希望任务只进行显存隔离，算力无需隔离，操作步骤如下：
+选择 GPU 卡型号。
+算力开关关闭。
+输入所需 GPU 显存，范围为 [1~所选 GPU 卡显存大小]。
+5.1.3 单卡共享（显存隔离和算力隔离）
+当您指定GPU类型为共享GPU时，若希望任务同时进行显存隔离和算力隔离，操作步骤如下：
+选择GPU卡型号。
+打开算力开关，输入所需算力值百分比，百分比大小应为[5~100正整数]。
+再输入所需GPU显存，显存大小应为正整数，范围为[1~所选GPU卡显存大小]。
+配置任务高级信息。
+参数
+必填
+说明
+最大训练时长
+否
+指定允许的最大训练时长；若不指定，则表示不限制时间。
+私有仓库凭证
+否
+若需要使用私有镜像仓库，请在此处添加对应镜像仓库的访问凭证。
+Tensorboard
+否
+若需要任务可视化，可开启该功能；开启后需指定 服务类型 与 训练日志读取路径 。
+K8S 标签
+否
+指定任务对应的 K8S Label。
+注释
+否
+指定任务对应的 Annotation。
+点击“ 完成 ”按钮，完成任务的新建。
+5.2. 在控制台创建工作负载
+若您通过CCE控制台创建工作负载（操作步骤可参考工作负载），您可在工作负载的容器配置中指定GPU类型为独占或共享。独占和共享的资源输入限制和上文中AI任务的创建一致。
+5.3. 使用 YAML 创建任务/工作负载
+可参考 云原生 AI 任务管理 与 工作负载 。
+导航路径： 产品服务->云原生->容器引擎 CCE->集群管理->集群列表->目标集群
+在使用 YAML 创建任务或工作负载前，请先获取目标集群凭证，并确保对目标命名空间具备相应创建权限。您可在 YAML 配置中指定所需 GPU 卡资源为独占或共享，示例如下。
+备注：
+如使用Yaml的方式创建任务，调度器必须指定 schedulerName: volcano
+GPU显存资源必须申请，且 baidu.com/v100_32g_cgpu_memory 和 baidu.com/v100_32g_cgpu_memory_percent只能填写一个，不可同时填写
+卡的资源名称根据第四部分资源描述填写，不同卡型号对应不同的资源名称。
+5.3.1 单卡独占
+YAML
+复制
+1 resources:
+2 requests:
+3 baidu.com/v100_32g_cgpu: 1 # 1 卡
+4 cpu: "4"
+5 memory: 60Gi
+6 limits:
+7 baidu.com/v100_32g_cgpu: 1 # limit 与 request 必须一致
+8 cpu: "4"
+9 memory: 60Gi
+5.3.2 多卡独占
+YAML
+复制
+1 resources:
+2 requests:
+3 baidu.com/v100_32g_cgpu: 2 # 2 卡
+4 cpu: "4"
+5 memory: 60Gi
+6 limits:
+7 baidu.com/v100_32g_cgpu: 2 # limit 与 request 必须一致
+8 cpu: "4"
+9 memory: 60Gi
+5.3.3 单卡共享（不进行算力隔离，仅显存隔离）
+YAML
+复制
+1 resources:
+2 requests:
+3 baidu.com/v100_32g_cgpu_memory: 10 # 10 GiB，可根据业务需求调整
+4 cpu: "4"
+5 memory: 60Gi
+6 limits:
+7 baidu.com/v100_32g_cgpu_memory: 10
+8 cpu: "4"
+9 memory: 60Gi
+5.3.4 单卡共享（显存隔离和算力隔离）
+YAML
+复制
+1 resources:
+2 requests:
+3 baidu.com/v100_32g_cgpu_core: 50 # 50%，即 0.5 卡算力，可根据业务需求调整
+4 baidu.com/v100_32g_cgpu_memory: 10 # 10 GiB，可根据业务需求调整
+5 cpu: "4"
+6 memory: 60Gi
+7 limits:
+8 baidu.com/v100_32g_cgpu_core: 50
+9 baidu.com/v100_32g_cgpu_memory: 10
+10 cpu: "4"
+11 memory: 60Gi
+5.3.5 单容器多卡能力（GPU 显存 / 算力同时隔离与仅显存隔离）
+通过指定资源描述符使用sGPU的单容器多卡能力，分为GPU显存/算力同时隔离以及仅隔离显存的场景。
+GPU显存/算力同时隔离
+单张共享卡的资源：
+每张 GPU卡的算力资源：baidu.com/xxx_xxx_cgpu_core/baidu.com/xxx_xxx_cgpu
+每张 GPU卡的显存资源：baidu.com/xxx_xxx_cgpu_memory/baidu.com/xxx_xxx_cgpu
+资源描述示例，如下示例代表：该Pod共申请50%的算力，以及10GiB的显存，2张GPU共享卡。所以每张GPU共享卡的资源为 25%的算力以及5GiB显存。
+YAML
+复制
+1 resources:
+2 limits:
+3 baidu.com/a10_24g_cgpu: "2"
+4 baidu.com/a10_24g_cgpu_core: "50"
+5 baidu.com/a10_24g_cgpu_memory: "10"
+GPU显存隔离，算力共享
+单张共享卡的资源：
+每张 GPU卡的算力资源：与其他容器共享100%的算力。
+每张 GPU卡的显存资源：baidu.com/xxx_xxx_cgpu_memory/baidu.com/xxx_xxx_cgpu
+资源描述示例，如下示例代表：该Pod共申请10GiB的显存，2张GPU共享卡。所以每张GPU共享卡的资源为 共享100%的算力以及5GiB显存。
+YAML
+复制
+1 resources:
+2 limits:
+3 baidu.com/a10_24g_cgpu: "2"
+4 baidu.com/a10_24g_cgpu_memory: "10"
+使用限制
+单卡的显存 / 算力必须为正整数。即算力（ baidu.com/xxx_xxx_cgpu_core / baidu.com/xxx_xxx_cgpu ）与显存（ baidu.com/xxx_xxx_cgpu_memory / baidu.com/xxx_xxx_cgpu ）均需为正整数。
+单卡的显存 / 算力需大于等于对应资源的最小单位。
+如果没有申请 _cgpu_memory 或 _cgpu_memory_percent ，则不允许申请 _cgpu_core 。
+显存隔离最小单位为 1 GiB 。
+算力隔离最小单位为 5% 。
+6. 共享GPU场景下的镜像构建注意事项
+在共享GPU场景下，您在创建任务选择镜像时，需要注意该镜像的环境变量。
+以下环境变量会由 GPU Manager的组件进行注入，请不要添加到镜像的环境变量里面：
+环境变量
+说明
+NVIDIA_VISIBLE_DEVICES
+可见 GPU 设备列表，由调度器分配
+NVIDIA_VISIBLE_GPUS_SLOT
+可见 GPU 设备插槽，由调度器分配
+NVIDIA_VISIBLE_GPUS_UUID
+UUID 形式的可见 GPU 设备列表，由调度器分配
+LD_LIBRARY_PATH
+不推荐设置 LD_LIBRARY_PATH 环境变量，如果非要设置，需要把 /usr/lib64 目录也按 LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH 形式添加进去
+CUDA_MPS_ACTIVE_THREAD_PERCENTAGE
+MPS 算力隔离设置，由调度器分配
+CUDA_MPS_LOG_DIRECTORY
+MPS 相关日志地址
+CUDA_MPS_PIPE_DIRECTORY
+和 MPS SERVER 通信的地址
+CGPUX_XXX
+以 CGPU 开头的环境变量，用于运行显存&算力隔离功能，比如 CGPU0_PRIORITY，CGPU0_SHAREMODE
+CGPU_COUNT
+设备数量
+SGPU_DISABLE
+使用隔离最优型时，表示是否使用虚拟化的方式使用 GPU
+构建镜像时，请不要直接将集群中运行的 GPU 容器保存为镜像使用，此种方式保存的镜像会包含GPU Manager组件注入的环境变量，造成虚拟化功能不符合预期或者不可用。
+7. (可选）验证GPU虚拟化的隔离效果
+您在完成以上操作后，若您想验证被共享的GPU是否按照所设置的隔离参数运行，可通过以下步骤查看。
+登录 百度智能云官网 ，并进入管理控制台。
+选择“产品服务 > 云原生 > 容器引擎 CCE”，单击进入容器引擎管理控制台。
+单击左侧导航栏中的 集群管理 > 集群列表。
+在集群列表页面中，单击目标集群名称进入集群管理页面。
+在集群管理页面单击 工作负载>容器组 。
+单击您要查看的 Pod名称
+点击 WebSSH ,指令类型选择 /bin/sh ,点击 连接
+输入命令行：nvidia-smi，按下回车键
+参数
+说明
+GPU Name
+列出了服务器上的所有GPU。
+Memory-Usage
+显示了每个GPU的内存使用情况。
+GPU-Util
+显示了每个GPU的利用率。
+Processes
+显示了正在使用GPU的进程。
+8. 关闭显存共享
+1.关闭显存共享功能的限制条件
+已开启显存共享功能的节点需要关闭显存共享功能时，系统会验证当前节点上是否有正在运行的显存共享任务，需等该节点所有显存共享任务都运行完成后才能够关闭显存共享功能，否则可能导致显存共享任务中断或任务结束时无法正常回收资源，影响节点上的后续任务。
+您可以通过2、3提供的命令查看开启了显存共享的节点和查看该节点上显存共享任务的情况。
+2.查询开启显存共享的节点
+Plain Text
+复制
+1 kubectl get nodes -l cce.baidubce.com/gpu-share-device-plugin=enable
+该命令会列出开启了显存共享功能的所有节点，这些节点上都有标签cce.baidubce.com/gpu-share-device-plugin:enable。
+3.查询运行显存共享任务的Pods
+Plain Text
+复制
+1 kubectl get pods --all-namespaces -o json | jq -r '.items[] | select(.status.phase=="Running") | select(.spec.containers[].resources.limits // empty | keys[] // empty | test("baidu.com/.*(_core|_memory|_memory_percent)$")) | "\(.metadata.name) \(.spec.nodeName)"' | sort | uniq
+该命令会列出所有在运行状态且使用了显存共享功能的 Pods，以及它们所在的节点。这些节点都无法马上关闭显存共享功能，需要等这些Pods结束以后才能关闭节点显存共享功能。
+4.使用label命令修改节点标签的风险
+除控制台方式外，可以使用kubectl label nodes命令来修改节点标签为cce.baidubce.com/gpu-share-device-plugin:disable，关闭节点的显存共享功能，修改前请关注以下风险：
+业务中断：修改节点标签之后会触发非共享场景的环境安装，导致正在运行的显存共享任务中断或者结束时无法正常回收资源，影响节点上的后续任务。
+调度失败：修改标签之后，调度器可以向该节点调度非共享类型的任务，可能存在单机同时运行两种类型的任务，会有错卡，共享显存功能异常等问题。
+为了避免这些风险，请始终确保集群中的节点标签正确地反映节点的能力，并且只有在确定节点上没有正在运行的显存共享任务时，再关闭节点显存共享功能。
+评价此篇文章
+有帮助 没帮助
+上一篇
+部署 TensorFlow Serving 推理服务
+下一篇
+部署基于vLLM或SGLang的Qwen3-32B单机推理服务
+文档 助手 文档 反馈
+关于智能云
+百度智能云2.0
+云智技术论坛
+行业白皮书
+智能云公告
+最新资讯
+客户案例
+服务案例
+方案手册
+产品手册
+热门产品
+云服务器
+对象存储
+数据可视化
+文字识别
+语音识别
+图像识别
+域名服务
+BML全功能AI开发平台
+曦灵·数字人直播平台
+内容分发网络CDN
+负载均衡
+智能解决方案
+智慧城市
+智能制造
+智慧能源
+智慧水务
+智慧金融
+智慧媒体
+智慧电信
+智慧教育
+企业上云
+快速入口
+控制台
+备案帮助
+产品促销
+企业服务
+云市场
+合作伙伴中心
+支持计划
+专家服务
+帮助文档
+售前服务咨询
+支持热线（400-920-8999）
+技术工单
+建议反馈
+违规举报
+关于百度智能云
+云智一体2.0
+AI体验中心
+最新资讯
+产品动态
+市场活动
+客户案例
+行业解读
+公告通知
+联系我们
+服务与支持
+文档中心
+入门指南
+视频中心
+健康看板
+企业支持计划
+专家服务
+重大保障服务
+自助服务
+智能助手
+账户管理
+管理控制台
+实名认证
+域名管理
+备案管理
+个人中心
+财务与订单
+发票申请
+消息中心
+我的工单
+快速入口
+成为合作伙伴
+云市场
+最新活动
+企业服务
+开发者社区
+SDK中心
+API平台
+开发者沙龙
+飞桨大赛
+实用工具
+短网址
+域名信息查询
+SSL证书
+文字识别
+语音识别
+图片识别
+卡证识别
+文档翻译
+图片翻译
+售前咨询热线
+400-920-8999转1
+售前在线咨询
+售后智能助手
+技术工单
+违规举报
+头部
+7*24小时服务
+企业支持计划
+电子化备案
+建议反馈
+热门推荐
+云服务器
+云磁盘
+商标注册
+文字识别
+弹性公网IP
+海外CDN
+数据传输服务
+内容分发网络
+人脸与人体识别
+弹性裸金属服务器
+SSL证书
+域名服务
+容器引擎
+专线接入
+音视频直播
+智能推荐引擎
+GPU云服务器
+Elasticsearch
+云数据库HBase
+爱速搭低代码平台
+智能边缘
+私有网络
+应用引擎
+文件存储
+智能云解析
+MapReduce
+简单消息服务
+轻量应用服务器
+智能视联网平台
+云数据库GaiaDB-X
+日志服务
+消息服务
+负载均衡
+对象存储
+云虚拟主机
+数据仓库Palo
+容器镜像服务
+云数据库DocDB
+超级链BaaS平台
+云原生微服务应用平台
+解决方案
+智慧城市
+智慧金融
+智能制造
+智慧能源
+智慧媒体
+智慧水务
+智能图云
+企业上云
+区块链
+物联网
+热门搜索
+数字人
+云手机
+智能创作
+数据分析
+边缘计算
+域名解析
+数据可视化
+自然语言处理
+数据采集
+虚拟主机
+快速链接
+百度搜索
+百度大脑
+百度VR
+百度AI市场
+百度统计
+百度指数
+百度云加速
+百度阿波罗
+百度地图慧眼
+百度翻译开放平台
+百度营销
+百度如流
+百度安全
+百度短网址
+百度有驾
+百度联盟
+百度超级链
+百度数据众包
+百度网盘企业版
+百度搜索资源平台
