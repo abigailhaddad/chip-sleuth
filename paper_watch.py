@@ -2,8 +2,8 @@
 
 Usage: python3 paper_watch.py
 
-Tracks every paper in reports/arxiv/papers.csv plus reports/arxiv/watch.txt (a few dozen pages,
-15 seconds apart). Compares the newest version with version 1 the first time, then with the last
+Tracks every paper in reports/arxiv/papers.csv, every candidate already read (seen.txt, so that a paper whose
+newest version has no name is still compared with its first) and reports/arxiv/watch.txt, 15 seconds apart. Compares the newest version with version 1 the first time, then with the last
 version seen. Keeps reports/arxiv/removed.csv and removed.md (date of the first version without the name,
 title, authors, affiliations as printed) and prints new losses.
 """
@@ -15,7 +15,8 @@ import re
 import arxiv
 
 # Real names count here too: the point is what disappeared between versions.
-ANY = re.compile(r"\b(L20[ABCDXYZ]|B30Z|B20Z|H20[DZ]|GB200|GB300|B200|B300|CF-NG-[A-Z0-9-]+)\b")
+ANY = re.compile(r"\b(L20[ABCDXYZ]|B30Z|B20Z|H20[DGZ]|M403|GB200|GB300|B200|B300|H200|H800|H100|CF-NG-[A-Z0-9-]+)\b")
+RULES = 2  # raise this when ANY changes: every paper is then compared from version 1 again
 
 
 def names(pid):
@@ -81,8 +82,9 @@ def main():
     csv_path, extra = arxiv.OUT / "papers.csv", arxiv.OUT / "watch.txt"
     if csv_path.exists():
         ids |= {r["id"] for r in csv.DictReader(open(csv_path))}
-    if extra.exists():
-        ids |= set(extra.read_text().split())
+    for more in (extra, arxiv.OUT / "seen.txt"):
+        if more.exists():
+            ids |= set(re.findall(r"^\d{4}\.\d{4,5}", more.read_text(), re.M))
     state_path, table_path = arxiv.OUT / "versions.json", arxiv.OUT / "removed.csv"
     state = json.loads(state_path.read_text()) if state_path.exists() else {}
     table = {r["id"]: r for r in csv.DictReader(open(table_path))} if table_path.exists() else {}
@@ -93,7 +95,7 @@ def main():
         if not dates:
             continue
         latest, old = max(dates), state.get(pid)
-        if old and old["version"] == latest:
+        if old and old["version"] == latest and old.get("rules") == RULES:
             continue
         got = read(pid, latest)
         if got[0] is None:
@@ -105,7 +107,7 @@ def main():
                 losses.append(f"- `arxiv.org/abs/{pid}`: {row['names_dropped']} gone as of "
                               f"{row['dropped_in']}, {row['dropped_dated']}: {row['title']}")
                 write_table(sorted(table.values(), key=lambda r: r["dropped_dated"]))
-        state[pid] = {"version": latest, "names": got[0]}
+        state[pid] = {"version": latest, "names": got[0], "rules": RULES}
         state_path.write_text(json.dumps(state, indent=1, sort_keys=True))
     print(len(ids), "papers tracked;", len(losses), "newly lost a name")
     print("\n".join(losses))

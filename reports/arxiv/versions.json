@@ -3,206 +3,341 @@
   "names": [
    "L20Y"
   ],
+  "rules": 2,
   "version": 2
+ },
+ "2503.00165": {
+  "names": [
+   "L20A"
+  ],
+  "rules": 2,
+  "version": 1
+ },
+ "2503.13109": {
+  "names": [
+   "L20Y"
+  ],
+  "rules": 2,
+  "version": 1
  },
  "2503.22480": {
   "names": [
    "L20Z"
   ],
+  "rules": 2,
   "version": 6
  },
  "2505.19100": {
   "names": [
    "L20Z"
   ],
+  "rules": 2,
   "version": 1
  },
  "2506.07136": {
   "names": [
    "L20X"
   ],
+  "rules": 2,
   "version": 2
  },
  "2506.12708": {
-  "names": [],
+  "names": [
+   "H100",
+   "H800"
+  ],
+  "rules": 2,
   "version": 3
  },
  "2508.02520": {
   "names": [],
+  "rules": 2,
   "version": 6
  },
  "2508.12393": {
   "names": [
    "L20Z"
   ],
+  "rules": 2,
   "version": 3
  },
  "2512.04677": {
-  "names": [],
+  "names": [
+   "H100"
+  ],
+  "rules": 2,
   "version": 6
  },
  "2512.06769": {
   "names": [
    "L20Z"
   ],
+  "rules": 2,
   "version": 1
  },
  "2601.12066": {
   "names": [
+   "H100",
    "L20X"
   ],
+  "rules": 2,
   "version": 4
  },
  "2601.19918": {
   "names": [
    "L20X"
   ],
+  "rules": 2,
   "version": 2
  },
  "2603.12772": {
   "names": [
    "H20Z"
   ],
+  "rules": 2,
   "version": 1
  },
  "2603.28458": {
   "names": [
+   "H200",
    "L20Z"
   ],
+  "rules": 2,
   "version": 5
  },
  "2604.00368": {
-  "names": [],
+  "names": [
+   "H800"
+  ],
+  "rules": 2,
   "version": 3
  },
  "2604.05854": {
   "names": [
    "L20X"
   ],
+  "rules": 2,
   "version": 1
  },
  "2604.23763": {
   "names": [
    "L20Y"
   ],
+  "rules": 2,
   "version": 2
  },
  "2605.06402": {
   "names": [
+   "H800",
    "L20A"
   ],
+  "rules": 2,
   "version": 1
  },
  "2605.08888": {
   "names": [
    "L20Z"
   ],
+  "rules": 2,
   "version": 2
  },
  "2605.12374": {
   "names": [],
+  "rules": 2,
   "version": 5
+ },
+ "2605.15250": {
+  "names": [
+   "H800"
+  ],
+  "rules": 2,
+  "version": 4
  },
  "2605.22446": {
   "names": [
    "H20D"
   ],
+  "rules": 2,
   "version": 1
+ },
+ "2605.26444": {
+  "names": [],
+  "rules": 2,
+  "version": 2
  },
  "2606.16808": {
   "names": [
    "L20X"
   ],
+  "rules": 2,
   "version": 1
+ },
+ "2607.21105": {
+  "names": [
+   "B20Z",
+   "H20Z"
+  ],
+  "rules": 2,
+  "version": 2
  },
  "2607.27081": {
   "names": [
    "H20D"
   ],
+  "rules": 2,
   "version": 1
  },
  "2608.01348": {
   "names": [
    "L20X"
   ],
+  "rules": 2,
   "version": 2
  },
  "2608.07014": {
   "names": [
    "L20X"
   ],
+  "rules": 2,
   "version": 1
+ },
+ "2608.09819": {
+  "names": [
+   "B300",
+   "H800",
+   "L20D"
+  ],
+  "rules": 2,
+  "version": 2
+ },
+ "2608.10949": {
+  "names": [
+   "L20X"
+  ],
+  "rules": 2,
+  "version": 1
+ },
+ "2608.11693": {
+  "names": [
+   "B200",
+   "B300",
+   "GB300",
+   "H200",
+   "L20Y"
+  ],
+  "rules": 2,
+  "version": 2
+ },
+ "2609.11752": {
+  "names": [
+   "L20Y"
+  ],
+  "rules": 2,
+  "version": 2
  },
  "2609.24337": {
   "names": [
    "L20X"
   ],
+  "rules": 2,
   "version": 2
  },
  "2609.26028": {
   "names": [
    "L20Y"
   ],
+  "rules": 2,
   "version": 1
  },
  "2609.32470": {
   "names": [
    "B20Z"
   ],
+  "rules": 2,
+  "version": 1
+ },
+ "2609.34538": {
+  "names": [
+   "L20X"
+  ],
+  "rules": 2,
+  "version": 1
+ },
+ "2609.39150": {
+  "names": [
+   "L20X"
+  ],
+  "rules": 2,
+  "version": 1
+ },
+ "2609.39436": {
+  "names": [
+   "L20X"
+  ],
+  "rules": 2,
   "version": 1
  },
  "2610.02368": {
   "names": [
    "B20Z"
   ],
+  "rules": 2,
   "version": 1
  },
  "2610.03374": {
   "names": [
    "H20Z"
   ],
+  "rules": 2,
   "version": 1
  },
  "2610.05010": {
   "names": [
    "L20Z"
   ],
+  "rules": 2,
   "version": 3
  },
  "2610.08327": {
   "names": [
    "L20X"
   ],
+  "rules": 2,
   "version": 4
  },
  "2610.14746": {
   "names": [
    "H20Z"
   ],
+  "rules": 2,
   "version": 1
  },
  "2610.15366": {
   "names": [
    "L20Z"
   ],
+  "rules": 2,
   "version": 1
  },
  "2610.15407": {
   "names": [
    "L20Y"
   ],
+  "rules": 2,
   "version": 1
  },
  "2610.16735": {
   "names": [
    "L20X"
   ],
+  "rules": 2,
   "version": 1
  },
  "2610.20665": {
   "names": [
    "L20Y"
   ],
+  "rules": 2,
   "version": 1
  },
  "2610.22276": {
@@ -210,144 +345,193 @@
    "B200",
    "L20D"
   ],
+  "rules": 2,
   "version": 2
  },
  "2610.31713": {
   "names": [
    "L20Z"
   ],
+  "rules": 2,
   "version": 1
  },
  "2610.34251": {
   "names": [
    "L20X"
   ],
+  "rules": 2,
   "version": 1
  },
  "2610.36801": {
   "names": [
    "L20X"
   ],
+  "rules": 2,
   "version": 2
  },
  "2610.37146": {
   "names": [
    "L20X"
   ],
+  "rules": 2,
   "version": 2
  },
  "2610.40453": {
   "names": [
    "L20X"
   ],
+  "rules": 2,
   "version": 1
+ },
+ "2611.00782": {
+  "names": [],
+  "rules": 2,
+  "version": 2
  },
  "2611.02791": {
   "names": [
    "L20Z"
   ],
+  "rules": 2,
   "version": 2
  },
  "2611.04222": {
   "names": [],
+  "rules": 2,
   "version": 2
  },
  "2611.11200": {
   "names": [
    "L20X"
   ],
+  "rules": 2,
   "version": 1
  },
  "2611.12956": {
   "names": [
    "B300"
   ],
+  "rules": 2,
   "version": 1
+ },
+ "2611.19649": {
+  "names": [
+   "L20X"
+  ],
+  "rules": 2,
+  "version": 2
  },
  "2611.30542": {
   "names": [],
+  "rules": 2,
   "version": 2
  },
  "2611.35833": {
   "names": [
+   "H800",
    "L20Y"
   ],
+  "rules": 2,
   "version": 1
  },
  "2611.37142": {
   "names": [
    "L20X"
   ],
+  "rules": 2,
   "version": 2
  },
  "2611.37846": {
   "names": [
    "L20X"
   ],
+  "rules": 2,
   "version": 1
  },
  "2611.38824": {
   "names": [
    "L20Z"
   ],
+  "rules": 2,
   "version": 1
  },
  "2611.40797": {
   "names": [
    "L20Y"
   ],
+  "rules": 2,
   "version": 1
  },
  "2612.02359": {
   "names": [
    "L20X"
   ],
+  "rules": 2,
   "version": 1
  },
  "2612.05871": {
   "names": [
    "L20X"
   ],
+  "rules": 2,
   "version": 2
  },
  "2612.06192": {
   "names": [
+   "H800",
    "L20X"
   ],
+  "rules": 2,
   "version": 1
  },
  "2612.06990": {
   "names": [
    "B300"
   ],
+  "rules": 2,
   "version": 2
  },
  "2612.15222": {
   "names": [
    "L20Y"
   ],
+  "rules": 2,
   "version": 2
  },
  "2612.16465": {
   "names": [],
+  "rules": 2,
   "version": 4
+ },
+ "2612.18884": {
+  "names": [],
+  "rules": 2,
+  "version": 1
+ },
+ "2612.20825": {
+  "names": [],
+  "rules": 2,
+  "version": 1
  },
  "2612.20948": {
   "names": [
    "L20X"
   ],
+  "rules": 2,
   "version": 1
  },
  "2612.24030": {
   "names": [
    "L20Z"
   ],
+  "rules": 2,
   "version": 1
  },
  "2612.25599": {
   "names": [
    "L20X"
   ],
+  "rules": 2,
   "version": 1
  },
  "2612.26017": {
@@ -355,12 +539,42 @@
    "B300",
    "L20X"
   ],
+  "rules": 2,
+  "version": 1
+ },
+ "2612.26568": {
+  "names": [
+   "H100"
+  ],
+  "rules": 2,
   "version": 1
  },
  "2612.29342": {
   "names": [
    "B20Z"
   ],
+  "rules": 2,
+  "version": 1
+ },
+ "2612.30585": {
+  "names": [
+   "L20X"
+  ],
+  "rules": 2,
+  "version": 1
+ },
+ "2612.31016": {
+  "names": [
+   "L20X"
+  ],
+  "rules": 2,
+  "version": 1
+ },
+ "2612.32891": {
+  "names": [
+   "L20X"
+  ],
+  "rules": 2,
   "version": 1
  }
 }
