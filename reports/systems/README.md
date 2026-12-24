@@ -1,32 +1,32 @@
 # Which system the chips run on
 
-GitHub issues whose text names the chip as the GPU and also prints the computer's Linux version. Some companies run their own version of Linux, and the version number shows it. This does not show who owns or rents a computer or where it is, and anyone can install some of these systems. The text is what each author posted, and nobody has checked their hardware. Ordinary names such as H200 are listed only when the system is one in [systems.yaml](../../systems.yaml), so their counts cannot be used as shares.
+GitHub issues whose text names the chip as the GPU and also prints the version of the Linux kernel, the core of the operating system. Some companies build their own kernel, and the version number shows it. The rest of the system can be something else, such as Ubuntu in a container. This does not show who owns or rents a computer or where it is, and anyone can install some of these systems. The text is what each author posted, and nobody has checked their hardware. Ordinary names such as H200 are listed only when the system is one in [systems.yaml](../../systems.yaml), so their counts cannot be used as shares.
 
 ## Alternate names
 
-| Name | Issues | System |
-|---|---|---|
-| B20Z (said to mean B200) | 1 | another system: 1 |
-| H20D (said to mean H200) | 1 | a version marked “jd”; whose it is has not been confirmed: 1 |
-| H20G (said to mean B300) | 3 | Anolis OS, a relative of Alibaba Cloud Linux: 3 |
-| H20Z (said to mean H200) | 4 | another system: 4 |
-| L20C (said to mean B200) | 1 | Alibaba Cloud Linux: 1 |
-| L20X (said to mean H200) | 18 | Alibaba Cloud Linux: 18 |
-| L20Y (said to mean H800) | 14 | Alibaba Cloud Linux: 14 |
-| L20Z (said to mean H100) | 6 | Alibaba Cloud Linux: 6 |
+| Name | Issues | Accounts | Kernel built for |
+|---|---|---|---|
+| B20Z (said to mean B200) | 1 | 1 | another system: 1 |
+| H20D (said to mean H200) | 1 | 1 | a version marked “jd”; whose it is has not been confirmed: 1 |
+| H20G (said to mean B300) | 3 | 1 | Anolis OS, a relative of Alibaba Cloud Linux: 3 |
+| H20Z (said to mean H200) | 4 | 3 | another system: 4 |
+| L20C (said to mean B200) | 1 | 1 | Alibaba Cloud Linux: 1 |
+| L20X (said to mean H200) | 18 | 13 | Alibaba Cloud Linux: 18 |
+| L20Y (said to mean H800) | 14 | 12 | Alibaba Cloud Linux: 14 |
+| L20Z (said to mean H100) | 6 | 6 | Alibaba Cloud Linux: 6 |
 
 ## Ordinary names, on the listed systems only
 
-| Name | Issues | System |
-|---|---|---|
-| H100 | 2 | Alibaba Cloud Linux: 1; Anolis OS, a relative of Alibaba Cloud Linux: 1 |
-| H200 | 7 | a version marked “jd”; whose it is has not been confirmed: 6; Anolis OS, a relative of Alibaba Cloud Linux: 1 |
-| B200 | 1 | a version marked “jd”; whose it is has not been confirmed: 1 |
-| B300 | 5 | TencentOS, Tencent's version of Linux: 3; Alibaba Cloud Linux: 2 |
+| Name | Issues | Accounts | Kernel built for |
+|---|---|---|---|
+| H100 | 2 | 2 | Alibaba Cloud Linux: 1; Anolis OS, a relative of Alibaba Cloud Linux: 1 |
+| H200 | 7 | 4 | a version marked “jd”; whose it is has not been confirmed: 6; Anolis OS, a relative of Alibaba Cloud Linux: 1 |
+| B200 | 1 | 1 | a version marked “jd”; whose it is has not been confirmed: 1 |
+| B300 | 5 | 4 | TencentOS, Tencent's version of Linux: 3; Alibaba Cloud Linux: 2 |
 
 ## Every issue
 
-| Date | Issue | Name | Linux version |
+| Date | Issue | Name | Kernel version |
 |---|---|---|---|
 | 2026-11-08 | [huggingface/accelerate 4511](https://github.com/huggingface/accelerate/issues/4511) | L20Y | 5.10.134-19.103.al8.x86\_64 |
 | 2026-10-25 | [vllm-project/vllm-omni 9349](https://github.com/vllm-project/vllm-omni/issues/9349) | L20X | 5.10.134-16.103.al8.x86\_64 |

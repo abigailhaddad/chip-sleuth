@@ -6,6 +6,7 @@ Writes reports/systems/posts.jsonl (only ever added to) and README.md. Exit 1 if
 """
 import collections
 import datetime as dt
+import hashlib
 import json
 import re
 import subprocess
@@ -62,6 +63,16 @@ def search(q):
     return items, got["total_count"]
 
 
+def account(login):
+    """A code for counting accounts without printing their names."""
+    return hashlib.sha256(login.lower().encode()).hexdigest()[:10]
+
+
+def note(name):
+    """What to add after a system's name, such as that anyone can install it."""
+    return next((m.get("note", "") for m in MARKS if m["name"] == name), "")
+
+
 def rows_from(items, today, first):
     for i in items:
         if found := read(i["body"]):
@@ -69,7 +80,7 @@ def rows_from(items, today, first):
             where = system(version)
             for chip, line in chips.items():
                 if chip in ALTERNATE or where != OTHER:
-                    yield {"url": i["html_url"], "created": i["created_at"][:10], "chip": chip, "version": version, "line": line, "seen": today, "first": first}
+                    yield {"url": i["html_url"], "created": i["created_at"][:10], "chip": chip, "version": version, "line": line, "seen": today, "first": first, "account": account(i["user"]["login"])}
 
 
 def load():
@@ -84,18 +95,18 @@ def tally(rows, chips):
 def page(rows):
     md = lambda s: re.sub(r"([\\`*_\[\]<>|#~])", r"\\\1", s)
     out = ["# Which system the chips run on",
-           "GitHub issues whose text names the chip as the GPU and also prints the computer's Linux version. Some companies run their own version of Linux, and the version number shows it. "
+           "GitHub issues whose text names the chip as the GPU and also prints the version of the Linux kernel, the core of the operating system. Some companies build their own kernel, and the version number shows it. The rest of the system can be something else, such as Ubuntu in a container. "
            "This does not show who owns or rents a computer or where it is, and anyone can install some of these systems. The text is what each author posted, and nobody has checked their hardware. "
            "Ordinary names such as H200 are listed only when the system is one in [systems.yaml](../../systems.yaml), so their counts cannot be used as shares."]
     for title, names in (("Alternate names", ALTERNATE), ("Ordinary names, on the listed systems only", REAL)):
         out.append(f"## {title}")
-        table = ["| Name | Issues | System |", "|---|---|---|"]
+        table = ["| Name | Issues | Accounts | Kernel built for |", "|---|---|---|---|"]
         for n in names:
             if t := tally(rows, [n]):
-                table.append(f"| {n}{f' (said to mean {chipnames.MAPPING[n]})' if n in chipnames.MAPPING else ''} | {sum(t.values())} | {'; '.join(f'{k}: {v}' for k, v in t.most_common())} |")
+                table.append(f"| {n}{f' (said to mean {chipnames.MAPPING[n]})' if n in chipnames.MAPPING else ''} | {sum(t.values())} | {len({r['account'] for r in rows if r['chip'] == n})} | {'; '.join(f'{k}: {v}' for k, v in t.most_common())} |")
         out.append("\n".join(table))
     out.append("## Every issue")
-    out.append("\n".join(["| Date | Issue | Name | Linux version |", "|---|---|---|---|"] + [
+    out.append("\n".join(["| Date | Issue | Name | Kernel version |", "|---|---|---|---|"] + [
         f"| {r['created']} | [{md(r['url'][19:].replace('/issues/', ' '))}]({r['url']}) | {r['chip']} | {md(r['version'])} |" for r in sorted(rows, key=lambda r: (r["created"], r["url"], r["chip"]), reverse=True)]))
     return "\n\n".join(out) + "\n"
 

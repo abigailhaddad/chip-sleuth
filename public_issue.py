@@ -273,7 +273,7 @@ def ran_on(names, lo, hi):
     out = []
     if count and count.most_common(1)[0][0] != systems.OTHER and (total := sum(count.values())) >= 5:
         where, k = count.most_common(1)[0]
-        out.append(t["all" if k == total else "most"].format(n=total, k=k, names=listed({r["chip"] for r in some}, " or "), system=where) + f" {anchor(evidence.REPO_FILES + 'reports/systems/README.md', t['link'])}.")
+        out.append(t["all" if k == total else "most"].format(n=total, k=k, accounts=len({r["account"] for r in some}), names=listed({r["chip"] for r in some}, " or "), system=where + systems.note(where)) + f" {anchor(evidence.REPO_FILES + 'reports/systems/README.md', t['link'])}.")
     new = {r["url"]: r for r in rows if str(lo) <= r["created"] <= str(hi) and systems.system(r["version"]) != systems.OTHER}
     return out + [t["new"].format(link=anchor(u, short(u)), name=r["chip"], system=systems.system(r["version"])) for u, r in list(new.items())[:SHOWN]]
 

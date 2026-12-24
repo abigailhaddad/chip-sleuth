@@ -128,14 +128,16 @@ tests["system read"] = systems.read(ENV)[1] == "5.10.134-16.103.al8.x86_64" and 
 tests["system read from a device list"] = bool(systems.read("- Platform: Linux-5.10.134-16.3.al8.x86_64-x86_64-with-glibc2.35\n- CUDA device(s): NVIDIA L20Z, NVIDIA L20Z"))
 tests["no system, no count"] = systems.read("GPU 0: NVIDIA L20X") is None and systems.read("Platform: Linux-5.10.134-16.3.al8.x86_64") is None
 tests["other systems"] = [systems.system(v) for v in ("5.15.0-124-generic", "5.10.0-1.oe.jd_702.x86_64", "6.6.98-40.4.tl4.x86_64")] == [systems.OTHER, next(m["name"] for m in systems.MARKS if "jd" in m["mark"]), next(m["name"] for m in systems.MARKS if "tl4" in m["mark"])]
-fake = [{"url": f"https://github.com/a/b/issues/{n}", "created": "2026-12-01", "chip": "L20X", "version": "5.10.134-1.al8.x86_64"} for n in range(6)]
+fake = [{"url": f"https://github.com/a/b/issues/{n}", "created": "2026-12-01", "chip": "L20X", "version": "5.10.134-1.al8.x86_64", "account": f"a{n // 2}"} for n in range(6)]
 real_load, systems.load = systems.load, lambda: fake
 all_same = pi.ran_on(["L20X"], lo, hi)
 fake[0]["version"] = "5.15.0-1-generic"
 mixed = pi.ran_on(["L20X"], lo, hi)
 fake[1]["created"] = "2026-12-15"
-tests["systems: all, most, new, none"] = "All 6 ran" in all_same[0] and "5 of them ran" in mixed[0] and len(mixed) == 1 and len(pi.ran_on(["L20X"], lo, hi)) == 2 and pi.ran_on(["H200"], lo, dt.date(2026, 12, 14)) == []
+tests["systems: all, most, new, none"] = "from 3 accounts" in all_same[0] and "All 6 kernels are builds of Alibaba Cloud Linux, which anyone can install." in all_same[0] and "5 of the kernels are" in mixed[0] and len(mixed) == 1 and len(pi.ran_on(["L20X"], lo, hi)) == 2 and pi.ran_on(["H200"], lo, dt.date(2026, 12, 14)) == []
 systems.load = real_load
+tests["every saved system post has an account code"] = all(re.fullmatch(r"[0-9a-f]{10}", r.get("account", "")) for r in systems.load())
+tests["only systems anyone can install say so"] = systems.note("Alibaba Cloud Linux") != "" and systems.note(systems.OTHER) == "" and all(not systems.note(m["name"]) for m in systems.MARKS if "jd" in m["mark"])
 
 bad = [k for k, ok in tests.items() if not ok]
 print(f"{len(tests) - len(bad)} of {len(tests)} pass", *bad, sep="\n  FAILED: " if bad else "")

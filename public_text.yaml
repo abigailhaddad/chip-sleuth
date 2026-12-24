@@ -160,10 +160,10 @@ said:
   new: "New this week: {link} says “{line}”"
 
 systems:
-  all: "{n} public GitHub issues name {names} as the GPU and also show the computer's system. All {n} ran {system}. That does not show who was using the computers or where they were."
-  most: "{n} public GitHub issues name {names} as the GPU and also show the computer's system. {k} of them ran {system}. That does not show who was using the computers or where they were."
+  all: "{n} public GitHub issues, from {accounts} accounts, name {names} as the GPU and also show the version of the Linux kernel, the core of the operating system. All {n} kernels are builds of {system}. That does not show who was using the computers or where they were."
+  most: "{n} public GitHub issues, from {accounts} accounts, name {names} as the GPU and also show the version of the Linux kernel, the core of the operating system. {k} of the kernels are builds of {system}. That does not show who was using the computers or where they were."
   link: See the issues
-  new: "New this week: {link} names {name} on a computer running {system}."
+  new: "New this week: {link} names {name}, and its Linux kernel is a build of {system}."
 
 mine:
   heading: "Only in your copy: could be a post"
