@@ -2,26 +2,17 @@
 
 Lines found by searching GitHub for the alternate name and the real chip name together. These are the authors' own statements and nobody has checked their hardware. Later copies of the same file in other repositories are listed too. GitHub returns at most 1,000 files per name, so there may be more. Articles and link lists are left out.
 
-## L20X: 8 repositories say H200
+## L20X: 4 repositories say H200
 
-- [GONGSHUKAI/Think-RUA](https://github.com/GONGSHUKAI/Think-RUA/blob/0dd5a560de4d4599eb7a33b92d7bbf3a4d978868/scripts/gpu_process_variables.sh), on the first search, 2026-12-23: \# the CUDA toolkit lives in the environment install.sh built, or /usr/local/cuda-12.8 on L20X/H200 cu129 builds
 - [InferMatrixLab/system1-omni](https://github.com/InferMatrixLab/system1-omni/blob/3a93485528205ce0796a456a01b4e75b55440a1c/benchmarks/gdn/README.md), on the first search, 2026-12-23: device as \`NVIDIA L20X\`; H200 is the corrected hardware label used here.
 - [InferMatrixLab/system1-omni](https://github.com/InferMatrixLab/system1-omni/blob/3a93485528205ce0796a456a01b4e75b55440a1c/benchmarks/prefill_batching/README.md), on the first search, 2026-12-23: The driver/scheduler labels this H200 device L20X.
 - [InferMatrixLab/system1-omni](https://github.com/InferMatrixLab/system1-omni/blob/3a93485528205ce0796a456a01b4e75b55440a1c/recipe/open_jev/validation.md), on the first search, 2026-12-23: NVIDIA H200, 143771 MiB (reported as \`NVIDIA L20X\` in the archived device metadata);
 - [InferMatrixLab/system1-omni](https://github.com/InferMatrixLab/system1-omni/blob/3a93485528205ce0796a456a01b4e75b55440a1c/recipe/pplx_decider/README.md), on the first search, 2026-12-23: labeled L20X are the H200 target. The kept primary is head
 - [InferMatrixLab/system1-omni](https://github.com/InferMatrixLab/system1-omni/blob/3a93485528205ce0796a456a01b4e75b55440a1c/recipe/pplx_decider/install_causal_conv1d.py), on the first search, 2026-12-23: install this package. Lab GPUs labeled L20X are the H200 target and may
 - [InferMatrixLab/system1-omni](https://github.com/InferMatrixLab/system1-omni/blob/3a93485528205ce0796a456a01b4e75b55440a1c/src/models/pplx_decider/conv.py), on the first search, 2026-12-23: Lab GPUs labeled \`\`NVIDIA L20X\`\` are the H200 target. That label can report
-- [JAVAdcc/wam-lab](https://github.com/JAVAdcc/wam-lab/blob/8d7e249e4a771799089135fe99d36d288da313ea/docs/WAM_LAB_PHASE1.md), on the first search, 2026-12-23: Use the prepared FastWAM venv on the H200/L20X host:
-- [Jianyu010/gpu\_daemon](https://github.com/Jianyu010/gpu_daemon/blob/66434ecb03851bcf5e1975daf9004b57b27a6649/docs/architecture/phase3_pipeline/IMPLEMENTATION_PLAN.md), on the first search, 2026-12-23: \| \~\~RowStripe/CrossStripe/FullBarrier not hardware-E2E verified\~\~ \| G8, closed 2026-05-26; moved 2026-05-27 \| \`src/scheduler\_daemons.cu\`, \`tests/phase3\_e2e\_runner.cu\` \| \*\*Closed.\*\* Bug fixed: \`PromoteReadyWaitingJobs\` used \`OMNI\_RETRY\_LIMIT\` + \`return\` on pq-full, blocking ScoreBoardWatcher. Fix: \`P
-- [Jianyu010/gpu\_daemon](https://github.com/Jianyu010/gpu_daemon/blob/66434ecb03851bcf5e1975daf9004b57b27a6649/docs/architecture/phase3_pipeline/PROGRESS.md), on the first search, 2026-12-23: sizeof(JobQueue)\` is comfortably below H200/L20X headroom at
 - [Jianyu010/gpu\_daemon](https://github.com/Jianyu010/gpu_daemon/blob/66434ecb03851bcf5e1975daf9004b57b27a6649/docs/architecture/phase4/GOVERNANCE.md), on the first search, 2026-12-23: \*\*Verification:\*\* 9/9 E2E cases PASS on Node\_H200 (L20X sm\_89, CUDA 13.0, 3× GPU).
-- [Jianyu010/gpu\_daemon](https://github.com/Jianyu010/gpu_daemon/blob/66434ecb03851bcf5e1975daf9004b57b27a6649/docs/architecture/phase4/phase4b/PROGRESS.md), on the first search, 2026-12-23: Verified on Node\_H200 / L20X (\`sm\_89\`, CUDA 13.0):
 - [Jianyu010/gpu\_daemon](https://github.com/Jianyu010/gpu_daemon/blob/66434ecb03851bcf5e1975daf9004b57b27a6649/docs/architecture/phase4p5_ipc_socket/OVERVIEW.md), on the first search, 2026-12-23: Verified on Node\_H200 (L20X sm\_89, CUDA 13.0, 3× GPU), 2026-05-29. \`ipc\_e2e\_runner --all\`
 - [Jianyu010/gpu\_daemon](https://github.com/Jianyu010/gpu_daemon/blob/66434ecb03851bcf5e1975daf9004b57b27a6649/docs/architecture/phase4p5_ipc_socket/PROGRESS.md), on the first search, 2026-12-23: \*\*Status: COMPLETE\*\* — verified on Node\_H200 (L20X, CUDA 13.0, sm\_89, 3× GPU), 2026-05-29.
-- [Jianyu010/gpu\_daemon](https://github.com/Jianyu010/gpu_daemon/blob/66434ecb03851bcf5e1975daf9004b57b27a6649/scripts/research/eplb_sim/DIRECT_COMPARISON_PLAN.md), on the first search, 2026-12-23: \*\*Node\_H200/L20X box\*\* (I build here, you run there). Simulator (\`eplb\_sim/\`) is retained for
-- [Spphire/gaze-dp](https://github.com/Spphire/gaze-dp/blob/1d31c85ae951172d92d9a9ad1a4430a40c353c50/scripts/ops/prepare_cosmos_latent_stats.sh), on the first search, 2026-12-23: \# Cheap: \~1 minute on a single L20X / H200. Should be re-run any time the
-- [TokenRhythm/InfraRSI](https://github.com/TokenRhythm/InfraRSI/blob/512f8ea784054f4ca3331d03cc6589267a4cbdf5/tests/cpu/project/test_optico_project.py), on the first search, 2026-12-23: hardware: {gpus: 8, memory\_gib: 141, gpu\_type: NVIDIA L20X (H200-class)}
-- [hsliuustc0106/vllm-omni-cookbook](https://github.com/hsliuustc0106/vllm-omni-cookbook/blob/d327b1f563501a01cb503b415149bf6d74ef1147/omni/qwen3-tts/data/README.md), on the first search, 2026-12-23: \> \*\*L20X re-bench (2026-06-08):\*\* the first revision's \`h200/\` (L20X) JSONs were captured while an unrelated host-side CPU process saturated the box and starved the latency-bound Talker (single-digit % GPU SM util). They have been fully re-benched on the cleaned host; the \`h200/{v020,v022}\` JSONs he
 - [inclusionAI/Duo](https://github.com/inclusionAI/Duo/blob/068e357ede2bdea233b408645301e522f560da73/duo/runtime/tools/utils.py), on the first search, 2026-12-23: \# note hard code for h200 as h200 is detected as L20X in aistudio
 - [mglyn/asymsparse](https://github.com/mglyn/asymsparse/blob/ed27ab1d409b252fc204d755e1262439b151d96e/asymsparse/benchmarks/run.py), on the first search, 2026-12-23: if gpu == 'NVIDIA L20X':gpu='NVIDIA H200'
 
@@ -30,27 +21,11 @@ Saying it is not the H200:
 - [hsliuustc0106/vllm-omni-cookbook](https://github.com/hsliuustc0106/vllm-omni-cookbook/blob/d327b1f563501a01cb503b415149bf6d74ef1147/omni/qwen3-tts/index.md), on the first search, 2026-12-23: \| \*\*H200\*\* \| NVIDIA L20X 141GB \| Ada-class (reports as \`NVIDIA L20X\`; \*\*not\*\* a true H200) \| 2026-06-08 \|
 - [hsliuustc0106/vllm-omni-cookbook](https://github.com/hsliuustc0106/vllm-omni-cookbook/blob/d327b1f563501a01cb503b415149bf6d74ef1147/omni/qwen3-tts/index.md), on the first search, 2026-12-23: Both runs: 1 GPU for Stage 0 (Talker), 1 GPU for Stage 1 (Code2Wav), single replica. The "H200" box label maps to \`data/h200/\` for path continuity; the silicon is an Ada-class L20X, so read it as a cheaper-streaming-target floor, not an H200 ceiling.
 
-## B30Z: 4 repositories say B300
-
-- [AlanZhu2006/lightnav\_realworld](https://github.com/AlanZhu2006/lightnav_realworld/blob/ddfd37059c49e8090217e11c4ffa6f6b3ff9d554/Dockerfile), on the first search, 2026-12-23: \# sm\_103 parts (B300 / B30Z) the cu12.8 wheel cannot JIT for the device and the \`hf\`
-- [AlanZhu2006/lightnav\_realworld](https://github.com/AlanZhu2006/lightnav_realworld/blob/ddfd37059c49e8090217e11c4ffa6f6b3ff9d554/docs/DEVELOPMENT.md), on the first search, 2026-12-23: (B300 / B30Z): the \`hf\` backend fails in transformers' Qwen3-VL vision tower with
-- [AlanZhu2006/lightnav\_realworld](https://github.com/AlanZhu2006/lightnav_realworld/blob/ddfd37059c49e8090217e11c4ffa6f6b3ff9d554/docs/GETTING_STARTED.md), on the first search, 2026-12-23: \*\*Blackwell sm\_103 (B300 / B30Z):\*\* PyPI's \`torch 2.10.0\` is a cu12.8 build, and its bundled
-- [AlanZhu2006/lightnav\_realworld](https://github.com/AlanZhu2006/lightnav_realworld/blob/ddfd37059c49e8090217e11c4ffa6f6b3ff9d554/pyproject.toml), on the first search, 2026-12-23: \# \`compute\_103\`, so on sm\_103 parts (B300 / B30Z) the \`hf\` backend dies where
-- [RuiyangSi/Faster-MetaQuery](https://github.com/RuiyangSi/Faster-MetaQuery/blob/26c5445b6bf13d4056e6ba0a692742cddb9cd67a/rba/GOAL.md), on the first search, 2026-12-23: - 4 NVIDIA B300 (B30Z, sm\_103a, 275 GB each), numbered 0–3 in the sandbox (\`nvidia-smi\` order). (Phase 1 had 3; card 3 was added in phase 2.)
-- [Seeed-Projects/mobile-robot-full-stack-course](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/cde68d92395dba12775d6d88e18aa78417de9122/docs/M07-Vision-Language-Navigation/code/overlay/pyproject.toml), on the first search, 2026-12-23: \# \`compute\_103\`, so on sm\_103 parts (B300 / B30Z) the \`hf\` backend dies where
-- [lightorigins/LightNav-0](https://github.com/lightorigins/LightNav-0/blob/3015508b70fb6e30bbd66701e94c9b916dcb8df8/AGENTS.md), on the first search, 2026-12-23: - \*\*Blackwell sm\_103 (B300 / B30Z).\*\* The stock cu12.8 torch wheel cannot JIT for it and
-- [lightorigins/LightNav-0](https://github.com/lightorigins/LightNav-0/blob/3015508b70fb6e30bbd66701e94c9b916dcb8df8/Dockerfile), on the first search, 2026-12-23: \# sm\_103 parts (B300 / B30Z) the cu12.8 wheel cannot JIT for the device and the \`hf\`
-- [lightorigins/LightNav-0](https://github.com/lightorigins/LightNav-0/blob/3015508b70fb6e30bbd66701e94c9b916dcb8df8/docs/DEVELOPMENT.md), on the first search, 2026-12-23: (B300 / B30Z): the \`hf\` backend fails in transformers' Qwen3-VL vision tower with
-- [lightorigins/LightNav-0](https://github.com/lightorigins/LightNav-0/blob/3015508b70fb6e30bbd66701e94c9b916dcb8df8/docs/GETTING_STARTED.md), on the first search, 2026-12-23: \*\*Blackwell sm\_103 (B300 / B30Z):\*\* PyPI's \`torch 2.10.0\` is a cu12.8 build, and its bundled
-- [lightorigins/LightNav-0](https://github.com/lightorigins/LightNav-0/blob/3015508b70fb6e30bbd66701e94c9b916dcb8df8/pyproject.toml), on the first search, 2026-12-23: \# \`compute\_103\`, so on sm\_103 parts (B300 / B30Z) the \`hf\` backend dies where
-
 ## L20D: 3 repositories say B300
 
-- [CyberSecurityErial/fuse](https://github.com/CyberSecurityErial/fuse/blob/f9d4fb6393b52f5544845807d41d9f55cf85742a/benchmarks/sm103/PRECISIONS.md), on the first search, 2026-12-23: NVFP4 已在 L20D/B300 上完成非平凡输入的数值 smoke、Eager 和 CUDA Graph
 - [CyberSecurityErial/fuse](https://github.com/CyberSecurityErial/fuse/blob/f9d4fb6393b52f5544845807d41d9f55cf85742a/scripts/l20d.py), on the first search, 2026-12-23: hardware\_user\_description='B300 (reported name may be L20D)', physical\_devices=devices,
 - [lengrongfu/gc-moe](https://github.com/lengrongfu/gc-moe/blob/2cfe272e3df8d798e466ef7a1524064d01c1231e/docs/b300_gc_moe.md), on the first search, 2026-12-23: 数据日期：2026-10-31。设备：8 × NVIDIA B300（设备报告名 NVIDIA L20D）。数据模式：FP8 激活、FP4 routed 权重；PyTorch 2.11.0+cu130，CuTe DSL 4.8.1。
 - [lengrongfu/gc-moe](https://github.com/lengrongfu/gc-moe/blob/2cfe272e3df8d798e466ef7a1524064d01c1231e/docs/b300_gc_moe_se.md), on the first search, 2026-12-23: 数据日期：2026-10-31。设备：8 × NVIDIA B300（设备报告名 NVIDIA L20D）。数据模式：FP8 激活、FP4 routed 权重、FP8 shared 权重；PyTorch 2.11.0+cu130，CuTe DSL 4.8.1。
-- [macrogrants/alibaba-gc-moe](https://github.com/macrogrants/alibaba-gc-moe/blob/740d1f9d2b0090d23a188e3d841e0b75e6cb0c9c/docs/README.md), on the first search, 2026-12-23: \#\#\#\# B300 / L20D
 - [macrogrants/alibaba-gc-moe](https://github.com/macrogrants/alibaba-gc-moe/blob/740d1f9d2b0090d23a188e3d841e0b75e6cb0c9c/docs/README.md), on the first search, 2026-12-23: On eight NVIDIA L20D (B300) GPUs, the FP8/FP4 results cover GLM5.2 and DSV4.1-Flash.
 - [macrogrants/alibaba-gc-moe](https://github.com/macrogrants/alibaba-gc-moe/blob/740d1f9d2b0090d23a188e3d841e0b75e6cb0c9c/docs/sm103/b300_gc_moe.md), on the first search, 2026-12-23: 2026-11-15；GC MoE 0.6.2；DeepGEMM MegaMoE 2.8.2+fcad603；8 × NVIDIA B300（设备报告名 L20D，compute capability 10.3），CUDA Graph。FP8 激活、FP4 routed 权重。
 - [macrogrants/alibaba-gc-moe](https://github.com/macrogrants/alibaba-gc-moe/blob/740d1f9d2b0090d23a188e3d841e0b75e6cb0c9c/docs/sm103/b300_gc_moe_se.md), on the first search, 2026-12-23: 2026-11-15；GC MoE 0.6.2；DeepGEMM MegaMoE 2.8.2+fcad603；8 × NVIDIA B300（设备报告名 L20D，compute capability 10.3），CUDA Graph。FP8 激活、FP4 routed 权重、FP8 shared 权重。
@@ -59,27 +34,23 @@ Saying it is not the H200:
 
 ## L20A: 1 repository says GB200
 
-- [macrogrants/alibaba-gc-moe](https://github.com/macrogrants/alibaba-gc-moe/blob/740d1f9d2b0090d23a188e3d841e0b75e6cb0c9c/docs/README.md), on the first search, 2026-12-23: \#\#\#\# GB200 / L20A
 - [macrogrants/alibaba-gc-moe](https://github.com/macrogrants/alibaba-gc-moe/blob/740d1f9d2b0090d23a188e3d841e0b75e6cb0c9c/docs/README.md), on the first search, 2026-12-23: GLM5.2 and DSV4.1-Flash on 32 NVIDIA L20A (GB200) GPUs. Kimi K3 results cover 8, 16 and 32 GPUs.
 - [macrogrants/alibaba-gc-moe](https://github.com/macrogrants/alibaba-gc-moe/blob/740d1f9d2b0090d23a188e3d841e0b75e6cb0c9c/docs/sm100/gb200_gc_moe.md), on the first search, 2026-12-23: 2026-11-09；GC MoE 0.5.0；DeepGEMM MegaMoE 2.8.2+local；32 × NVIDIA GB200（设备报告名 L20A，compute capability 10.0），CUDA Graph。FP8 激活、FP4 routed 权重。
 - [macrogrants/alibaba-gc-moe](https://github.com/macrogrants/alibaba-gc-moe/blob/740d1f9d2b0090d23a188e3d841e0b75e6cb0c9c/docs/sm100/gb200_gc_moe_k3.md), on the first search, 2026-12-23: 2026-11-28 · GC MoE 0.7.1 · NVIDIA GB200（L20A）· CUDA Graph · 带 prefix 的 Kimi K3 decode。输入为注意力后的 BF16 hidden states，输出为 routed 分支经 RMSNorm 和 BF16 升维后与 shared expert、prefix 的 BF16 加和。
 - [macrogrants/alibaba-gc-moe](https://github.com/macrogrants/alibaba-gc-moe/blob/740d1f9d2b0090d23a188e3d841e0b75e6cb0c9c/docs/sm100/gb200_gc_moe_se.md), on the first search, 2026-12-23: 2026-11-09；GC MoE 0.5.0；DeepGEMM MegaMoE 2.8.2+local；32 × NVIDIA GB200（设备报告名 L20A，compute capability 10.0），CUDA Graph。FP8 激活、FP4 routed 权重、FP8 shared 权重。
 
-## L20B: 1 repository says GB300
-
-- [ArtyomITA/blackwell6000-qwen3.8-flash-next](https://github.com/ArtyomITA/blackwell6000-qwen3.8-flash-next/blob/0cf7084ed876bba72293a31c0445e1d9e16c8186/docs/RICERCA_it.md), on the first search, 2026-12-23: - Hardware: solo GB300 / "L20B", TP2. SM120 mai.
-
 ## L20Z: 1 repository says H100
 
-- [macrogrants/alibaba-gc-moe](https://github.com/macrogrants/alibaba-gc-moe/blob/740d1f9d2b0090d23a188e3d841e0b75e6cb0c9c/docs/README.md), on the first search, 2026-12-23: \#\#\#\# H100 / L20Z
 - [macrogrants/alibaba-gc-moe](https://github.com/macrogrants/alibaba-gc-moe/blob/740d1f9d2b0090d23a188e3d841e0b75e6cb0c9c/docs/README.md), on the first search, 2026-12-23: DSV4.1-Flash on eight NVIDIA L20Z (H100) GPUs.
-- [macrogrants/alibaba-gc-moe](https://github.com/macrogrants/alibaba-gc-moe/blob/740d1f9d2b0090d23a188e3d841e0b75e6cb0c9c/docs/sm90/h100_gc_moe.md), on the first search, 2026-12-23: \# H100 / L20Z DSV4.1-Flash Routed experts 精度与性能
-- [macrogrants/alibaba-gc-moe](https://github.com/macrogrants/alibaba-gc-moe/blob/740d1f9d2b0090d23a188e3d841e0b75e6cb0c9c/docs/sm90/h100_gc_moe_se.md), on the first search, 2026-12-23: \# H100 / L20Z DSV4.1-Flash 融合 shared expert 精度与性能
 
 ## M403: 1 repository says H200
 
 - [chiakicage/cxldsagr](https://github.com/chiakicage/cxldsagr/blob/a7c56442167f70b27f19f3d147bbe93eba0de1f0/docs/agents/kda/deepseek_topk_wrapper/t3_checkpoint.md), on the first search, 2026-12-23: Hardware/software were PyTorch-reported NVIDIA H200 (nvidia-smi NVIDIA M403),
 - [chiakicage/cxldsagr](https://github.com/chiakicage/cxldsagr/blob/a7c56442167f70b27f19f3d147bbe93eba0de1f0/experiments/deepseek_v32_mfu/README.md), on the first search, 2026-12-23: 本组运行于 GPU0 的 H200 SXM（名称字段为 NVIDIA M403，SM90），CPU 绑定
+
+## B30Z: 1 repository says B300
+
+- [RuiyangSi/Faster-MetaQuery](https://github.com/RuiyangSi/Faster-MetaQuery/blob/26c5445b6bf13d4056e6ba0a692742cddb9cd67a/rba/GOAL.md), on the first search, 2026-12-23: - 4 NVIDIA B300 (B30Z, sm\_103a, 275 GB each), numbered 0–3 in the sandbox (\`nvidia-smi\` order). (Phase 1 had 3; card 3 was added in phase 2.)
 
 ## B20Z: 1 repository says B200
 

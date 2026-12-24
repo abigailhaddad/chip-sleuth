@@ -36,7 +36,7 @@ def reason(c):
 
 
 def kept(c):
-    """(files like the deleted ones before, deleted, real chips named in the ones kept). None unless every deleted one named an alternate chip name."""
+    """(files like the deleted ones before, deleted, real chips named in the ones kept, their folder). None unless every deleted one named an alternate chip name."""
     gone = {d["path"] for d in c["dropped"]}
     if not gone or not all(set(d["name"]) & set(chipnames.WATCH) for d in c["dropped"]):
         return None
@@ -65,7 +65,7 @@ def kept(c):
         return None
     with cf.ThreadPoolExecutor(5) as pool:
         named = set().union(*pool.map(chips, one.values()))
-    return None if named & set(chipnames.WATCH) else (len(before), len(gone), sorted(named))
+    return None if named & set(chipnames.WATCH) else (len(before), len(gone), sorted(named), min(folder))
 
 
 def archived(url, when, needle):

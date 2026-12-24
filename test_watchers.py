@@ -108,6 +108,19 @@ tests["daily email: broken lines are joined, list items are not"] = evidence.quo
 tests["unexplained and marked names are always worth a look"] = pw.always_look(["L20X", "CF-NG-BZZ2-O"]) and pw.always_look(["L20N"]) and not pw.always_look(["L20X"])
 tests["daily email: quiet day"] = pw.summary([], [], []) == "Nothing found today." and pw.subject_line([], [], [], {}) == "Chip watch: still running, nothing found"
 
+real = pw.gh, pw.commit_diff, pw.FILE_REPOS
+pw.FILE_REPOS = ["a/ok", "a/down", "a/new", "a/big"]
+def fake_gh(path):
+    if "a/down" in path:
+        return None, None, "500"
+    return [{"sha": s, "commit": {"message": "m", "committer": {"date": "2026-12-15T00:00:00Z"}}} for s in ("new1", "old1")], None, None
+pw.gh, pw.commit_diff = fake_gh, lambda repo, sha: None if repo == "a/big" else "diff --git a/x b/x\n@@ -1 +1 @@\n-a\n+b\n"
+state, gaps = {"heads": {"a/ok": "old1", "a/down": "old1", "a/big": "old1"}}, []
+list(pw.files(state, gaps))
+tests["file checks: what was not read is kept for the weekly issue"] = [x.split(":")[0] for x in state["files"]["unread"]] == ["a/down"] and [g["what"].split()[0] for g in state["file_gaps"]] == ["a/new:", "a/big"] and len(gaps) == 3 and state["heads"]["a/down"] == "old1"
+tests["a commit's names and size"] = pw.whole("diff --git a/x b/x\n-L20D and L20X\n+B200\ndiff --git a/y b/y\n-L20C\n+L20C\n") == {"gone": ["L20D", "L20X"], "changed": 2}
+pw.gh, pw.commit_diff, pw.FILE_REPOS = real
+
 bad = [k for k, ok in tests.items() if not ok]
 print(f"{len(tests) - len(bad)} of {len(tests)} pass", *bad, sep="\n  FAILED: " if bad else "")
 raise SystemExit(bool(bad))

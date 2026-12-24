@@ -76,6 +76,11 @@ def net_removed(diff):
     return {k: v for k, v in n.items() if v > 0}
 
 
+def whole(diff):
+    """What the weekly issue says about a commit beyond the lines it shows: every alternate name gone on balance, and how many files changed."""
+    return {"gone": sorted(set(net_removed(diff)) & set(chipnames.WATCH)), "changed": len(re.findall(r"(?m)^diff --git ", diff))}
+
+
 def commit_diff(repo, sha):
     p = subprocess.run(["gh", "api", f"repos/{repo}/commits/{sha}", "-H", "Accept: application/vnd.github.diff"], capture_output=True, env=ENV)
     return None if p.returncode else p.stdout.decode("utf-8", "replace")
@@ -175,7 +180,14 @@ def around(text, name, width=250):
 
 
 def files(state, gaps):
-    heads = state.setdefault("heads", {})
+    """Also keeps what public_issue.unchecked needs: repos not read this time, and commits that will never be read."""
+    heads, today = state.setdefault("heads", {}), str(dt.datetime.now(dt.timezone.utc).date())
+    unread, lost = [], [g for g in state.get("file_gaps", []) if g["day"] >= str(dt.date.today() - dt.timedelta(days=30))]
+    state["files"], state["file_gaps"] = {"day": today, "unread": unread}, lost
+
+    def never(text):
+        gaps.append(text)
+        lost.append({"day": today, "what": text})
     for repo in FILE_REPOS:
         new, path = [], f"repos/{repo}/commits?per_page=100"
         last = heads.get(repo)
@@ -183,16 +195,18 @@ def files(state, gaps):
             page, path, err = gh(path)
             if err:
                 gaps.append(f"{repo}: commits not checked ({err})")
+                unread.append(gaps[-1])
                 break
             shas = [c["sha"] for c in page]
             if not last:  # first run: start from here
                 heads[repo] = shas[0]
+                never(f"{repo}: read for the first time, so earlier commits were not checked")
                 break
             new += page[:shas.index(last)] if last in shas else page
             if last in shas:
                 break
             if len(new) >= 1000 or not path:
-                gaps.append(f"{repo}: last commit seen is no longer in the history; only the newest {len(new)} checked")
+                never(f"{repo}: last commit seen is no longer in the history; only the newest {len(new)} checked")
                 break
         if err or not new:
             continue
@@ -200,7 +214,7 @@ def files(state, gaps):
             diffs = list(pool.map(lambda c: commit_diff(repo, c["sha"]), new))
         for c, diff in zip(new, diffs):
             if diff is None:
-                gaps.append(f"{repo} commit {c['sha'][:8]}: diff not readable (often too large)")
+                never(f"{repo} commit {c['sha'][:8]}: diff not readable (often too large)")
                 continue
             keep_added(repo, c, diff)
             gone = net_removed(diff)
@@ -209,7 +223,7 @@ def files(state, gaps):
                 if matches:  # kept for public_preview.py
                     with open(OUT / "commits.jsonl", "a") as f:
                         f.write(json.dumps({"repo": repo, "sha": c["sha"], "date": c["commit"]["committer"]["date"], "subject": c["commit"]["message"].splitlines()[0],
-                                            "matches": matches, "dropped": dropped}) + "\n")
+                                            "matches": matches, "dropped": dropped, **whole(diff)}) + "\n")
                 f = commit_finding(repo, c, diff, gone)
                 if matches:  # shown crossed out instead
                     f["quotes"] = f["quotes"][1:]

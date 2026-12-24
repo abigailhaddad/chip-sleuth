@@ -243,9 +243,14 @@ def commit_link(c):
     return anchor(f"https://github.com/{c['repo']}/commit/{c['sha']}", f"{c['repo'].split('/')[1]}, " + T["commit"].format(sha=c["sha"][:8]))
 
 
+def commit_names(c):
+    """Every alternate name the commit took out on balance, and any other name in the lines shown."""
+    return {n for x in c["matches"] + c["dropped"] for n in x["name"]} | set(c.get("gone", []))
+
+
 def dropped(c):
-    k = len(c["dropped"])
-    return [T["dropped_one" if k == 1 else "dropped_many"].format(n=k, names=listed({n for d in c["dropped"] for n in d["name"]}, " or "))] if k else []
+    k, folders = len(c["dropped"]), len({Path(d["path"]).parent for d in c["dropped"]})
+    return [T["dropped_one" if k == 1 else "dropped_many"].format(n=k, folders=some_of("folders", folders), names=listed({n for d in c["dropped"] for n in d["name"]}, " or "))] if k else []
 
 
 def said_in_code(names, lo, hi):
@@ -273,7 +278,11 @@ def ran_on(names, lo, hi):
     out = []
     if count and count.most_common(1)[0][0] != systems.OTHER and (total := sum(count.values())) >= 5:
         where, k = count.most_common(1)[0]
-        out.append(t["all" if k == total else "most"].format(n=total, k=k, accounts=len({r["account"] for r in some}), names=listed({r["chip"] for r in some}, " or "), system=where + systems.note(where)) + f" {anchor(evidence.REPO_FILES + 'reports/systems/README.md', t['link'])}.")
+        used = {r["url"] for r in some}
+        rest = [r for r in rows if r["url"] not in used]
+        more = systems.tally(rest, {r["chip"] for r in rest})
+        others = t["others_some" if more[where] else "others_none"].format(n=sum(more.values()), k=more[where], names=listed({r["chip"] for r in rest}, " or "), system=where) if sum(more.values()) > 1 else ""
+        out.append(t["all" if k == total else "most"].format(n=total, k=k, accounts=len({r["account"] for r in some}), names=listed({r["chip"] for r in some}, " or "), system=where + systems.note(where), others=others) + f" {anchor(evidence.REPO_FILES + 'reports/systems/README.md', t['link'])}.")
     new = {r["url"]: r for r in rows if str(lo) <= r["created"] <= str(hi) and systems.system(r["version"]) != systems.OTHER}
     return out + [t["new"].format(link=anchor(u, short(u)), name=r["chip"], system=systems.system(r["version"])) for u, r in list(new.items())[:SHOWN]]
 
@@ -293,7 +302,7 @@ def around(posts, files):
         if why := context.reason(c):
             some.append(T["reason"].format(link=anchor(why[2], T["pull"]), sentence=evidence.md(why[0])))
         if k := context.kept(c):
-            some.append(T["kept"].format(n=f"{k[0]:,}", gone=k[1], names=listed({n for d in c["dropped"] for n in d["name"]}, " or "), kept=listed(k[2])))
+            some.append(T["kept"].format(n=f"{k[0]:,}", gone=k[1], names=listed({n for d in c["dropped"] for n in d["name"]}, " or "), kept=listed(k[2]), folder=evidence.md(k[3])))
     for platform, found_ in context.machines(posts, files).items():
         d = context.MACHINES[platform]
         for kind, x, machine in found_[:LINES]:
@@ -338,7 +347,7 @@ def full_list(lo, hi, posts, offline, files, more=None):
     if files:
         out.append(f"## {T['heading']['files']}")
     for c in files:
-        out.append(T["item"].format(link=commit_link(c), day=day_name(c["date"]), what=what([{"match": m, "names": m["name"]} for m in c["matches"]])))
+        out.append(T["item"].format(link=commit_link(c), day=day_name(c["date"]), what=T["did"]["removed"].format(names=listed(commit_names(c)))))
         for m in c["matches"]:
             out += [evidence.md(m["path"]) + ":", quoted(m)]
         out += dropped(c) + (more or {"commits": {}})["commits"].get(c["sha"], [])
@@ -354,10 +363,10 @@ def write(lo, hi, posts, offline, files, odd=None, trend=None, more=None):
     big = main_burst(posts)
     first = sorted((p for b in big for p in b), key=lambda p: p["when"])
     left = {k: len(v) - (len(first) if k == "removed" else 0) for k, v in kinds.items()}
-    lead = [some_of("lead_burst", len(big), day=day_name(first[0]["day"]), posts=f"{len(first):,}", who=number(len(big)), start=first[0]["when"][11:16], end=first[-1]["when"][11:16], eastern=eastern(first))] if big else []
+    lead = [some_of("lead_burst", len(big), day=day_name(first[0]["day"]), posts=f"{len(first):,}", who=number(len(big)), start=first[0]["when"][11:16], end=first[-1]["when"][11:16], eastern=eastern(first)), *by_author(first)] if big else []
     if files:
         lead.append(some_of("lead_files", len(files), repos=listed({c["repo"].split("/")[1] for c in files}), day=day_name(files[0]["date"]),
-                            names=listed({n for x in files[0]["matches"] + files[0]["dropped"] for n in x["name"]})))
+                            names=listed(commit_names(files[0])), title=evidence.md(files[0]["subject"]), changed=f"{files[0]['changed']:,}"))
     for k in ("removed", "swapped", "history"):
         if left[k]:
             lead.append(some_of("lead_" + k, left[k], other=T["other"] if lead else ""))
@@ -370,7 +379,7 @@ def write(lo, hi, posts, offline, files, odd=None, trend=None, more=None):
 
     def heading(kind, n):
         return [] if alone else [f"## {T['heading'][kind]}: {some_of('count_' + ('files' if kind == 'files' else 'posts'), n)}"]
-    every = [n for p in posts for n in p["names"]] + [n for c in files for x in c["matches"] + c["dropped"] for n in x["name"]]
+    every = [n for p in posts for n in p["names"]] + [n for c in files for n in commit_names(c)]
     out += explained(every, {p["url"].split("/")[4] for p in posts if group(p) != "swapped"} | {c["repo"].split("/")[1] for c in files})  # the swaps table explains its own projects
     out += said_in_code(every, lo, hi)
     out += ran_on(every, lo, hi)
@@ -457,8 +466,12 @@ def unchecked(lo, hi, state, runs):
             out.append(f"no daily run recorded on {d}")
         elif min(sum("NOT CHECKED" in g for g in r["gaps"]) for r in ran):
             out.append(f"{d}: " + "; ".join(g for g in ran[-1]["gaps"] if "NOT CHECKED" in g)[:300])
-    if state.get("day", "") <= str(hi):
-        out.append(f"files in the repos were last checked on {state.get('day')}")
+    read = state.get("files", {})
+    if read.get("day", "") <= str(hi):
+        out.append(f"files in the repos were last checked on {read.get('day')}")
+    out += [f"files: {x}" for x in read.get("unread", [])]  # tried again every day, so only the last run counts
+    out += [f"files, {g['day']}: {g['what']}" for g in state.get("file_gaps", []) if str(lo) < g["day"] <= str(hi + dt.timedelta(days=1))]  # never read again: check by hand, then delete it from state.json
+    out += [f"files: {r} has no starting commit" for r in tracker.REPOS if r not in state.get("heads", {})]
     return out
 
 

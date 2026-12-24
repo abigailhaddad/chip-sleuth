@@ -176,7 +176,7 @@ def oddities(posts):
 
 
 def bare_accounts(files):
-    """Accounts behind a commit whose only public repository of their own is a hello-world or the like."""
+    """Accounts behind a commit whose only public repository of their own is a hello-world or the like. Only for the owner's copy: it says nothing about a chip."""
     import public_issue as pi
     t, o = pi.T["mine"], pi.T["odd"]
     for c in files:
@@ -189,7 +189,7 @@ def bare_accounts(files):
         r, url = own[0], f"https://github.com/{who}?tab=repositories"
         text = o["hello"].format(repo=c["repo"].split("/")[1], name=r["name"], year=r["created_at"][:4])  # GitHub gives size 0 to anything under a kilobyte, so 0 is not "empty"
         text += o["hello_described"].format(about=r["description"]) if r["description"] else ""
-        yield {"public": (text, o["alt_hello"].format(name=r["name"]))}, (t["hello"].format(name=r["name"]), [text, f"{who}: {profile(who)[1]}"], [(who, url)], [("hello", close_up(boxed(url, [r["name"]])), who, url)])
+        yield {"public": None}, (t["hello"].format(name=r["name"]), [text, f"{who}: {profile(who)[1]}"], [(who, url)], [("hello", close_up(boxed(url, [r["name"]])), who, url)])
 
 
 def odd_finds(posts, files):
@@ -203,6 +203,8 @@ def odd_one(lo, odd):
     """The one for subscribers, with its picture. None if there is none, or no picture could be taken."""
     import public_issue as pi
     for public, (_, _, links, shots) in odd:
+        if not public["public"]:
+            continue
         name, take, _, url = shots[0]
         if path := picture(pi.PAGES / str(lo), name, take):
             text, shows = public["public"]

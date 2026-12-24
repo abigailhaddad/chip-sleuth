@@ -52,7 +52,7 @@ tests["a burst leads, with its count and time"] = subject == "Chip watch: 7 post
 tests["one example, and the full list has every edit"] = text.count("<del>B30Z") == 1 and "/reports/issues/2026-12-14.md" in text and pi.full_list(*WEEK, *pi.gather(*WEEK)[:3]).count("Before:") == 7
 two = seven + [post(n, "b", B, A, f"2026-12-17T04:1{n}:00Z") for n in range(1, 6)] + [post(9, "c", B, B.replace("B30Z", "B300"), "2026-12-18T01:00:00Z")]
 subject, text, _ = body(two)
-tests["two accounts are added up, swaps are not"] = "12 posts" in subject and "two accounts" in text and "In 1 other post, an alternate name" in text and "Names taken out: 12 posts" in text and "chip name: 1 post" in text
+tests["two accounts are added up, swaps are not"] = "12 posts" in subject and "two accounts" in text and "In all 12 posts, the post's own author made the change." in text and "In 1 other post, an alternate name" in text and "Names taken out: 12 posts" in text and "chip name: 1 post" in text
 tests["a cut list says so"] = "5 of 6 posts shown." in body([post(n, f"p{n}", B, A) for n in range(1, 7)])[1]
 import post_ideas
 from PIL import Image, ImageDraw
@@ -81,12 +81,15 @@ def fake(repos):
     post_ideas.evidence.gh = lambda path: (repos if "/repos?" in path else {"author": {"login": "z"}, "commit": {"message": "m"}}, None, None)
     return list(post_ideas.bare_accounts(commit))
 got = fake([own, {**own, "name": "x", "fork": True}])
-tests["an account with only a hello-world is an odd find"] = len(got) == 1 and "hello-world, it's from 2017, and it's nearly empty. Its description: “My first”." in got[0][0]["public"][0]
+tests["an account with only a hello-world is an odd find"] = len(got) == 1 and "hello-world, it's from 2017, and it's nearly empty. Its description: “My first”." in got[0][1][1][0]
+tests["it is only for the owner's copy"] = got[0][0]["public"] is None and post_ideas.odd_one("x", got) is None
 tests["an account with real projects is not"] = fake([own, {**own, "name": "engine", "size": 900}]) == [] and fake([{**own, "size": 900}]) == []
 post_ideas.evidence.gh = real_gh
 import context, said
 tests["code that states the pair counts"] = all(said.pairs(x, n) for x, n in [("The driver/scheduler labels this H200 device L20X.", "L20X"), ("# note hard code for h200 as h200 is detected as L20X in aistudio", "L20X"),
-    ("8 × NVIDIA B300（设备报告名 L20D，compute capability 10.3）", "L20D"), ("NVIDIA H200, 143771 MiB (reported as `NVIDIA L20X`)", "L20X"), ("(B300 / B30Z): the hf backend fails", "B30Z")])
+    ("8 × NVIDIA B300（设备报告名 L20D，compute capability 10.3）", "L20D"), ("NVIDIA H200, 143771 MiB (reported as `NVIDIA L20X`)", "L20X"), ("4 NVIDIA B300 (B30Z, sm_103a)", "B30Z"), ("Verified on Node_H200 (L20X sm_89)", "L20X")])
+tests["a slash or -class does not state the pair"] = not any(said.pairs(x, n) for x, n in [("(B300 / B30Z): the hf backend fails", "B30Z"), ("on L20X/H200 cu129 builds", "L20X"), ("gpu_type: NVIDIA L20X (H200-class)", "L20X")])
+tests["every saved line still counts"] = all(r["denies"] or said.pairs(r["line"], r["name"]) for r in said.load())
 tests["lists and claims about something else do not"] = not any(said.pairs(x, n) for x, n in [("{'h800': 1024, 'l20y': 1024, 'h200': 1024}", "L20Y"), ('"l20y" in device_name or "h800" in device_name', "L20Y"), ("(?:A800|H200|B300|B30Z|GB200)", "B30Z"), ("'NVIDIA L20X', 'H200', 'x'", "L20X")])
 tests["a line that says it is not the chip is a denial"] = said.denies("NVIDIA L20X 141GB (reports as `NVIDIA L20X`; **not** a true H200)", "L20X") and not said.denies("L20X is the H200", "L20X")
 some = [{"name": "L20X", "repo": r, "denies": d} for r, d in (("a/a", False), ("b/b", False), ("b/b", True))]
@@ -106,7 +109,7 @@ def tree(kept_too, alias_left=False):
         return {"parents": [{"sha": "old"}]}, None, None
     context.evidence.gh = gh
     return context.kept({"repo": "a/b", "sha": "new", "dropped": [{"path": f"g/a/{i}.json", "name": ["L20X"]} for i in range(3)]})
-tests["only the alternate names deleted"] = tree(True) == (12, 3, ["H200"])
+tests["only the alternate names deleted"] = tree(True) == (12, 3, ["H200"], "g")
 tests["not said when others went or an alternate name stayed"] = tree(False) is None and tree(True, True) is None
 context.evidence.gh = real_gh
 AI = context.MACHINES["AIStudio"]["match"]
@@ -117,10 +120,14 @@ tests["real names: a burst counts, one does not"] = body(real)[0] is not None an
 
 lo, hi = dt.date(2026, 12, 14), dt.date(2026, 12, 20)
 runs = [{"day": f"2026-12-{d}", "gaps": []} for d in range(15, 22)]
-tests["complete week passes"] = pi.unchecked(lo, hi, {"day": "2026-12-21"}, runs) == []
-tests["missing day holds"] = len(pi.unchecked(lo, hi, {"day": "2026-12-21"}, runs[1:])) == 1
-tests["unchecked repo holds"] = len(pi.unchecked(lo, hi, {"day": "2026-12-21"}, runs[1:] + [{"day": "2026-12-15", "gaps": ["x: name edits NOT CHECKED (404)"]}])) == 1
-tests["stale file check holds"] = len(pi.unchecked(lo, hi, {"day": "2026-12-20"}, runs)) == 1
+ok = {"files": {"day": "2026-12-21", "unread": []}, "heads": dict.fromkeys(tracker.REPOS, "x")}
+tests["complete week passes"] = pi.unchecked(lo, hi, ok, runs) == []
+tests["a repo whose files were not read holds"] = len(pi.unchecked(lo, hi, ok | {"files": {"day": "2026-12-21", "unread": ["a/b: commits not checked"]}}, runs)) == 1
+tests["a commit never read holds, only in its week"] = [len(pi.unchecked(lo, hi, ok | {"file_gaps": [{"day": d, "what": "x"}]}, runs)) for d in ("2026-12-14", "2026-12-18", "2026-12-21", "2026-12-22")] == [0, 1, 1, 0]
+tests["a repo with no starting commit holds"] = len(pi.unchecked(lo, hi, ok | {"heads": dict.fromkeys(tracker.REPOS[1:], "x")}, runs)) == 1
+tests["missing day holds"] = len(pi.unchecked(lo, hi, ok, runs[1:])) == 1
+tests["unchecked repo holds"] = len(pi.unchecked(lo, hi, ok, runs[1:] + [{"day": "2026-12-15", "gaps": ["x: name edits NOT CHECKED (404)"]}])) == 1
+tests["stale file check holds"] = len(pi.unchecked(lo, hi, ok | {"files": {"day": "2026-12-20", "unread": []}}, runs)) == 1
 
 import systems
 ENV = "GPU 0: NVIDIA L20X\nPython platform : Linux-5.10.134-16.103.al8.x86_64-x86_64-with-glibc2.35\n"
@@ -135,7 +142,16 @@ fake[0]["version"] = "5.15.0-1-generic"
 mixed = pi.ran_on(["L20X"], lo, hi)
 fake[1]["created"] = "2026-12-15"
 tests["systems: all, most, new, none"] = "from 3 accounts" in all_same[0] and "All 6 kernels are builds of Alibaba Cloud Linux, which anyone can install." in all_same[0] and "5 of the kernels are" in mixed[0] and len(mixed) == 1 and len(pi.ran_on(["L20X"], lo, hi)) == 2 and pi.ran_on(["H200"], lo, dt.date(2026, 12, 14)) == []
+fake[1]["created"] = "2026-12-01"
+fake += [dict(fake[2], url=f"https://github.com/a/b/issues/{n}", chip="H20Z", version=v) for n, v in ((7, "5.15.0-1-generic"), (8, "5.15.0-1-generic"))]
+tests["other alternate names are mentioned"] = "Another 2 issues name H20Z and show a kernel version, and none of those kernels is a build of Alibaba Cloud Linux. That does not" in pi.ran_on(["L20X"], lo, hi)[0]
+fake[-1]["version"] = fake[2]["version"]
+tests["and how many are on the same system"] = "and 1 of those kernels" in pi.ran_on(["L20X"], lo, hi)[0].replace("\n", " ")
 systems.load = real_load
+c = {"repo": "o/r", "sha": "1" * 40, "date": "2026-12-15T00:00:00Z", "subject": "docs: tidy", "changed": 60, "gone": ["L20D", "L20X"], "matches": [{"kind": "removed", "name": ["L20X"], "before": "Ran on L20X here.", "after": "Ran on here.", "path": "a.md"}],
+     "dropped": [{"path": f"g/{d}/{n}.json", "name": ["L20X"]} for d in "ab" for n in range(3)]}
+text = html.unescape(re.sub("<[^>]+>", "", pi.write(*WEEK, [], [], [c])[1]))
+tests["a commit's title, size and every alternate name"] = "a commit titled “docs: tidy” took L20D and L20X out of files in r. It changed 60 files in all." in text and "deleted 6 files, in 2 folders," in text
 tests["every saved system post has an account code"] = all(re.fullmatch(r"[0-9a-f]{10}", r.get("account", "")) for r in systems.load())
 tests["only systems anyone can install say so"] = systems.note("Alibaba Cloud Linux") != "" and systems.note(systems.OTHER) == "" and all(not systems.note(m["name"]) for m in systems.MARKS if "jd" in m["mark"])
 

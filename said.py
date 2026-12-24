@@ -30,11 +30,13 @@ def pairs(line, name):
     """Does this line itself join the name to the chip, with only linking words or punctuation between them?"""
     chip = chipnames.MAPPING[name]
     for a, b in ((name, chip), (chip, name)):
-        for m in re.finditer(rf"(?i)(?<![A-Za-z0-9]){a}(?![A-Za-z0-9])((?:(?!{a}|{b}).){{1,60}})(?<![A-Za-z0-9]){b}(?![A-Za-z0-9])", line):
+        for m in re.finditer(rf"(?i)(?<![A-Za-z0-9]){a}(?![A-Za-z0-9]|-(?:class|like))((?:(?!{a}|{b}).){{1,60}})(?<![A-Za-z0-9]){b}(?![A-Za-z0-9]|-(?:class|like))", line):
             gap = m[1]
             words = re.findall(r"[^\W\d_][\w.-]*", gap.lower())
             if "|" in gap or '": "' in gap or re.fullmatch(r"[\s,'\"]*(?:nvidia)?[\s,'\"]*", gap, re.I) and "," in gap:
                 continue  # a list of chips, not a statement
+            if "/" in gap and not set(words) - {"nvidia"}:
+                continue  # "L20X / H200" can mean either one
             if re.search(r"\d", re.sub(r"\d+ ?(?:MiB|GB)", "", gap)) or not all(w.strip(".-") in JOIN for w in words):
                 continue
             return True

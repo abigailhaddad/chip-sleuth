@@ -16,7 +16,7 @@ lead_burst:
   one: "On {day}, {who} account took NVIDIA chip names out of {posts} GitHub posts between {start} and {end} UTC ({eastern})."
   many: "On {day}, {who} accounts took NVIDIA chip names out of {posts} GitHub posts between {start} and {end} UTC ({eastern})."
 lead_files:
-  one: "On {day}, a commit took {names} out of files in {repos}."
+  one: "On {day}, a commit titled “{title}” took {names} out of files in {repos}. It changed {changed} files in all."
   many: "{n} commits took NVIDIA chip names out of files in {repos}."
 lead_removed:
   one: "In 1 {other}GitHub post, an NVIDIA chip name was taken out."
@@ -95,7 +95,6 @@ odd:
   link: See it
   alt_edit: "Screenshot of GitHub's edit history for {what}, with the removed words crossed out in red and the new words in green."
   alt_left: "Screenshot of {what}, with a red box around the word {word}."
-  alt_hello: "Screenshot of the account's list of repositories, with a red box around {name}."
 trend:
   heading: "Where {name} is turning up"
   text: "{name}, said to mean the {chip}, was named in {n} GitHub posts opened in {month}, against {m} in {before}."
@@ -134,10 +133,11 @@ offline: The post has since been deleted.
 commit: "commit {sha}"
 lines_shown: "{shown} of {n} changed lines shown."
 dropped_one: "The same commit deleted 1 file that contained {names}."
-dropped_many: "The same commit deleted {n} files that contained {names}."
+dropped_many: "The same commit deleted {n} files, in {folders}, that contained {names}."
+folders: {one: 1 folder, many: "{n} folders"}
 reason: "{link} says: “{sentence}”"
 pull: "The pull request"
-kept: "Before that, the project had {n} files of this kind. Only the {gone} naming {names} were deleted. The ones kept include files naming {kept}."
+kept: "Before the commit, {folder} held {n} files like these. The {gone} it deleted named {names}. The ones it kept include files naming {kept}."
 by_author:
   one: The post's own author made the change.
   all: "In all {n} posts, the post's own author made the change."
@@ -160,8 +160,10 @@ said:
   new: "New this week: {link} says “{line}”"
 
 systems:
-  all: "{n} public GitHub issues, from {accounts} accounts, name {names} as the GPU and also show the version of the Linux kernel, the core of the operating system. All {n} kernels are builds of {system}. That does not show who was using the computers or where they were."
-  most: "{n} public GitHub issues, from {accounts} accounts, name {names} as the GPU and also show the version of the Linux kernel, the core of the operating system. {k} of the kernels are builds of {system}. That does not show who was using the computers or where they were."
+  all: "{n} public GitHub issues, from {accounts} accounts, name {names} as the GPU and also show the version of the Linux kernel, the core of the operating system. All {n} kernels are builds of {system}.{others} That does not show who was using the computers or where they were."
+  most: "{n} public GitHub issues, from {accounts} accounts, name {names} as the GPU and also show the version of the Linux kernel, the core of the operating system. {k} of the kernels are builds of {system}.{others} That does not show who was using the computers or where they were."
+  others_none: " Another {n} issues name {names} and show a kernel version, and none of those kernels is a build of {system}."
+  others_some: " Another {n} issues name {names} and show a kernel version, and {k} of those kernels are builds of {system}."
   link: See the issues
   new: "New this week: {link} names {name}, and its Linux kernel is a build of {system}."
 
