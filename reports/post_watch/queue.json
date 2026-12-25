@@ -22,5 +22,21 @@
   "status": "ok",
   "tries": 1,
   "reported": false
+ },
+ "https://github.com/vllm-project/vllm/pull/77379": {
+  "need": [],
+  "title": "zexplorerhj took L20X out of vllm #77379",
+  "copy": "https://web.archive.org/web/20261225032639/https://github.com/vllm-project/vllm/pull/77379",
+  "status": "ok",
+  "tries": 1,
+  "reported": false
+ },
+ "https://github.com/vllm-project/vllm-omni/pull/12964": {
+  "need": [],
+  "title": "ZJLi2013 took L20X out of vllm-omni #12964",
+  "copy": "https://web.archive.org/web/20261225032640/https://github.com/vllm-project/vllm-omni/pull/12964",
+  "status": "ok",
+  "tries": 1,
+  "reported": false
  }
 }
