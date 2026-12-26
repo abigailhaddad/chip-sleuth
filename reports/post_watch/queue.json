@@ -76,9 +76,9 @@
    "[Just Relax][Test 97] test(tools): remove skip-only Gitleaks rule tests"
   ],
   "title": "L20Y taken out of 1 file in Relax",
-  "copy": null,
-  "status": "pending",
-  "tries": 3,
+  "copy": "https://web.archive.org/web/20261226165911/https://github.com/redai-studio/Relax/pull/1417",
+  "status": "ok",
+  "tries": 4,
   "reported": false,
   "told_unfinished": true
  },
@@ -95,9 +95,9 @@
    "liziye627-design"
   ],
   "title": "L20Y taken out of 1 file in Relax",
-  "copy": null,
-  "status": "pending",
-  "tries": 3,
+  "copy": "https://web.archive.org/web/20261226165910/https://github.com/liziye627-design",
+  "status": "ok",
+  "tries": 4,
   "reported": false,
   "told_unfinished": true
  },
