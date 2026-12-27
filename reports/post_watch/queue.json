@@ -80,7 +80,7 @@
   "status": "ok",
   "tries": 4,
   "reported": false,
-  "told_unfinished": true
+  "told_unfinished": false
  },
  "https://github.com/redai-studio/Relax/pull/1417/files": {
   "need": [],
@@ -99,7 +99,7 @@
   "status": "ok",
   "tries": 4,
   "reported": false,
-  "told_unfinished": true
+  "told_unfinished": false
  },
  "https://github.com/SigureMo": {
   "need": [
@@ -128,6 +128,86 @@
   "copy": "https://web.archive.org/web/20261226033505/https://github.com/vllm-project/vllm-omni/pull/12418",
   "status": "ok",
   "tries": 1,
+  "reported": false
+ },
+ "https://arxiv.org/html/2612.41334": {
+  "need": [
+   "H20Z"
+  ],
+  "title": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
+  "copy": "https://web.archive.org/web/20261227025628/https://arxiv.org/html/2612.41334",
+  "status": "ok",
+  "tries": 1,
+  "reported": false
+ },
+ "https://arxiv.org/abs/2612.41334": {
+  "need": [
+   "2612.41334"
+  ],
+  "title": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
+  "copy": "https://web.archive.org/web/20261227025614/https://arxiv.org/abs/2612.41334",
+  "status": "ok",
+  "tries": 1,
+  "reported": false
+ },
+ "https://arxiv.org/pdf/2612.41334": {
+  "need": [
+   "%PDF"
+  ],
+  "title": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
+  "copy": "https://web.archive.org/web/20261227025633/https://arxiv.org/pdf/2612.41334",
+  "status": "ok",
+  "tries": 1,
+  "reported": false
+ },
+ "https://arxiv.org/html/2612.41338": {
+  "need": [
+   "L20Z"
+  ],
+  "title": "CDLM-Solver: Continuous Diffusion Language Models Can Generate One Thousand Tokens in 16 Steps",
+  "copy": "https://web.archive.org/web/20261227025735/https://arxiv.org/html/2612.41338",
+  "status": "ok",
+  "tries": 2,
+  "reported": false
+ },
+ "https://arxiv.org/abs/2612.41338": {
+  "need": [
+   "2612.41338"
+  ],
+  "title": "CDLM-Solver: Continuous Diffusion Language Models Can Generate One Thousand Tokens in 16 Steps",
+  "copy": "https://web.archive.org/web/20261227025736/https://arxiv.org/abs/2612.41338",
+  "status": "ok",
+  "tries": 2,
+  "reported": false
+ },
+ "https://arxiv.org/pdf/2612.41338": {
+  "need": [
+   "%PDF"
+  ],
+  "title": "CDLM-Solver: Continuous Diffusion Language Models Can Generate One Thousand Tokens in 16 Steps",
+  "copy": "https://web.archive.org/web/20261227025844/https://arxiv.org/pdf/2612.41338",
+  "status": "ok",
+  "tries": 3,
+  "reported": false
+ },
+ "https://raw.githubusercontent.com/QwenAudio/Qwen-Audio-Jev/8786e66a9ecedab19e0478c2573f39f8839bd21c/docs/vllm.md": {
+  "need": [
+   "L20Z"
+  ],
+  "title": "QwenAudio/Qwen-Audio-Jev: docs/vllm.md now names L20Z",
+  "copy": "https://web.archive.org/web/20261227025758/https://raw.githubusercontent.com/QwenAudio/Qwen-Audio-Jev/8786e66a9ecedab19e0478c2573f39f8839bd21c/docs/vllm.md",
+  "status": "ok",
+  "tries": 2,
+  "reported": false
+ },
+ "https://raw.githubusercontent.com/QwenAudio/Qwen-Audio-Jev/0f8d877ff5dcbb97a782b47bdb0ef2cc11883a69/docs/vllm.md": {
+  "need": [
+   "L20Z"
+  ],
+  "title": "QwenAudio/Qwen-Audio-Jev: docs/vllm.md now names L20Z",
+  "copy": "https://web.archive.org/web/20261227025803/https://raw.githubusercontent.com/QwenAudio/Qwen-Audio-Jev/0f8d877ff5dcbb97a782b47bdb0ef2cc11883a69/docs/vllm.md",
+  "status": "ok",
+  "tries": 2,
   "reported": false
  }
 }
