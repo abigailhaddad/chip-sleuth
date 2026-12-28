@@ -209,5 +209,25 @@
   "status": "ok",
   "tries": 2,
   "reported": false
+ },
+ "https://raw.githubusercontent.com/QwenAudio/Qwen-Audio-Jev/ec467189d3eacf73b044e36f6e9c998cf7045f13/finetune/ms_swift/README.md": {
+  "need": [
+   "L20Z"
+  ],
+  "title": "QwenAudio/Qwen-Audio-Jev: finetune/ms_swift/README.md now names L20Z",
+  "copy": "https://web.archive.org/web/20261228032336/https://raw.githubusercontent.com/QwenAudio/Qwen-Audio-Jev/ec467189d3eacf73b044e36f6e9c998cf7045f13/finetune/ms_swift/README.md",
+  "status": "ok",
+  "tries": 1,
+  "reported": false
+ },
+ "https://raw.githubusercontent.com/QwenAudio/Qwen-Audio-Jev/14af1fe085b59bc8e6d638a02460ffb51f2670da/finetune/ms_swift/README.md": {
+  "need": [
+   "L20Z"
+  ],
+  "title": "QwenAudio/Qwen-Audio-Jev: finetune/ms_swift/README.md now names L20Z",
+  "copy": "https://web.archive.org/web/20261228032331/https://raw.githubusercontent.com/QwenAudio/Qwen-Audio-Jev/14af1fe085b59bc8e6d638a02460ffb51f2670da/finetune/ms_swift/README.md",
+  "status": "ok",
+  "tries": 1,
+  "reported": false
  }
 }
