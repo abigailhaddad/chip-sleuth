@@ -1,4 +1,9 @@
 id,date,terms,title
+2612.41338,2026-12-24,L20Z,CDLM-Solver: Continuous Diffusion Language Models Can Generate One Thousand Tokens in 16 Steps
+2612.41334,2026-12-24,H20Z,NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale
+2612.32891,2026-12-20,L20X,InfiniRUA: Asynchronous Context Compaction for Continuous Robot Use
+2612.30585,2026-12-18,L20X,ASPECT: Agent-Specific Parameter-Efficient Core Tuning for Multi-Agent LLM Workflows
+2612.31016,2026-12-18,L20X,Incoherent Feedback: Eliminating Residual-Stream Massive Activations in Orthogonalized Pretraining
 2612.18884,2026-12-18,B30Z,The QUBRICS Collection of the most luminous quasars at 2.5<z < 5
 2612.29342,2026-12-17,B20Z,SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation
 2612.26017,2026-12-16,L20X,Evidence-Driven Discovery Loops for AI-Train-AI: From Trials to Better Decisions
