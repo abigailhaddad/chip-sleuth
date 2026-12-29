@@ -295,9 +295,9 @@
    "L20X"
   ],
   "title": "InferMatrixLab/InferRSI: tests/harness/test_gpu_s1_screening.py now names L20X",
-  "copy": null,
-  "status": "pending",
-  "tries": 3,
+  "copy": "https://web.archive.org/web/20261229191034/https://raw.githubusercontent.com/InferMatrixLab/InferRSI/46bbb3f956ab9d109ab4a48e00a191bd39c58a05/tests/harness/test_gpu_s1_screening.py",
+  "status": "ok",
+  "tries": 4,
   "reported": false,
   "told_unfinished": true
  }
