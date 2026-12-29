@@ -93,6 +93,7 @@ GPU-部署Qwen3.8-Flash-Next模型
 GPU-部署Qwen3.5模型
 GPU-部署Qwen3模型
 GLM系列模型
+GPU-部署GLM-5.4模型
 GPU-部署GLM-5.3模型
 GPU-部署GLM-5.3-Flash模型
 GPU-部署GLM-5.2模型

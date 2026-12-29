@@ -229,5 +229,76 @@
   "status": "ok",
   "tries": 1,
   "reported": false
+ },
+ "https://raw.githubusercontent.com/sgl-project/sglang/f89fe6e9ce0425ba7a7b547abce43ccde9b79fd3/test/registered/kernels/benchmark/kvcache/bench_hisparse_spec.py": {
+  "need": [
+   "L20Y"
+  ],
+  "title": "sgl-project/sglang: test/registered/kernels/benchmark/kvcache/bench_hisparse_spec.py now names L20Y",
+  "copy": "https://web.archive.org/web/20261229050236/https://raw.githubusercontent.com/sgl-project/sglang/f89fe6e9ce0425ba7a7b547abce43ccde9b79fd3/test/registered/kernels/benchmark/kvcache/bench_hisparse_spec.py",
+  "status": "ok",
+  "tries": 1,
+  "reported": false
+ },
+ "https://raw.githubusercontent.com/vllm-project/vllm-omni/f184658962af3137378930010b1e0d13b630ee35/docs/serving/realtime_duplex_api.md": {
+  "need": [
+   "L20X"
+  ],
+  "title": "vllm-project/vllm-omni: docs/serving/realtime_duplex_api.md now names L20X",
+  "copy": "https://web.archive.org/web/20261229050239/https://raw.githubusercontent.com/vllm-project/vllm-omni/f184658962af3137378930010b1e0d13b630ee35/docs/serving/realtime_duplex_api.md",
+  "status": "ok",
+  "tries": 1,
+  "reported": false
+ },
+ "https://raw.githubusercontent.com/vllm-project/vllm-omni/060778d5fa26edc1cdc725f30436e4c9970ce4d7/recipes/SandAI/MAGI-2-preview/README.md": {
+  "need": [
+   "L20X"
+  ],
+  "title": "vllm-project/vllm-omni: recipes/SandAI/MAGI-2-preview/README.md now names L20X",
+  "copy": "https://web.archive.org/web/20261229050449/https://raw.githubusercontent.com/vllm-project/vllm-omni/060778d5fa26edc1cdc725f30436e4c9970ce4d7/recipes/SandAI/MAGI-2-preview/README.md",
+  "status": "ok",
+  "tries": 2,
+  "reported": false
+ },
+ "https://raw.githubusercontent.com/InferMatrixLab/InferRSI/46bbb3f956ab9d109ab4a48e00a191bd39c58a05/src/inferrsi/harness/executor/serving/gpu_s1/contracts.py": {
+  "need": [
+   "L20X"
+  ],
+  "title": "InferMatrixLab/InferRSI: src/inferrsi/harness/executor/serving/gpu_s1/contracts.py now names L20X",
+  "copy": "https://web.archive.org/web/20261229050337/https://raw.githubusercontent.com/InferMatrixLab/InferRSI/46bbb3f956ab9d109ab4a48e00a191bd39c58a05/src/inferrsi/harness/executor/serving/gpu_s1/contracts.py",
+  "status": "ok",
+  "tries": 2,
+  "reported": false
+ },
+ "https://raw.githubusercontent.com/InferMatrixLab/InferRSI/46bbb3f956ab9d109ab4a48e00a191bd39c58a05/src/inferrsi/harness/executor/serving/gpu_s1/specs.py": {
+  "need": [
+   "L20X"
+  ],
+  "title": "InferMatrixLab/InferRSI: src/inferrsi/harness/executor/serving/gpu_s1/specs.py now names L20X",
+  "copy": "https://web.archive.org/web/20261229050752/https://raw.githubusercontent.com/InferMatrixLab/InferRSI/46bbb3f956ab9d109ab4a48e00a191bd39c58a05/src/inferrsi/harness/executor/serving/gpu_s1/specs.py",
+  "status": "ok",
+  "tries": 3,
+  "reported": false
+ },
+ "https://raw.githubusercontent.com/InferMatrixLab/InferRSI/46bbb3f956ab9d109ab4a48e00a191bd39c58a05/tests/harness/test_gpu_s1_adaptive.py": {
+  "need": [
+   "L20X"
+  ],
+  "title": "InferMatrixLab/InferRSI: tests/harness/test_gpu_s1_adaptive.py now names L20X",
+  "copy": "https://web.archive.org/web/20261229050808/https://raw.githubusercontent.com/InferMatrixLab/InferRSI/46bbb3f956ab9d109ab4a48e00a191bd39c58a05/tests/harness/test_gpu_s1_adaptive.py",
+  "status": "ok",
+  "tries": 3,
+  "reported": false
+ },
+ "https://raw.githubusercontent.com/InferMatrixLab/InferRSI/46bbb3f956ab9d109ab4a48e00a191bd39c58a05/tests/harness/test_gpu_s1_screening.py": {
+  "need": [
+   "L20X"
+  ],
+  "title": "InferMatrixLab/InferRSI: tests/harness/test_gpu_s1_screening.py now names L20X",
+  "copy": null,
+  "status": "pending",
+  "tries": 3,
+  "reported": false,
+  "told_unfinished": true
  }
 }
