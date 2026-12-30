@@ -317,8 +317,8 @@
   ],
   "title": "Incoherent Feedback: Eliminating Massive Activations at Softmax Boundaries",
   "copy": "https://web.archive.org/web/20261230035054/https://arxiv.org/abs/2612.31016v1",
-  "status": "pending",
-  "tries": 2,
+  "status": "ok",
+  "tries": 3,
   "reported": false,
   "told_unfinished": true
  },
@@ -329,7 +329,7 @@
   "title": "Incoherent Feedback: Eliminating Massive Activations at Softmax Boundaries",
   "copy": null,
   "status": "pending",
-  "tries": 2,
+  "tries": 3,
   "reported": false,
   "told_unfinished": true
  },
@@ -340,7 +340,7 @@
   "title": "Incoherent Feedback: Eliminating Massive Activations at Softmax Boundaries",
   "copy": null,
   "status": "pending",
-  "tries": 2,
+  "tries": 3,
   "reported": false,
   "told_unfinished": true
  },
@@ -361,16 +361,16 @@
   "title": "openbmb/MiniCPM-o-5_5: B200 removed",
   "copy": null,
   "status": "pending",
-  "tries": 2,
+  "tries": 3,
   "reported": false,
   "told_unfinished": true
  },
  "https://huggingface.co/openbmb/MiniCPM-o-5_5/commit/113c3b35cb1a58d891eb60adc578d11727515fe8": {
   "need": [],
   "title": "openbmb/MiniCPM-o-5_5: B200 removed",
-  "copy": "https://web.archive.org/web/20261230035216/https://huggingface.co/openbmb/MiniCPM-o-5_5/commit/113c3b35cb1a58d891eb60adc578d11727515fe8",
+  "copy": null,
   "status": "pending",
-  "tries": 2,
+  "tries": 3,
   "reported": false,
   "told_unfinished": true
  },
@@ -387,16 +387,16 @@
   "title": "AsaHIXx took L20X out of sglang #44050",
   "copy": null,
   "status": "pending",
-  "tries": 2,
+  "tries": 3,
   "reported": false,
   "told_unfinished": true
  },
  "https://github.com/redai-studio/Relax/pull/1093#issuecomment-7861762543": {
   "need": [],
   "title": "SigureMo took B300 out of Relax #1093 (comment)",
-  "copy": "https://web.archive.org/web/20261230040114/https://github.com/redai-studio/Relax/pull/1093",
+  "copy": null,
   "status": "pending",
-  "tries": 2,
+  "tries": 3,
   "reported": false,
   "told_unfinished": true
  },
@@ -417,7 +417,7 @@
   "title": "L20X, L20D taken out of 2 files in WeftMoE",
   "copy": null,
   "status": "pending",
-  "tries": 2,
+  "tries": 3,
   "reported": false,
   "told_unfinished": true
  },
@@ -438,7 +438,7 @@
   "title": "L20X, L20D taken out of 2 files in WeftMoE",
   "copy": null,
   "status": "pending",
-  "tries": 2,
+  "tries": 3,
   "reported": false,
   "told_unfinished": true
  },
@@ -447,7 +447,7 @@
   "title": "yulangz took L20Y out of AReaL #1182",
   "copy": null,
   "status": "pending",
-  "tries": 1,
+  "tries": 2,
   "reported": false,
   "told_unfinished": true
  },
@@ -456,25 +456,25 @@
   "title": "yulangz took L20X out of AReaL #1613",
   "copy": null,
   "status": "pending",
-  "tries": 1,
+  "tries": 2,
   "reported": false,
   "told_unfinished": true
  },
  "https://github.com/areal-project/AReaL/pull/1765": {
   "need": [],
   "title": "yulangz took L20X out of AReaL #1765",
-  "copy": null,
+  "copy": "https://web.archive.org/web/20261230184627/https://github.com/areal-project/AReaL/pull/1765",
   "status": "pending",
-  "tries": 1,
+  "tries": 2,
   "reported": false,
   "told_unfinished": true
  },
  "https://github.com/areal-project/AReaL/pull/1890": {
   "need": [],
   "title": "yulangz took L20X out of AReaL #1890",
-  "copy": null,
+  "copy": "https://web.archive.org/web/20261230184719/https://github.com/areal-project/AReaL/pull/1890",
   "status": "pending",
-  "tries": 1,
+  "tries": 2,
   "reported": false,
   "told_unfinished": true
  },
@@ -489,9 +489,9 @@
  "https://github.com/yulangz/WeftMoE/pull/23": {
   "need": [],
   "title": "yulangz took L20D out of WeftMoE #23",
-  "copy": null,
-  "status": "pending",
-  "tries": 1,
+  "copy": "https://web.archive.org/web/20261230184751/https://github.com/yulangz/WeftMoE/pull/23",
+  "status": "ok",
+  "tries": 2,
   "reported": false,
   "told_unfinished": true
  },
@@ -500,7 +500,7 @@
   "title": "sitabulaixizawaluduo took L20D out of agenticrl-bench #18",
   "copy": "https://web.archive.org/web/20261230035634/https://github.com/eigent-ai/agenticrl-bench/pull/18",
   "status": "pending",
-  "tries": 1,
+  "tries": 2,
   "reported": false,
   "told_unfinished": true
  },
@@ -508,17 +508,17 @@
   "need": [],
   "title": "psv666 took L20X out of vllm-omni #13186 (comment)",
   "copy": "https://web.archive.org/web/20261230035710/https://github.com/vllm-project/vllm-omni/pull/13186",
-  "status": "pending",
-  "tries": 1,
+  "status": "ok",
+  "tries": 2,
   "reported": false,
   "told_unfinished": true
  },
  "https://github.com/redai-studio/Relax/pull/577": {
   "need": [],
   "title": "DrRyanHuang took L20Y out of Relax #577",
-  "copy": null,
+  "copy": "https://web.archive.org/web/20261230184821/https://github.com/redai-studio/Relax/pull/577",
   "status": "pending",
-  "tries": 1,
+  "tries": 2,
   "reported": false,
   "told_unfinished": true
  }
