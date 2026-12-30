@@ -299,6 +299,227 @@
   "status": "ok",
   "tries": 4,
   "reported": false,
+  "told_unfinished": false
+ },
+ "https://arxiv.org/html/2612.31016v1": {
+  "need": [
+   "L20X"
+  ],
+  "title": "Incoherent Feedback: Eliminating Massive Activations at Softmax Boundaries",
+  "copy": "https://web.archive.org/web/20261230035033/https://arxiv.org/html/2612.31016v1",
+  "status": "ok",
+  "tries": 1,
+  "reported": false
+ },
+ "https://arxiv.org/abs/2612.31016v1": {
+  "need": [
+   "2612.31016"
+  ],
+  "title": "Incoherent Feedback: Eliminating Massive Activations at Softmax Boundaries",
+  "copy": "https://web.archive.org/web/20261230035054/https://arxiv.org/abs/2612.31016v1",
+  "status": "pending",
+  "tries": 2,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://arxiv.org/pdf/2612.31016v1": {
+  "need": [
+   "%PDF"
+  ],
+  "title": "Incoherent Feedback: Eliminating Massive Activations at Softmax Boundaries",
+  "copy": null,
+  "status": "pending",
+  "tries": 2,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://arxiv.org/abs/2612.31016v2": {
+  "need": [
+   "2612.31016"
+  ],
+  "title": "Incoherent Feedback: Eliminating Massive Activations at Softmax Boundaries",
+  "copy": null,
+  "status": "pending",
+  "tries": 2,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://arxiv.org/pdf/2612.31016v2": {
+  "need": [
+   "%PDF"
+  ],
+  "title": "Incoherent Feedback: Eliminating Massive Activations at Softmax Boundaries",
+  "copy": "https://web.archive.org/web/20261230035202/https://arxiv.org/pdf/2612.31016v2",
+  "status": "ok",
+  "tries": 1,
+  "reported": false
+ },
+ "https://huggingface.co/openbmb/MiniCPM-o-5_5/raw/1dd15f1e2e016691c984fb60584890cbbe111e0c/README.md": {
+  "need": [
+   "B200"
+  ],
+  "title": "openbmb/MiniCPM-o-5_5: B200 removed",
+  "copy": null,
+  "status": "pending",
+  "tries": 2,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://huggingface.co/openbmb/MiniCPM-o-5_5/commit/113c3b35cb1a58d891eb60adc578d11727515fe8": {
+  "need": [],
+  "title": "openbmb/MiniCPM-o-5_5: B200 removed",
+  "copy": "https://web.archive.org/web/20261230035216/https://huggingface.co/openbmb/MiniCPM-o-5_5/commit/113c3b35cb1a58d891eb60adc578d11727515fe8",
+  "status": "pending",
+  "tries": 2,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://github.com/yulangz/WeftMoE/pull/9": {
+  "need": [],
+  "title": "yulangz took L20X out of WeftMoE #9",
+  "copy": "https://web.archive.org/web/20261230040014/https://github.com/yulangz/WeftMoE/pull/9",
+  "status": "ok",
+  "tries": 2,
+  "reported": false
+ },
+ "https://github.com/sgl-project/sglang/pull/44050": {
+  "need": [],
+  "title": "AsaHIXx took L20X out of sglang #44050",
+  "copy": null,
+  "status": "pending",
+  "tries": 2,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://github.com/redai-studio/Relax/pull/1093#issuecomment-7861762543": {
+  "need": [],
+  "title": "SigureMo took B300 out of Relax #1093 (comment)",
+  "copy": "https://web.archive.org/web/20261230040114/https://github.com/redai-studio/Relax/pull/1093",
+  "status": "pending",
+  "tries": 2,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://github.com/yulangz/WeftMoE/commit/bfea9fb562762e553ae7d7e7370f2d06aaae9b27.diff": {
+  "need": [
+   "B300",
+   "L20D",
+   "L20X"
+  ],
+  "title": "L20X, L20D taken out of 2 files in WeftMoE",
+  "copy": "https://web.archive.org/web/20261230035415/https://github.com/yulangz/WeftMoE/commit/bfea9fb562762e553ae7d7e7370f2d06aaae9b27.diff",
+  "status": "ok",
+  "tries": 1,
+  "reported": false
+ },
+ "https://github.com/yulangz/WeftMoE/commit/bfea9fb562762e553ae7d7e7370f2d06aaae9b27": {
+  "need": [],
+  "title": "L20X, L20D taken out of 2 files in WeftMoE",
+  "copy": null,
+  "status": "pending",
+  "tries": 2,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://raw.githubusercontent.com/yulangz/WeftMoE/6053b7b1f925ceb09aaede420f998d33c20a4c8e/docs/benchmarks.md": {
+  "need": [
+   "L20X"
+  ],
+  "title": "L20X, L20D taken out of 2 files in WeftMoE",
+  "copy": "https://web.archive.org/web/20261230035428/https://raw.githubusercontent.com/yulangz/WeftMoE/6053b7b1f925ceb09aaede420f998d33c20a4c8e/docs/benchmarks.md",
+  "status": "ok",
+  "tries": 1,
+  "reported": false
+ },
+ "https://raw.githubusercontent.com/yulangz/WeftMoE/6053b7b1f925ceb09aaede420f998d33c20a4c8e/docs/blackwell.md": {
+  "need": [
+   "L20D"
+  ],
+  "title": "L20X, L20D taken out of 2 files in WeftMoE",
+  "copy": null,
+  "status": "pending",
+  "tries": 2,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://github.com/areal-project/AReaL/pull/1182": {
+  "need": [],
+  "title": "yulangz took L20Y out of AReaL #1182",
+  "copy": null,
+  "status": "pending",
+  "tries": 1,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://github.com/areal-project/AReaL/pull/1613": {
+  "need": [],
+  "title": "yulangz took L20X out of AReaL #1613",
+  "copy": null,
+  "status": "pending",
+  "tries": 1,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://github.com/areal-project/AReaL/pull/1765": {
+  "need": [],
+  "title": "yulangz took L20X out of AReaL #1765",
+  "copy": null,
+  "status": "pending",
+  "tries": 1,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://github.com/areal-project/AReaL/pull/1890": {
+  "need": [],
+  "title": "yulangz took L20X out of AReaL #1890",
+  "copy": null,
+  "status": "pending",
+  "tries": 1,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://github.com/areal-project/AReaL/pull/1891": {
+  "need": [],
+  "title": "yulangz took L20D, L20X out of AReaL #1891",
+  "copy": "https://web.archive.org/web/20261230035620/https://github.com/areal-project/AReaL/pull/1891",
+  "status": "ok",
+  "tries": 1,
+  "reported": false
+ },
+ "https://github.com/yulangz/WeftMoE/pull/23": {
+  "need": [],
+  "title": "yulangz took L20D out of WeftMoE #23",
+  "copy": null,
+  "status": "pending",
+  "tries": 1,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://github.com/eigent-ai/agenticrl-bench/pull/18": {
+  "need": [],
+  "title": "sitabulaixizawaluduo took L20D out of agenticrl-bench #18",
+  "copy": "https://web.archive.org/web/20261230035634/https://github.com/eigent-ai/agenticrl-bench/pull/18",
+  "status": "pending",
+  "tries": 1,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://github.com/vllm-project/vllm-omni/pull/13186#issuecomment-8178573461": {
+  "need": [],
+  "title": "psv666 took L20X out of vllm-omni #13186 (comment)",
+  "copy": "https://web.archive.org/web/20261230035710/https://github.com/vllm-project/vllm-omni/pull/13186",
+  "status": "pending",
+  "tries": 1,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://github.com/redai-studio/Relax/pull/577": {
+  "need": [],
+  "title": "DrRyanHuang took L20Y out of Relax #577",
+  "copy": null,
+  "status": "pending",
+  "tries": 1,
+  "reported": false,
   "told_unfinished": true
  }
 }

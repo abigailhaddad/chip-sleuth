@@ -1,6 +1,6 @@
 # Commerce's Entity List. Written by entity_list.py; do not edit. newer_rules: published after as_of, so their changes are not in entries; see not_yet_in_regulation.
-as_of: '2026-12-23'
-source: https://www.ecfr.gov/on/2026-12-23/title-15/part-744/appendix-Supplement%20No.%204%20to%20Part%20744
+as_of: '2026-12-28'
+source: https://www.ecfr.gov/on/2026-12-28/title-15/part-744/appendix-Supplement%20No.%204%20to%20Part%20744
 count: 3472
 rows_not_read:
 - 1 For this entity, “items subject to the EAR” includes foreign-produced items that are subject to the EAR under § 734.9(e)(1) of the EAR. See § 744.11(a)(2)(i) for related license requirements and lic

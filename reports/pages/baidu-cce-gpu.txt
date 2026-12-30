@@ -199,51 +199,6 @@ Python应用监控
 容器定时水平伸缩（CronHPA）
 CCE 集群节点弹性伸缩
 使用 cce-autoscaling-placeholder 实现秒级弹性伸缩
-云原生AI
-云原生AI概述
-队列管理
-新建队列
-删除队列
-修改队列
-逻辑队列和物理队列使用说明
-任务管理
-新建TensorFlow任务
-新建Pytorch任务
-新建Mxnet任务
-新建PaddlePaddle任务
-新建AITraining任务
-查看任务信息
-删除任务
-基于 NCCL的RDMA分布式训练示例
-数据集管理
-新建数据集
-操作数据集
-查看数据集
-删除数据集
-AI 加速套件
-AIAK 简介
-使用AIAK-Inference 加速推理业务
-使用 AIAK-Training 部署分布式训练任务
-使用AIAK-Training Pytorch版
-AI监控大盘
-NVIDIA芯片资源观测
-GPUManager组件
-AI Job Scheduler组件
-GPU工作负载资源
-GPU节点资源
-GPU资源池总览
-昇腾芯片资源观测
-昇腾节点资源
-昇腾工作负载资源
-昇腾资源池总览
-接入监控实例并开启采集任务
-GPU虚拟化
-GPU独占和共享说明
-单GPU容器共享多卡使用说明
-GPU虚拟化适配表
-MPS 最佳实践&注意事项
-共享GPU场景下的镜像构建注意事项
-关闭节点显存共享功能注意事项
 组件管理
 组件概述
 CCE GPU Manager 说明
@@ -549,51 +504,6 @@ Python应用监控
 容器定时水平伸缩（CronHPA）
 CCE 集群节点弹性伸缩
 使用 cce-autoscaling-placeholder 实现秒级弹性伸缩
-云原生AI
-云原生AI概述
-队列管理
-新建队列
-删除队列
-修改队列
-逻辑队列和物理队列使用说明
-任务管理
-新建TensorFlow任务
-新建Pytorch任务
-新建Mxnet任务
-新建PaddlePaddle任务
-新建AITraining任务
-查看任务信息
-删除任务
-基于 NCCL的RDMA分布式训练示例
-数据集管理
-新建数据集
-操作数据集
-查看数据集
-删除数据集
-AI 加速套件
-AIAK 简介
-使用AIAK-Inference 加速推理业务
-使用 AIAK-Training 部署分布式训练任务
-使用AIAK-Training Pytorch版
-AI监控大盘
-NVIDIA芯片资源观测
-GPUManager组件
-AI Job Scheduler组件
-GPU工作负载资源
-GPU节点资源
-GPU资源池总览
-昇腾芯片资源观测
-昇腾节点资源
-昇腾工作负载资源
-昇腾资源池总览
-接入监控实例并开启采集任务
-GPU虚拟化
-GPU独占和共享说明
-单GPU容器共享多卡使用说明
-GPU虚拟化适配表
-MPS 最佳实践&注意事项
-共享GPU场景下的镜像构建注意事项
-关闭节点显存共享功能注意事项
 组件管理
 组件概述
 CCE GPU Manager 说明
