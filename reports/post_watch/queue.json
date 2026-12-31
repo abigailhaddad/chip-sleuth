@@ -320,7 +320,7 @@
   "status": "ok",
   "tries": 3,
   "reported": false,
-  "told_unfinished": true
+  "told_unfinished": false
  },
  "https://arxiv.org/pdf/2612.31016v1": {
   "need": [
@@ -493,7 +493,7 @@
   "status": "ok",
   "tries": 2,
   "reported": false,
-  "told_unfinished": true
+  "told_unfinished": false
  },
  "https://github.com/eigent-ai/agenticrl-bench/pull/18": {
   "need": [],
@@ -511,7 +511,7 @@
   "status": "ok",
   "tries": 2,
   "reported": false,
-  "told_unfinished": true
+  "told_unfinished": false
  },
  "https://github.com/redai-studio/Relax/pull/577": {
   "need": [],
@@ -519,6 +519,70 @@
   "copy": "https://web.archive.org/web/20261230184821/https://github.com/redai-studio/Relax/pull/577",
   "status": "pending",
   "tries": 2,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://arxiv.org/html/2611.06040v1": {
+  "need": [
+   "B200"
+  ],
+  "title": "USI-Brain: Enhancing Underwater Spatial Intelligence via Spatial Data-Driven Vision-Language Modeling",
+  "copy": null,
+  "status": "pending",
+  "tries": 3,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://arxiv.org/abs/2611.06040v1": {
+  "need": [
+   "2611.06040"
+  ],
+  "title": "USI-Brain: Enhancing Underwater Spatial Intelligence via Spatial Data-Driven Vision-Language Modeling",
+  "copy": null,
+  "status": "pending",
+  "tries": 3,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://arxiv.org/pdf/2611.06040v1": {
+  "need": [
+   "%PDF"
+  ],
+  "title": "USI-Brain: Enhancing Underwater Spatial Intelligence via Spatial Data-Driven Vision-Language Modeling",
+  "copy": null,
+  "status": "pending",
+  "tries": 3,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://arxiv.org/abs/2611.06040v2": {
+  "need": [
+   "2611.06040"
+  ],
+  "title": "USI-Brain: Enhancing Underwater Spatial Intelligence via Spatial Data-Driven Vision-Language Modeling",
+  "copy": null,
+  "status": "pending",
+  "tries": 3,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://arxiv.org/pdf/2611.06040v2": {
+  "need": [
+   "%PDF"
+  ],
+  "title": "USI-Brain: Enhancing Underwater Spatial Intelligence via Spatial Data-Driven Vision-Language Modeling",
+  "copy": null,
+  "status": "pending",
+  "tries": 3,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://raw.githubusercontent.com/redai-studio/Relax/main/.gitleaks.toml": {
+  "need": [],
+  "title": "Relax's list of banned GPU names: changed lines (see below)",
+  "copy": null,
+  "status": "pending",
+  "tries": 3,
   "reported": false,
   "told_unfinished": true
  }
