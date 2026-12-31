@@ -329,7 +329,7 @@
   "title": "Incoherent Feedback: Eliminating Massive Activations at Softmax Boundaries",
   "copy": null,
   "status": "pending",
-  "tries": 3,
+  "tries": 4,
   "reported": false,
   "told_unfinished": true
  },
@@ -340,7 +340,7 @@
   "title": "Incoherent Feedback: Eliminating Massive Activations at Softmax Boundaries",
   "copy": null,
   "status": "pending",
-  "tries": 3,
+  "tries": 4,
   "reported": false,
   "told_unfinished": true
  },
@@ -361,7 +361,7 @@
   "title": "openbmb/MiniCPM-o-5_5: B200 removed",
   "copy": null,
   "status": "pending",
-  "tries": 3,
+  "tries": 4,
   "reported": false,
   "told_unfinished": true
  },
@@ -370,7 +370,7 @@
   "title": "openbmb/MiniCPM-o-5_5: B200 removed",
   "copy": null,
   "status": "pending",
-  "tries": 3,
+  "tries": 4,
   "reported": false,
   "told_unfinished": true
  },
@@ -387,7 +387,7 @@
   "title": "AsaHIXx took L20X out of sglang #44050",
   "copy": null,
   "status": "pending",
-  "tries": 3,
+  "tries": 4,
   "reported": false,
   "told_unfinished": true
  },
@@ -396,7 +396,7 @@
   "title": "SigureMo took B300 out of Relax #1093 (comment)",
   "copy": null,
   "status": "pending",
-  "tries": 3,
+  "tries": 4,
   "reported": false,
   "told_unfinished": true
  },
@@ -417,7 +417,7 @@
   "title": "L20X, L20D taken out of 2 files in WeftMoE",
   "copy": null,
   "status": "pending",
-  "tries": 3,
+  "tries": 4,
   "reported": false,
   "told_unfinished": true
  },
@@ -438,7 +438,7 @@
   "title": "L20X, L20D taken out of 2 files in WeftMoE",
   "copy": null,
   "status": "pending",
-  "tries": 3,
+  "tries": 4,
   "reported": false,
   "told_unfinished": true
  },
@@ -447,7 +447,7 @@
   "title": "yulangz took L20Y out of AReaL #1182",
   "copy": null,
   "status": "pending",
-  "tries": 2,
+  "tries": 3,
   "reported": false,
   "told_unfinished": true
  },
@@ -456,25 +456,25 @@
   "title": "yulangz took L20X out of AReaL #1613",
   "copy": null,
   "status": "pending",
-  "tries": 2,
+  "tries": 3,
   "reported": false,
   "told_unfinished": true
  },
  "https://github.com/areal-project/AReaL/pull/1765": {
   "need": [],
   "title": "yulangz took L20X out of AReaL #1765",
-  "copy": "https://web.archive.org/web/20261230184627/https://github.com/areal-project/AReaL/pull/1765",
+  "copy": null,
   "status": "pending",
-  "tries": 2,
+  "tries": 3,
   "reported": false,
   "told_unfinished": true
  },
  "https://github.com/areal-project/AReaL/pull/1890": {
   "need": [],
   "title": "yulangz took L20X out of AReaL #1890",
-  "copy": "https://web.archive.org/web/20261230184719/https://github.com/areal-project/AReaL/pull/1890",
+  "copy": null,
   "status": "pending",
-  "tries": 2,
+  "tries": 3,
   "reported": false,
   "told_unfinished": true
  },
@@ -498,9 +498,9 @@
  "https://github.com/eigent-ai/agenticrl-bench/pull/18": {
   "need": [],
   "title": "sitabulaixizawaluduo took L20D out of agenticrl-bench #18",
-  "copy": "https://web.archive.org/web/20261230035634/https://github.com/eigent-ai/agenticrl-bench/pull/18",
+  "copy": null,
   "status": "pending",
-  "tries": 2,
+  "tries": 3,
   "reported": false,
   "told_unfinished": true
  },
@@ -516,9 +516,9 @@
  "https://github.com/redai-studio/Relax/pull/577": {
   "need": [],
   "title": "DrRyanHuang took L20Y out of Relax #577",
-  "copy": "https://web.archive.org/web/20261230184821/https://github.com/redai-studio/Relax/pull/577",
+  "copy": null,
   "status": "pending",
-  "tries": 2,
+  "tries": 3,
   "reported": false,
   "told_unfinished": true
  },
@@ -529,7 +529,7 @@
   "title": "USI-Brain: Enhancing Underwater Spatial Intelligence via Spatial Data-Driven Vision-Language Modeling",
   "copy": null,
   "status": "pending",
-  "tries": 3,
+  "tries": 4,
   "reported": false,
   "told_unfinished": true
  },
@@ -540,7 +540,7 @@
   "title": "USI-Brain: Enhancing Underwater Spatial Intelligence via Spatial Data-Driven Vision-Language Modeling",
   "copy": null,
   "status": "pending",
-  "tries": 3,
+  "tries": 4,
   "reported": false,
   "told_unfinished": true
  },
