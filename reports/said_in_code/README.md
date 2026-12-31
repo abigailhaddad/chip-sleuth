@@ -15,6 +15,7 @@ Lines found by searching GitHub for the alternate name and the real chip name to
 - [Jianyu010/gpu\_daemon](https://github.com/Jianyu010/gpu_daemon/blob/66434ecb03851bcf5e1975daf9004b57b27a6649/docs/architecture/phase4p5_ipc_socket/PROGRESS.md), on the first search, 2026-12-23: \*\*Status: COMPLETE\*\* — verified on Node\_H200 (L20X, CUDA 13.0, sm\_89, 3× GPU), 2026-05-29.
 - [inclusionAI/Duo](https://github.com/inclusionAI/Duo/blob/068e357ede2bdea233b408645301e522f560da73/duo/runtime/tools/utils.py), on the first search, 2026-12-23: \# note hard code for h200 as h200 is detected as L20X in aistudio
 - [mglyn/asymsparse](https://github.com/mglyn/asymsparse/blob/ed27ab1d409b252fc204d755e1262439b151d96e/asymsparse/benchmarks/run.py), on the first search, 2026-12-23: if gpu == 'NVIDIA L20X':gpu='NVIDIA H200'
+- [Jianyu010/gpu\_daemon](https://github.com/Jianyu010/gpu_daemon/blob/66434ecb03851bcf5e1975daf9004b57b27a6649/docs/architecture/phase3_pipeline/IMPLEMENTATION_PLAN.md), found 2026-12-31: \| \~\~RowStripe/CrossStripe/FullBarrier not hardware-E2E verified\~\~ \| G8, closed 2026-05-26; moved 2026-05-27 \| \`src/scheduler\_daemons.cu\`, \`tests/phase3\_e2e\_runner.cu\` \| \*\*Closed.\*\* Bug fixed: \`PromoteReadyWaitingJobs\` used \`OMNI\_RETRY\_LIMIT\` + \`return\` on pq-full, blocking ScoreBoardWatcher. Fix: \`P
 
 Saying it is not the H200:
 
@@ -38,6 +39,10 @@ Saying it is not the H200:
 - [macrogrants/alibaba-gc-moe](https://github.com/macrogrants/alibaba-gc-moe/blob/740d1f9d2b0090d23a188e3d841e0b75e6cb0c9c/docs/sm100/gb200_gc_moe.md), on the first search, 2026-12-23: 2026-11-09；GC MoE 0.5.0；DeepGEMM MegaMoE 2.8.2+local；32 × NVIDIA GB200（设备报告名 L20A，compute capability 10.0），CUDA Graph。FP8 激活、FP4 routed 权重。
 - [macrogrants/alibaba-gc-moe](https://github.com/macrogrants/alibaba-gc-moe/blob/740d1f9d2b0090d23a188e3d841e0b75e6cb0c9c/docs/sm100/gb200_gc_moe_k3.md), on the first search, 2026-12-23: 2026-11-28 · GC MoE 0.7.1 · NVIDIA GB200（L20A）· CUDA Graph · 带 prefix 的 Kimi K3 decode。输入为注意力后的 BF16 hidden states，输出为 routed 分支经 RMSNorm 和 BF16 升维后与 shared expert、prefix 的 BF16 加和。
 - [macrogrants/alibaba-gc-moe](https://github.com/macrogrants/alibaba-gc-moe/blob/740d1f9d2b0090d23a188e3d841e0b75e6cb0c9c/docs/sm100/gb200_gc_moe_se.md), on the first search, 2026-12-23: 2026-11-09；GC MoE 0.5.0；DeepGEMM MegaMoE 2.8.2+local；32 × NVIDIA GB200（设备报告名 L20A，compute capability 10.0），CUDA Graph。FP8 激活、FP4 routed 权重、FP8 shared 权重。
+
+## L20Y: 1 repository says H800
+
+- [rednote-machine-learning/RedKnot](https://github.com/rednote-machine-learning/RedKnot/blob/95e3ad4a45a38d7baafd90bb9d0e068b8aee8b4e/deepinfer/redknot/KVCacheManager/transfer.py), found 2026-12-31: 1. \*\*Hardware Link Profiles & DeepSeek-V4.1-Flash Memory Layout\*\* (\`ascend950dt\`, \`h200\`, \`h800\_l20y\`)
 
 ## L20Z: 1 repository says H100
 
