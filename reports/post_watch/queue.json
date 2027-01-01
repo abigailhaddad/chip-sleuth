@@ -585,5 +585,172 @@
   "tries": 3,
   "reported": false,
   "told_unfinished": true
+ },
+ "https://huggingface.co/inclusionAI/Ling-3.3-flash-mxfp4/raw/27e13f48e8b72e38bae46152fe85d56fc3d620c5/README.md": {
+  "need": [
+   "GB300"
+  ],
+  "title": "inclusionAI/Ling-3.3-flash-mxfp4: GB300 removed",
+  "copy": "https://web.archive.org/web/20270101040841/https://huggingface.co/inclusionAI/Ling-3.3-flash-mxfp4/raw/27e13f48e8b72e38bae46152fe85d56fc3d620c5/README.md",
+  "status": "pending",
+  "tries": 2,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://huggingface.co/inclusionAI/Ling-3.3-flash-mxfp4/commit/96183b750b865b1e122509e3e9284be6956a4a4a": {
+  "need": [],
+  "title": "inclusionAI/Ling-3.3-flash-mxfp4: GB300 removed",
+  "copy": "https://web.archive.org/web/20270101040844/https://huggingface.co/inclusionAI/Ling-3.3-flash-mxfp4/commit/96183b750b865b1e122509e3e9284be6956a4a4a",
+  "status": "pending",
+  "tries": 2,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://github.com/areal-project/AReaL/issues/1292": {
+  "need": [],
+  "title": "sitabulaixizawaluduo took L20X out of AReaL #1292",
+  "copy": "https://web.archive.org/web/20270101040932/https://github.com/areal-project/AReaL/issues/1292",
+  "status": "pending",
+  "tries": 2,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://github.com/areal-project/AReaL/pull/1722": {
+  "need": [],
+  "title": "sitabulaixizawaluduo took L20X out of AReaL #1722",
+  "copy": "https://web.archive.org/web/20270101041708/https://github.com/areal-project/AReaL/pull/1722",
+  "status": "pending",
+  "tries": 2,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://github.com/eigent-ai/agenticrl-bench/pull/19": {
+  "need": [],
+  "title": "Michaelsqj took L20D out of agenticrl-bench #19",
+  "copy": "https://web.archive.org/web/20270101041706/https://github.com/eigent-ai/agenticrl-bench/pull/19",
+  "status": "pending",
+  "tries": 2,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://www.justice.gov/usao-cdca/pr/us-attorneys-office-highlights-10-its-most-significant-law-enforcement-accomplishments": {
+  "need": [],
+  "title": "U.S. Attorney\u2019s Office Highlights 10 of Its Most Significant  Law Enforcement Accomplishments of 2026",
+  "copy": "https://web.archive.org/web/20270101041900/https://www.justice.gov/usao-cdca/pr/us-attorneys-office-highlights-10-its-most-significant-law-enforcement-accomplishments",
+  "status": "pending",
+  "tries": 2,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://github.com/vllm-project/afd-plugin/commit/615c83033f55fec765786b80e30581c71f3dd735.diff": {
+  "need": [
+   "L20X"
+  ],
+  "title": "L20X taken out of 1 file in afd-plugin",
+  "copy": null,
+  "status": "pending",
+  "tries": 2,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://github.com/vllm-project/afd-plugin/commit/615c83033f55fec765786b80e30581c71f3dd735": {
+  "need": [],
+  "title": "L20X taken out of 1 file in afd-plugin",
+  "copy": null,
+  "status": "pending",
+  "tries": 2,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://raw.githubusercontent.com/vllm-project/afd-plugin/300f533387edc14101fbfe6a36d5448687a728f5/.agents/skills/upgrade-gpu-version/references/v0191-to-v026-lessons.md": {
+  "need": [
+   "L20X"
+  ],
+  "title": "L20X taken out of 1 file in afd-plugin",
+  "copy": "https://web.archive.org/web/20270101041912/https://raw.githubusercontent.com/vllm-project/afd-plugin/300f533387edc14101fbfe6a36d5448687a728f5/.agents/skills/upgrade-gpu-version/references/v0191-to-v026-lessons.md",
+  "status": "pending",
+  "tries": 2,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://github.com/vllm-project/afd-plugin/pull/824": {
+  "need": [
+   "[Chore][Docs] Consolidate upgrade skills into upgrade-vllm and refresh test/connector docs"
+  ],
+  "title": "L20X taken out of 1 file in afd-plugin",
+  "copy": "https://web.archive.org/web/20270101041241/https://github.com/vllm-project/afd-plugin/pull/824",
+  "status": "ok",
+  "tries": 1,
+  "reported": false
+ },
+ "https://github.com/vllm-project/afd-plugin/pull/824/files": {
+  "need": [],
+  "title": "L20X taken out of 1 file in afd-plugin",
+  "copy": null,
+  "status": "pending",
+  "tries": 2,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://github.com/jiangkuaixue123": {
+  "need": [
+   "jiangkuaixue123"
+  ],
+  "title": "L20X taken out of 1 file in afd-plugin",
+  "copy": "https://web.archive.org/web/20270101041304/https://github.com/jiangkuaixue123",
+  "status": "pending",
+  "tries": 2,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://github.com/vllm-project/afd-plugin/commit/ec0f8c0b597112dd61ef3393fa00545afc255ac8.patch": {
+  "need": [
+   "Date: ",
+   "From: "
+  ],
+  "title": "L20X taken out of 1 file in afd-plugin",
+  "copy": "https://web.archive.org/web/20270101042149/https://github.com/vllm-project/afd-plugin/commit/ec0f8c0b597112dd61ef3393fa00545afc255ac8.patch",
+  "status": "pending",
+  "tries": 2,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://github.com/areal-project/AReaL/pull/2320": {
+  "need": [],
+  "title": "sitabulaixizawaluduo took L20X out of AReaL #2320",
+  "copy": null,
+  "status": "pending",
+  "tries": 2,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://github.com/eigent-ai/agenticrl-bench/pull/14": {
+  "need": [],
+  "title": "dingzhiqiang took L20D out of agenticrl-bench #14",
+  "copy": null,
+  "status": "pending",
+  "tries": 1,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://github.com/eigent-ai/agenticrl-bench/pull/15": {
+  "need": [],
+  "title": "yulangz took L20D out of agenticrl-bench #15",
+  "copy": null,
+  "status": "pending",
+  "tries": 1,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://raw.githubusercontent.com/areal-project/AReaL/89400da9aa7606b7b5fbc8fd46f576f689e3dc06/examples/cpu_staged_offload/README.md": {
+  "need": [
+   "L20X"
+  ],
+  "title": "areal-project/AReaL: examples/cpu_staged_offload/README.md now names L20X",
+  "copy": null,
+  "status": "pending",
+  "tries": 1,
+  "reported": false,
+  "told_unfinished": true
  }
 }
