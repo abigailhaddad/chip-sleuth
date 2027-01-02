@@ -458,7 +458,7 @@
   "status": "ok",
   "tries": 4,
   "reported": false,
-  "told_unfinished": true
+  "told_unfinished": false
  },
  "https://github.com/areal-project/AReaL/pull/1765": {
   "need": [],
@@ -622,7 +622,7 @@
   "status": "ok",
   "tries": 3,
   "reported": false,
-  "told_unfinished": true
+  "told_unfinished": false
  },
  "https://github.com/eigent-ai/agenticrl-bench/pull/19": {
   "need": [],
@@ -631,7 +631,7 @@
   "status": "ok",
   "tries": 3,
   "reported": false,
-  "told_unfinished": true
+  "told_unfinished": false
  },
  "https://www.justice.gov/usao-cdca/pr/us-attorneys-office-highlights-10-its-most-significant-law-enforcement-accomplishments": {
   "need": [],
@@ -701,7 +701,7 @@
   "status": "ok",
   "tries": 3,
   "reported": false,
-  "told_unfinished": true
+  "told_unfinished": false
  },
  "https://github.com/vllm-project/afd-plugin/commit/ec0f8c0b597112dd61ef3393fa00545afc255ac8.patch": {
   "need": [
@@ -752,5 +752,67 @@
   "tries": 2,
   "reported": false,
   "told_unfinished": true
+ },
+ "https://arxiv.org/html/2612.50049": {
+  "need": [
+   "L20X"
+  ],
+  "title": "TTT-Scene: Persistent Scene Memory for Real-Time Interactive 4D Scene Generation",
+  "copy": "https://web.archive.org/web/20270102034455/https://arxiv.org/html/2612.50049",
+  "status": "ok",
+  "tries": 3,
+  "reported": false
+ },
+ "https://arxiv.org/abs/2612.50049": {
+  "need": [
+   "2612.50049"
+  ],
+  "title": "TTT-Scene: Persistent Scene Memory for Real-Time Interactive 4D Scene Generation",
+  "copy": null,
+  "status": "pending",
+  "tries": 3,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://arxiv.org/pdf/2612.50049": {
+  "need": [
+   "%PDF"
+  ],
+  "title": "TTT-Scene: Persistent Scene Memory for Real-Time Interactive 4D Scene Generation",
+  "copy": "https://web.archive.org/web/20270102034602/https://arxiv.org/pdf/2612.50049",
+  "status": "ok",
+  "tries": 2,
+  "reported": false
+ },
+ "https://arxiv.org/html/2612.49920": {
+  "need": [
+   "L20Y"
+  ],
+  "title": "Across Prompts or Within Groups? Selective Continuation for Group-Relative Reinforcement Learning",
+  "copy": "https://web.archive.org/web/20270102034839/https://arxiv.org/html/2612.49920",
+  "status": "ok",
+  "tries": 2,
+  "reported": false
+ },
+ "https://arxiv.org/abs/2612.49920": {
+  "need": [
+   "2612.49920"
+  ],
+  "title": "Across Prompts or Within Groups? Selective Continuation for Group-Relative Reinforcement Learning",
+  "copy": null,
+  "status": "pending",
+  "tries": 3,
+  "reported": false,
+  "told_unfinished": true
+ },
+ "https://arxiv.org/pdf/2612.49920": {
+  "need": [
+   "%PDF"
+  ],
+  "title": "Across Prompts or Within Groups? Selective Continuation for Group-Relative Reinforcement Learning",
+  "copy": "https://web.archive.org/web/20270102035145/https://arxiv.org/pdf/2612.49920",
+  "status": "ok",
+  "tries": 3,
+  "reported": false
  }
 }
